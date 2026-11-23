@@ -8,6 +8,7 @@ import {
   ABOUT_HEADLINE,
   ABOUT_BODY,
   WHATSAPP_URL,
+  SITE_HERO_TAGLINE,
 } from '@/lib/site-brand';
 import Link from 'next/link';
 import { useCMS } from '@/context/CMSContext';
@@ -22,28 +23,24 @@ export default function AboutPage() {
 
   const values = [
     {
-      icon: 'ri-crown-line',
-      title: 'Hourglass Focus',
-      description:
-        'Every piece is chosen to cinch, lift and smooth so your silhouette looks intentional, not accidental.',
+      icon: 'ri-heart-line',
+      title: 'Confidence',
+      description: 'I look good. I feel good. I don’t need to try too hard.',
     },
     {
-      icon: 'ri-shirt-line',
-      title: 'Outfit Confidence',
-      description:
-        'You are not just buying underwear. You are buying how a dress sits, how jeans hug, how you walk into a room.',
+      icon: 'ri-leaf-line',
+      title: 'Ease',
+      description: 'Comfortable without compromising how you look.',
     },
     {
-      icon: 'ri-whatsapp-line',
-      title: 'Social Commerce',
-      description:
-        'See it on TikTok, order on WhatsApp. We help you choose size and style, then deliver nationwide.',
+      icon: 'ri-sparkling-line',
+      title: 'Femininity',
+      description: 'Soft, beautiful and confident at the same time.',
     },
     {
-      icon: 'ri-truck-line',
-      title: 'Pay On Delivery',
-      description:
-        'Shop with peace of mind: nationwide delivery with payment on delivery on eligible orders.',
+      icon: 'ri-flight-takeoff-line',
+      title: 'Freedom',
+      description: 'Move through your day without overthinking what you wear.',
     },
   ];
 
@@ -59,13 +56,14 @@ export default function AboutPage() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid lg:grid-cols-2 gap-12 items-center">
             <div>
-              <h2 className="text-3xl md:text-4xl font-serif text-gray-900 mb-6">{ABOUT_HEADLINE}</h2>
+              <h2 className="text-3xl md:text-4xl font-serif text-gray-900 mb-6 italic">{ABOUT_HEADLINE}</h2>
               <div className="space-y-4 text-lg text-gray-600 leading-relaxed">
                 <p>
                   <strong>{siteName}</strong> {ABOUT_BODY}
                 </p>
+                <p className="text-brand-mocha">{SITE_HERO_TAGLINE}</p>
                 <p>
-                  Based in {BUSINESS_ADDRESS}, we serve women who want a premium body confidence brand, not a generic underwear shop.
+                  Based in {BUSINESS_ADDRESS}. SESA doesn’t ask you to change your body to deserve beautiful clothing. It helps you feel good in the body you already have.
                 </p>
                 <div className="pt-4">
                   <Link
@@ -79,7 +77,7 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="relative mt-8 lg:mt-0">
-              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl relative bg-black">
+              <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-2xl relative bg-brand-burgundy">
                 <img
                   src={LOGO_PATH}
                   alt={siteName}
@@ -105,25 +103,25 @@ export default function AboutPage() {
       <section id="our-story" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="text-center mb-12">
           <span className="inline-block text-pink-600 text-xs tracking-[0.24em] uppercase font-bold mb-3">What We Offer</span>
-          <h2 className="text-3xl md:text-4xl font-serif text-gray-900">Shapewear Built For Curves</h2>
+          <h2 className="text-3xl md:text-4xl font-serif text-gray-900 italic">Clothing for every moment</h2>
         </div>
         <div className="grid md:grid-cols-2 gap-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
           <div className="bg-pink-50 p-10 rounded-3xl border border-pink-100">
             <div className="w-16 h-16 bg-pink-600 rounded-2xl flex items-center justify-center mb-8 shadow-lg">
-              <i className="ri-focus-3-line text-3xl text-white"></i>
+              <i className="ri-run-line text-3xl text-white"></i>
             </div>
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Waist &amp; BBL</h3>
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">Active &amp; Athleisure</h3>
             <p className="text-gray-600 text-lg leading-relaxed">
-              Waist trainers and BBL corsets that cinch the midsection and enhance hips: the foundation of the hourglass look.
+              Gym sets, sports bras and matching pieces that carry you from workout to errands to travel, without changing who you are.
             </p>
           </div>
           <div className="bg-gray-50 p-10 rounded-3xl border border-gray-200">
             <div className="w-16 h-16 bg-gray-900 rounded-2xl flex items-center justify-center mb-8 shadow-lg">
-              <i className="ri-t-shirt-line text-3xl text-white"></i>
+              <i className="ri-home-heart-line text-3xl text-white"></i>
             </div>
-            <h3 className="text-3xl font-bold text-gray-900 mb-4">Seamless &amp; Fajas</h3>
+            <h3 className="text-3xl font-bold text-gray-900 mb-4">Loungewear</h3>
             <p className="text-gray-600 text-lg leading-relaxed">
-              Seamless shapewear, bodysuits and fajas that disappear under clothes while sculpting a smoother, stronger silhouette.
+              Soft sets for home that still feel polished, because looking good should feel effortless, even on slow mornings.
             </p>
           </div>
         </div>
@@ -132,8 +130,8 @@ export default function AboutPage() {
       <div className="bg-gray-50 py-24">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Why Women Choose {siteName}</h2>
-            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Femininity. Confidence. Luxury, in how you wear every outfit.</p>
+            <h2 className="text-4xl font-serif text-gray-900 mb-4 italic">The feelings SESA owns</h2>
+            <p className="text-xl text-gray-600 max-w-2xl mx-auto">Confidence first, supported by beauty, ease and freedom.</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
             {values.map((value, index) => (
@@ -151,9 +149,9 @@ export default function AboutPage() {
 
       <div className="bg-gradient-to-br from-pink-50 via-white to-pink-50 py-24 border-y border-pink-100">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-900">
-          <h2 className="text-4xl md:text-5xl font-serif mb-8">Ready To Shape The Confidence?</h2>
+          <h2 className="text-4xl md:text-5xl font-serif mb-8 italic">Ready to feel effortlessly you?</h2>
           <p className="text-xl text-gray-600 mb-10 leading-relaxed max-w-2xl mx-auto">
-            Browse waist trainers, BBL corsets and seamless shapewear, or WhatsApp us to order with pay on delivery.
+            Browse the collection, or message us for sizing help and orders.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link

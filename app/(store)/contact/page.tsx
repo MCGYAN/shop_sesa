@@ -104,8 +104,8 @@ export default function ContactPage() {
   const contactAddress = getSetting('contact_address') || BUSINESS_ADDRESS;
 
   const heroTitle = pageContent?.title || `Contact ${SITE_NAME}`;
-  const heroSubtitle = pageContent?.subtitle || 'Order shapewear on WhatsApp. We help with size and style.';
-  const heroContent = pageContent?.content || 'WhatsApp or send a message. We help you pick the right waist trainer, BBL corset or seamless piece.';
+  const heroSubtitle = pageContent?.subtitle || 'Orders, sizing help, or just saying hello. We are here.';
+  const heroContent = pageContent?.content || 'WhatsApp or send a message. We will help you find the set that feels like you.';
 
   const waLink = WHATSAPP_URL;
   const telLink = `tel:${CONTACT_PHONE}`;
@@ -146,7 +146,7 @@ export default function ContactPage() {
   const faqs = [
     {
       question: 'How do I place an order?',
-      answer: `WhatsApp us, or add items to your cart and checkout. Not sure which waist trainer or BBL corset fits your look? Message us first and we will guide you.`,
+      answer: `WhatsApp us, or add items to your cart and checkout. Not sure which set fits your day? Message us first and we will guide you.`,
     },
     {
       question: 'Do you deliver nationwide?',

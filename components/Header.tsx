@@ -6,23 +6,14 @@ import Link from 'next/link';
 import { createPortal } from 'react-dom';
 import MiniCart from './MiniCart';
 import { useCart } from '@/context/CartContext';
-import { supabase, isSupabaseConfigured } from '@/lib/supabase';
 import { useCMS } from '@/context/CMSContext';
 
-const NAV_LINKS = [
-  { label: 'Home', href: '/' },
-  { label: 'Shop', href: '/shop' },
-  { label: 'Categories', href: '/categories' },
-  { label: 'About', href: '/about' },
-  { label: 'Contact', href: '/contact' },
-];
+const NAV_LINKS = [{ label: 'Shop', href: '/shop' }];
 
 export default function Header() {
   const [mounted, setMounted] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-  const [wishlistCount, setWishlistCount] = useState(0);
-  const [user, setUser] = useState<any>(null);
   const [scrolled, setScrolled] = useState(false);
 
   const { cartCount, isCartOpen, setIsCartOpen } = useCart();
@@ -42,38 +33,6 @@ export default function Header() {
   }, []);
 
   useEffect(() => {
-    const updateWishlistCount = () => {
-      const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
-      setWishlistCount(wishlist.length);
-    };
-
-    updateWishlistCount();
-    window.addEventListener('wishlistUpdated', updateWishlistCount);
-
-    if (!isSupabaseConfigured()) {
-      return () => {
-        window.removeEventListener('wishlistUpdated', updateWishlistCount);
-      };
-    }
-
-    const checkUser = async () => {
-      const { data: { session } } = await supabase.auth.getSession();
-      setUser(session?.user ?? null);
-    };
-
-    checkUser();
-
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
-      setUser(session?.user ?? null);
-    });
-
-    return () => {
-      window.removeEventListener('wishlistUpdated', updateWishlistCount);
-      subscription.unsubscribe();
-    };
-  }, []);
-
-  useEffect(() => {
     document.body.style.overflow = isSearchOpen ? 'hidden' : '';
     return () => {
       document.body.style.overflow = '';
@@ -88,7 +47,7 @@ export default function Header() {
   };
 
   const iconBtn =
-    'h-10 w-10 rounded-full flex items-center justify-center text-brand-plum transition-all duration-300 max-lg:bg-white/55 max-lg:border max-lg:border-white/40 max-lg:backdrop-blur-md lg:glass-pill lg:border-white/40 hover:text-brand-rose';
+    'h-10 w-10 flex items-center justify-center text-brand-burgundy/80 transition-colors duration-300 hover:text-brand-burgundy';
 
   const headerContent = (
     <>
@@ -96,8 +55,8 @@ export default function Header() {
         data-store-header
         className={`store-header-fixed mobile-header-glass safe-area-top transition-all duration-300 lg:duration-500 lg:ease-boutique ${
           scrolled
-            ? 'is-scrolled lg:glass-frosted lg:border-white/40 lg:shadow-boutique'
-            : 'lg:glass-cream lg:border-brand-rose/20'
+            ? 'is-scrolled lg:glass-frosted lg:border-white/40'
+            : 'lg:bg-transparent lg:border-transparent'
         }`}
       >
         <nav aria-label="Main navigation" className="relative">
@@ -119,7 +78,7 @@ export default function Header() {
                   <button className={iconBtn} onClick={() => setIsCartOpen(!isCartOpen)} aria-label="Cart">
                     <i className="ri-shopping-bag-3-line text-lg" />
                     {cartCount > 0 && (
-                      <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-rose text-[10px] font-bold text-white">
+                      <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-sm bg-brand-burgundy text-[9px] font-medium text-brand-cream">
                         {cartCount}
                       </span>
                     )}
@@ -148,15 +107,15 @@ export default function Header() {
               </div>
 
               <div className="hidden lg:flex items-center justify-center">
-                <div className="flex items-center glass-pill px-2 py-1.5 shadow-sm">
+                <div className="flex items-center gap-1">
                   {NAV_LINKS.map((link) => (
                     <Link
                       key={link.href}
                       href={link.href}
-                      className="group relative px-4 py-2 text-[11px] uppercase tracking-[0.22em] font-semibold text-brand-plum/85 transition-colors hover:text-brand-rose"
+                      className="group relative px-3.5 py-2 text-[10px] uppercase tracking-[0.26em] font-medium text-brand-plum/70 transition-colors hover:text-brand-burgundy"
                     >
                       {link.label}
-                      <span className="absolute left-3 right-3 -bottom-0.5 h-px scale-x-0 bg-brand-rose transition-transform duration-300 ease-boutique group-hover:scale-x-100" />
+                      <span className="absolute left-3 right-3 -bottom-0.5 h-px scale-x-0 bg-brand-burgundy transition-transform duration-500 ease-boutique group-hover:scale-x-100" />
                     </Link>
                   ))}
                 </div>
@@ -167,30 +126,11 @@ export default function Header() {
                   <i className="ri-search-line text-xl" />
                 </button>
 
-                <Link href="/wishlist" className={`${iconBtn} relative hidden sm:flex`} aria-label="Wishlist">
-                  <i className="ri-heart-3-line text-xl" />
-                  {wishlistCount > 0 && (
-                    <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-rose text-[10px] font-bold text-white">
-                      {wishlistCount}
-                    </span>
-                  )}
-                </Link>
-
-                {user ? (
-                  <Link href="/account" className={`${iconBtn} hidden sm:flex`} aria-label="Account">
-                    <i className="ri-user-3-line text-xl" />
-                  </Link>
-                ) : (
-                  <Link href="/auth/login" className={`${iconBtn} hidden sm:flex`} aria-label="Login">
-                    <i className="ri-user-3-line text-xl" />
-                  </Link>
-                )}
-
                 <div className="relative">
-                  <button className={iconBtn} onClick={() => setIsCartOpen(!isCartOpen)} aria-label="Cart">
+                  <button className={iconBtn} onClick={() => setIsCartOpen(!isCartOpen)} aria-label="Bag">
                     <i className="ri-shopping-bag-3-line text-xl" />
                     {cartCount > 0 && (
-                      <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-brand-rose text-[10px] font-bold text-white">
+                      <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-sm bg-brand-burgundy text-[9px] font-medium text-brand-cream">
                         {cartCount}
                       </span>
                     )}
@@ -210,15 +150,12 @@ export default function Header() {
             onClick={() => setIsSearchOpen(false)}
             aria-hidden
           />
-          <div className="relative w-full max-w-xl glass-frosted rounded-2xl p-6 md:p-8 animate-scale-in">
+          <div className="relative w-full max-w-xl bg-brand-cream p-6 md:p-8 animate-scale-in">
             <div className="flex items-center justify-between mb-6">
-              <div>
-                <p className="boutique-section-eyebrow mb-1">Discover</p>
-                <h3 className="font-serif text-2xl text-brand-plum">Search the collection</h3>
-              </div>
+              <h3 className="font-serif text-2xl text-brand-burgundy italic">Search</h3>
               <button
                 onClick={() => setIsSearchOpen(false)}
-                className="w-10 h-10 flex items-center justify-center rounded-full text-brand-plum/60 hover:text-brand-plum hover:bg-brand-latte/60 transition-colors"
+                className="w-10 h-10 flex items-center justify-center text-brand-plum/60 hover:text-brand-burgundy transition-colors"
                 aria-label="Close search"
               >
                 <i className="ri-close-line text-2xl" />
@@ -230,13 +167,13 @@ export default function Header() {
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search waist trainers, BBL, fajas..."
-                  className="boutique-input pr-14 text-base"
+                  placeholder="Search activewear, loungewear..."
+                  className="w-full border-b border-brand-burgundy/20 bg-transparent py-3 pr-12 text-base text-brand-plum placeholder:text-brand-plum/35 focus:border-brand-burgundy focus:outline-none"
                   autoFocus
                 />
                 <button
                   type="submit"
-                  className="absolute right-2 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center rounded-full bg-brand-plum text-brand-cream hover:bg-brand-dark transition-colors"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center text-brand-burgundy"
                   aria-label="Submit search"
                 >
                   <i className="ri-arrow-right-line text-lg" />

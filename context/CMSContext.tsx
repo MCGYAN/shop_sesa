@@ -92,8 +92,8 @@ const defaultSettings: SiteSettings = {
     social_tiktok: SOCIAL_TIKTOK,
     social_snapchat: SOCIAL_SNAPCHAT,
     social_youtube: '',
-    primary_color: '#641D35',
-    secondary_color: '#D6B58A',
+    primary_color: '#642238',
+    secondary_color: '#C8A45D',
     currency: 'GHS',
     currency_symbol: 'GH₵',
 };

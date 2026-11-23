@@ -1,5 +1,5 @@
 /**
- * Frontend-only sample catalog for ShapewearBoss.
+ * Frontend-only sample catalog for SESA Editorial Luxury Boutique.
  * Replace with live data once NEXT_PUBLIC_SUPABASE_* env vars are set.
  */
 
@@ -9,30 +9,32 @@ export function isMockCatalogMode(): boolean {
   return !isSupabaseConfigured();
 }
 
+const CAT_V = '3';
+
 export const MOCK_SHOP_CATEGORIES = [
   {
-    id: 'waist-trainers',
-    label: 'Waist Trainers',
-    href: '/shop?category=waist-trainers',
-    image: '/category-waist-trainers.jpg',
+    id: 'activewear',
+    label: 'Activewear',
+    href: '/shop?category=activewear',
+    image: `/categories/activewear.jpg?v=${CAT_V}`,
   },
   {
-    id: 'bbl-corsets',
-    label: 'BBL Corsets',
-    href: '/shop?category=bbl-corsets',
-    image: '/category-bbl-corsets.jpg',
+    id: 'athleisure',
+    label: 'Athleisure',
+    href: '/shop?category=athleisure',
+    image: `/categories/athleisure.jpg?v=${CAT_V}`,
   },
   {
-    id: 'seamless-shapewear',
-    label: 'Seamless Shapewear',
-    href: '/shop?category=seamless-shapewear',
-    image: '/category-seamless-shapewear.jpg',
+    id: 'loungewear',
+    label: 'Loungewear',
+    href: '/shop?category=loungewear',
+    image: `/categories/loungewear.jpg?v=${CAT_V}`,
   },
   {
-    id: 'bodysuits-fajas',
-    label: 'Bodysuits & Fajas',
-    href: '/shop?category=bodysuits-fajas',
-    image: '/category-bodysuits-fajas.jpg',
+    id: 'accessories',
+    label: 'Accessories',
+    href: '/shop?category=accessories',
+    image: `/categories/accessories.jpg?v=${CAT_V}`,
   },
 ] as const;
 
@@ -48,38 +50,38 @@ export type MockCategory = {
 
 export const MOCK_CATEGORIES: MockCategory[] = [
   {
-    id: 'cat-waist',
-    name: 'Waist Trainers',
-    slug: 'waist-trainers',
-    description: 'Cinch and define the waist for a sharper hourglass line.',
-    image_url: '/category-waist-trainers.jpg',
+    id: 'cat-active',
+    name: 'Activewear',
+    slug: 'activewear',
+    description: 'Workout and movement clothing engineered for soft strength.',
+    image_url: `/categories/activewear.jpg?v=${CAT_V}`,
     parent_id: null,
     position: 1,
   },
   {
-    id: 'cat-bbl',
-    name: 'BBL Corsets',
-    slug: 'bbl-corsets',
-    description: 'Support and enhance hips and buttocks under your clothes.',
-    image_url: '/category-bbl-corsets.jpg',
+    id: 'cat-athleisure',
+    name: 'Athleisure',
+    slug: 'athleisure',
+    description: 'Polished pieces that carry you from studio to street.',
+    image_url: `/categories/athleisure.jpg?v=${CAT_V}`,
     parent_id: null,
     position: 2,
   },
   {
-    id: 'cat-seamless',
-    name: 'Seamless Shapewear',
-    slug: 'seamless-shapewear',
-    description: 'Invisible under dresses and everyday outfits: smooth, no lines.',
-    image_url: '/category-seamless-shapewear.jpg',
+    id: 'cat-lounge',
+    name: 'Loungewear',
+    slug: 'loungewear',
+    description: 'Comfort and everyday clothing for soft living.',
+    image_url: `/categories/loungewear.jpg?v=${CAT_V}`,
     parent_id: null,
     position: 3,
   },
   {
-    id: 'cat-bodysuits',
-    name: 'Bodysuits & Fajas',
-    slug: 'bodysuits-fajas',
-    description: 'Full body compression garments that sculpt from bust to thigh.',
-    image_url: '/category-bodysuits-fajas.jpg',
+    id: 'cat-accessories',
+    name: 'Accessories',
+    slug: 'accessories',
+    description: 'Finishing pieces that complete the SESA look.',
+    image_url: `/categories/accessories.jpg?v=${CAT_V}`,
     parent_id: null,
     position: 4,
   },
@@ -94,83 +96,108 @@ export type MockProduct = {
   compare_at_price?: number;
   category: string;
   categorySlug: string;
+  collection: string;
+  collectionSlug: string;
   image: string;
   images?: string[];
   tagline?: string;
+  fabric?: string;
+  colors?: string[];
+  sizes?: string[];
   rating_avg: number;
   quantity: number;
   moq: number;
   featured?: boolean;
 };
 
+const PROD_V = '4';
+
 const MOCK_PRODUCTS: MockProduct[] = [
   {
-    id: 'mock-classic-trainer',
-    slug: 'classic-hourglass-waist-trainer',
-    name: 'Classic Hourglass Waist Trainer',
+    id: 'mock-sculpt-set',
+    slug: 'the-sculpt-set',
+    name: 'The Sculpt Set',
     description:
-      'Targeted compression for the waist so dresses and sets skim the way you want: firm support without bulk.',
-    price: 220,
-    category: 'Waist Trainers',
-    categorySlug: 'waist-trainers',
-    image: '/product-classic-hourglass-waist-trainer.jpg',
-    images: ['/product-classic-hourglass-waist-trainer.jpg'],
-    tagline: 'Define the waist',
-    rating_avg: 4.9,
-    quantity: 35,
+      'A second-skin quarter-zip and matching high-waisted leggings. Built to sculpt, move, and feel effortless from warm-up to cool-down.',
+    price: 480,
+    category: 'Activewear',
+    categorySlug: 'activewear',
+    collection: 'The Movement Collection',
+    collectionSlug: 'movement',
+    image: `/products/sculpt-set.jpg?v=${PROD_V}`,
+    images: [`/products/sculpt-set.jpg?v=${PROD_V}`],
+    tagline: 'Soft strength',
+    fabric: 'Compression nylon-spandex knit. Matte finish. Four-way stretch.',
+    colors: ['Burgundy'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    rating_avg: 5.0,
+    quantity: 30,
     moq: 1,
     featured: true,
   },
   {
-    id: 'mock-bbl-corset',
-    slug: 'curve-lift-bbl-corset',
-    name: 'Curve Lift BBL Corset',
+    id: 'mock-everyday-set',
+    slug: 'the-everyday-set',
+    name: 'The Everyday Set',
     description:
-      'Designed to support and enhance hips and buttocks while smoothing the waist: built for that rounded, lifted look.',
-    price: 320,
-    compare_at_price: 380,
-    category: 'BBL Corsets',
-    categorySlug: 'bbl-corsets',
-    image: '/product-curve-lift-bbl-corset.jpg',
-    images: ['/product-curve-lift-bbl-corset.jpg'],
-    tagline: 'Hips up, waist in',
+      'Cropped tee and flared sculpt pants for studio-to-street ease. Clean lines, soft stretch, and colours that carry the whole day.',
+    price: 420,
+    category: 'Athleisure',
+    categorySlug: 'athleisure',
+    collection: 'The Everyday Edit',
+    collectionSlug: 'everyday',
+    image: `/products/everyday-set.jpg?v=${PROD_V}`,
+    images: [`/products/everyday-set.jpg?v=${PROD_V}`],
+    tagline: 'Studio to street',
+    fabric: 'Soft stretch jersey with a sculpting waistband. Breathable and opaque.',
+    colors: ['Black', 'Heather Grey', 'Burgundy'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
     rating_avg: 4.9,
+    quantity: 36,
+    moq: 1,
+    featured: true,
+  },
+  {
+    id: 'mock-cloud-set',
+    slug: 'the-cloud-set',
+    name: 'The Cloud Set',
+    description:
+      'An oversized half-zip hoodie and wide-leg pants in heavyweight soft fleece. Lounge that still looks put together.',
+    price: 390,
+    category: 'Loungewear',
+    categorySlug: 'loungewear',
+    collection: 'The Soft Living Collection',
+    collectionSlug: 'soft-living',
+    image: `/products/cloud-set.jpg?v=${PROD_V}`,
+    images: [`/products/cloud-set.jpg?v=${PROD_V}`],
+    tagline: 'Soft living',
+    fabric: 'Heavyweight cotton-fleece blend. Soft handfeel with structured volume.',
+    colors: ['Burgundy'],
+    sizes: ['XS', 'S', 'M', 'L', 'XL'],
+    rating_avg: 5.0,
     quantity: 28,
     moq: 1,
     featured: true,
   },
   {
-    id: 'mock-seamless-suit',
-    slug: 'seamless-sculpt-bodysuit',
-    name: 'Seamless Sculpt Bodysuit',
+    id: 'mock-sesa-carryall',
+    slug: 'the-sesa-carryall',
+    name: 'The Sesa Carryall',
     description:
-      'Matte, high compression knit with a clean V neck: invisible under clothes, dramatic in how everything fits.',
-    price: 260,
-    category: 'Seamless Shapewear',
-    categorySlug: 'seamless-shapewear',
-    image: '/product-seamless-sculpt-bodysuit.jpg',
-    images: ['/product-seamless-sculpt-bodysuit.jpg'],
-    tagline: 'No lines, all shape',
-    rating_avg: 4.8,
-    quantity: 45,
-    moq: 1,
-    featured: true,
-  },
-  {
-    id: 'mock-faja',
-    slug: 'full-body-faja-shaper',
-    name: 'Full Body Faja Shaper',
-    description:
-      'Compression from bust to thigh: a classic faja silhouette for stage ready shape and all day support.',
-    price: 360,
-    compare_at_price: 420,
-    category: 'Bodysuits & Fajas',
-    categorySlug: 'bodysuits-fajas',
-    image: '/product-full-body-faja-shaper.jpg',
-    images: ['/product-full-body-faja-shaper.jpg'],
-    tagline: 'Full body control',
+      'A soft structured tote in deep burgundy leather. The finishing piece for gym bags, travel days, and everything in between.',
+    price: 720,
+    category: 'Accessories',
+    categorySlug: 'accessories',
+    collection: 'The Everyday Edit',
+    collectionSlug: 'everyday',
+    image: `/products/sesa-carryall.jpg?v=${PROD_V}`,
+    images: [`/products/sesa-carryall.jpg?v=${PROD_V}`],
+    tagline: 'The finishing piece',
+    fabric: 'Pebbled leather with gold-tone hardware and knotted cord handles.',
+    colors: ['Burgundy'],
+    sizes: ['One Size'],
     rating_avg: 5.0,
-    quantity: 22,
+    quantity: 14,
     moq: 1,
     featured: true,
   },
@@ -185,6 +212,7 @@ export const MOCK_FEATURED_PRODUCTS = MOCK_PRODUCTS.filter((p) => p.featured).ma
   originalPrice: p.compare_at_price,
   image: p.image,
   tagline: p.tagline,
+  collection: p.collection,
 }));
 
 export function getMockCategories(): MockCategory[] {
@@ -198,6 +226,7 @@ export function getMockProductBySlug(slug: string): MockProduct | undefined {
 export type MockShopFilters = {
   search?: string | null;
   category?: string;
+  collection?: string;
   priceMin?: number;
   priceMax?: number;
   minRating?: number;
@@ -210,6 +239,7 @@ export function filterMockProducts(filters: MockShopFilters = {}) {
   const {
     search,
     category = 'all',
+    collection,
     priceMin = 0,
     priceMax = 5000,
     minRating = 0,
@@ -226,8 +256,13 @@ export function filterMockProducts(filters: MockShopFilters = {}) {
       (p) =>
         p.name.toLowerCase().includes(q) ||
         p.category.toLowerCase().includes(q) ||
+        p.collection.toLowerCase().includes(q) ||
         (p.tagline?.toLowerCase().includes(q) ?? false)
     );
+  }
+
+  if (collection && collection !== 'all') {
+    results = results.filter((p) => p.collectionSlug === collection);
   }
 
   if (category !== 'all') {
@@ -304,33 +339,45 @@ export function mockProductToDetail(product: MockProduct) {
     compare_at_price: product.compare_at_price,
     images,
     category: product.category,
+    collection: product.collection,
+    collectionSlug: product.collectionSlug,
     rating: product.rating_avg,
     rating_avg: product.rating_avg,
     reviewCount: 0,
     stockCount: product.quantity,
     quantity: product.quantity,
     moq: product.moq,
-    colors: [] as string[],
-    colorHexMap: {} as Record<string, string>,
+    colors: product.colors ?? [],
+    colorHexMap: {
+      Chocolate: '#684D40',
+      Ivory: '#F5F0E8',
+      Espresso: '#4A342C',
+      Blush: '#D9B6B8',
+      Sage: '#A5AC93',
+      'Blush Stripe': '#E8C9CB',
+    } as Record<string, string>,
     variants: [] as unknown[],
-    sizes: [] as string[],
+    sizes: product.sizes ?? ['XS', 'S', 'M', 'L', 'XL'],
+    fabric: product.fabric ?? 'Premium stretch fabric.',
     features: [
-      'Hourglass focused fit',
-      'Nationwide delivery',
-      'Pay on delivery available',
+      'Designed for comfort and confidence',
+      'Moves from workout to everyday life',
+      'Available in XS–XL',
     ],
     featured: [
-      'Hourglass focused fit',
-      'Nationwide delivery',
-      'Pay on delivery available',
+      'Designed for comfort and confidence',
+      'Moves from workout to everyday life',
+      'Available in XS–XL',
     ],
-    care: 'Hand wash cold or gentle cycle. Air dry. Do not bleach. Avoid high heat.',
+    care: 'Wash cold on gentle. Hang dry. Avoid high heat.',
     preorderShipping: null,
   };
 }
 
 export function getRelatedMockProducts(product: MockProduct, limit = 4) {
-  return MOCK_PRODUCTS.filter((p) => p.id !== product.id && p.categorySlug === product.categorySlug)
+  return MOCK_PRODUCTS.filter(
+    (p) => p.id !== product.id && (p.collectionSlug === product.collectionSlug || p.categorySlug === product.categorySlug)
+  )
     .slice(0, limit)
     .map(mockProductToCard);
 }

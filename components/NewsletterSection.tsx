@@ -24,28 +24,30 @@ export default function NewsletterSection() {
   };
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-      <h3 className="font-serif text-[1.75rem] md:text-4xl text-brand-plum mb-3 md:mb-4">
-        Join The Shape List
+    <div className="max-w-xl mx-auto px-5 sm:px-6 text-center">
+      <p className="boutique-section-eyebrow">Newsletter</p>
+      <h3 className="font-serif text-[1.75rem] md:text-4xl text-brand-plum mb-4 italic font-medium">
+        Stay effortlessly in the know
       </h3>
-      <p className="text-brand-plum/65 text-sm md:text-base mb-6 md:mb-8 max-w-lg mx-auto leading-relaxed">
-        New drops, fit tips and offers: be first when the next silhouette ready piece lands.
+      <div className="sesa-gold-rule mb-5" />
+      <p className="text-brand-plum/55 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed font-light">
+        New drops, soft launches and collection notes. First for the SESA circle.
       </p>
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
         <input
           type="email"
           required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
-          placeholder="Enter your email address"
+          placeholder="Email address"
           className="flex-1 boutique-input !py-3.5 text-center sm:text-left"
         />
-        <button type="submit" disabled={isSubmitting} className="boutique-btn-primary disabled:opacity-70">
-          {isSubmitting ? 'Joining…' : 'Get updates'}
+        <button type="submit" disabled={isSubmitting} className="boutique-btn-primary disabled:opacity-70 shrink-0">
+          {isSubmitting ? 'Joining…' : 'Subscribe'}
         </button>
       </form>
       {submitStatus === 'success' && (
-        <p className="mt-4 text-sm text-brand-burgundy font-medium">Welcome to ShapewearBoss.</p>
+        <p className="mt-5 text-sm text-brand-burgundy font-light tracking-wide">Welcome to SESA.</p>
       )}
     </div>
   );

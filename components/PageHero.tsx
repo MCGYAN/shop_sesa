@@ -29,23 +29,22 @@ export default function PageHero({ title, subtitle, backgroundImage, eyebrow = S
         <>
           <div className="absolute -top-24 -right-16 h-80 w-80 rounded-full bg-brand-rose/10 blur-3xl" />
           <div className="absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-brand-sage/20 blur-3xl" />
-          <div className="absolute bottom-0 left-0 h-px w-full bg-gradient-to-r from-transparent via-brand-rose/25 to-transparent" />
         </>
       )}
 
       <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18 text-center z-10 flex flex-col items-center">
-        <span className="inline-flex items-center gap-3 bg-white/70 backdrop-blur-sm border border-brand-rose/15 rounded-full px-5 py-2 text-brand-rose text-[10px] md:text-xs tracking-[0.32em] uppercase font-semibold mb-5 animate-fade-in-up">
-          <span className="w-6 md:w-10 h-px bg-brand-rose/40" />
+        <span className="inline-flex items-center text-brand-gold text-[10px] md:text-[11px] tracking-[0.32em] uppercase font-medium mb-5 animate-fade-in-up">
           {eyebrow}
-          <span className="w-6 md:w-10 h-px bg-brand-rose/40" />
         </span>
 
-        <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] text-brand-plum mb-4 md:mb-5 leading-[1.08] animate-fade-in-up animate-delay-100 px-2">
+        <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] text-brand-plum mb-4 md:mb-5 leading-[1.08] animate-fade-in-up animate-delay-100 px-2 italic font-medium">
           {title}
         </h1>
 
+        <div className="sesa-gold-rule mb-5 animate-fade-in-up animate-delay-100" />
+
         {subtitle && (
-          <p className="text-sm sm:text-base md:text-lg text-brand-plum/70 max-w-2xl mx-auto leading-relaxed font-light animate-fade-in-up animate-delay-200 px-4">
+          <p className="text-sm sm:text-base md:text-lg text-brand-plum/55 max-w-2xl mx-auto leading-relaxed font-light animate-fade-in-up animate-delay-200 px-4">
             {subtitle}
           </p>
         )}

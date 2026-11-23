@@ -40,11 +40,9 @@ function ShopContent() {
   useEffect(() => {
     const category = searchParams.get('category');
     const sort = searchParams.get('sort');
-    const search = searchParams.get('search');
 
     if (category) setSelectedCategory(category);
     if (sort) setSortBy(sort);
-    // Search is handled in the fetch function via searchParams directly or we could add a state for it
   }, [searchParams]);
 
   // Fetch Categories
@@ -76,9 +74,11 @@ function ShopContent() {
         const search = searchParams.get('search');
 
         if (isMockCatalogMode()) {
+          const collection = searchParams.get('collection') || undefined;
           const { products, total } = filterMockProducts({
             search,
             category: selectedCategory,
+            collection,
             priceMin: priceRange[0],
             priceMax: priceRange[1],
             minRating: selectedRating,
@@ -197,7 +197,7 @@ function ShopContent() {
               name: p.name,
               price: p.price,
               originalPrice: p.compare_at_price,
-              image: p.product_images?.[0]?.url || 'https://via.placeholder.com/800x800?text=No+Image',
+              image: p.product_images?.[0]?.url || '',
               rating: p.rating_avg || 0,
               reviewCount: 0, // Need to implement reviews relation
               badge: p.compare_at_price > p.price ? 'Sale' : undefined, // Simple badge logic
@@ -230,7 +230,7 @@ function ShopContent() {
       <PageHero
         eyebrow={`${SITE_NAME} Collection`}
         title="Shop"
-        subtitle="Waist trainers, BBL corsets, seamless shapewear and fajas, for the fit you want."
+        subtitle="Comfortable pieces. Beautifully considered. Made to move with you."
       />
 
       <div className="lg:hidden glass-cream border-b border-brand-rose/15 py-3 px-4 sticky top-16 z-30">

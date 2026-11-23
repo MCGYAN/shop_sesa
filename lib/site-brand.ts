@@ -1,22 +1,26 @@
 /**
- * ShapewearBoss brand identity & site copy
- * Palette: Deep Burgundy + Champagne Gold + Warm Nude
+ * SESA brand identity & site copy
+ * Concept: Editorial Luxury Boutique
+ * Essence: Effortlessly You. Confidence in every moment.
  */
 
-export const SITE_NAME = 'ShapewearBoss';
-export const SITE_SHORT_NAME = 'ShapewearBoss';
+export const SITE_NAME = 'SESA';
+export const SITE_SHORT_NAME = 'SESA';
 export const SITE_DESCRIPTION =
-  'Premium waist trainers, BBL corsets, seamless shapewear and fajas for women who want an hourglass fit, confidence in how every outfit sits.';
-export const SITE_TAGLINE = 'Shape the Confidence.';
-export const SITE_HERO_TAGLINE = 'Body shaping that transforms how you show up.';
+  'Premium activewear and loungewear for women who want to look beautifully put together, and feel comfortable in their own skin.';
+export const SITE_TAGLINE = 'Effortlessly You.';
+export const SITE_HERO_TAGLINE = 'Comfort in every move. Confidence in every moment.';
 export const SITE_LOCATION_TAGLINE = 'Ghana';
 
-export const HERO_HEADLINE = 'Your Silhouette. Your Power.';
+export const HERO_EYEBROW = 'New collection available';
+export const HERO_HEADLINE = 'Made for every moment.';
 export const HERO_SUBHEADLINE =
-  'Waist trainers, BBL corsets, seamless shapewear and fajas, made for the hourglass look. Shop nationwide with pay on delivery.';
+  'Comfortable pieces. Beautifully considered. Made to move with you.';
+export const HERO_CLOSER_HEADLINE = 'Feel good. Look good. Be you.';
+export const HERO_CLOSER_BODY = 'Discover pieces designed to move with you.';
 
-export const SITE_URL = 'https://shapewearboss.com';
-export const CONTACT_EMAIL = 'hello@shapewearboss.com';
+export const SITE_URL = 'https://sesa.store';
+export const CONTACT_EMAIL = 'hello@sesa.store';
 export const CONTACT_PHONE = '';
 export const CONTACT_PHONE_DISPLAY = 'WhatsApp to order';
 export const CONTACT_PHONE_SECONDARY = '';
@@ -27,7 +31,7 @@ export const BUSINESS_ADDRESS = 'Ghana';
 export const BUSINESS_CITY = 'Accra';
 export const BUSINESS_COUNTRY = 'Ghana';
 
-export const LOGO_VERSION = '1';
+export const LOGO_VERSION = '2';
 export const LOGO_PATH = `/logo.png?v=${LOGO_VERSION}`;
 export const HEADER_LOGO_PATH = LOGO_PATH;
 export const FOOTER_LOGO_PATH = LOGO_PATH;
@@ -39,71 +43,125 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 }
 
 export const OG_IMAGE_PATH = '/og-image.png';
-export const HERO_IMAGE_VERSION = '1';
-export const HERO_IMAGE_PATH = `/hero-2.jpg?v=${HERO_IMAGE_VERSION}`;
+export const HERO_IMAGE_VERSION = '16';
+export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`;
 
+/** Desktop 16:9; mobile true 9:16 with light open space for on-image type. */
 export const HERO_SLIDES = [
   {
-    src: `/hero-1.jpg?v=${HERO_IMAGE_VERSION}`,
-    alt: 'ShapewearBoss waist cinching bodysuit, adjustable compression for an hourglass waist',
-  },
-  {
-    src: `/hero-2.jpg?v=${HERO_IMAGE_VERSION}`,
-    alt: 'Seamless shapewear bodysuit, smooth silhouette and confident curves',
-  },
-  {
-    src: `/hero-3.jpg?v=${HERO_IMAGE_VERSION}`,
-    alt: 'BBL enhancing shapewear, sculpted hips and a defined waist',
+    desktop: `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobile: `/hero-slide-1-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'SESA campaign — women in chocolate activewear',
   },
 ] as const;
 
 export const SOCIAL_INSTAGRAM = '';
 export const SOCIAL_FACEBOOK = '';
-export const SOCIAL_TIKTOK = '';
+export const SOCIAL_TIKTOK = 'https://www.tiktok.com/@sesa';
 export const SOCIAL_SNAPCHAT = '';
 
-export const DEFAULT_PRODUCT_BRAND = 'ShapewearBoss';
-export const CATALOG_PDF_PREFIX = 'shapewearboss-catalog';
+export const DEFAULT_PRODUCT_BRAND = 'SESA';
+export const CATALOG_PDF_PREFIX = 'sesa-catalog';
 
+export const FEATURED_BENEFITS = [
+  { label: 'Move', title: 'Comfort In Every Move' },
+  { label: 'Feel', title: 'Confidence In Every Moment' },
+  { label: 'Live', title: 'Gym To Travel To Home' },
+  { label: 'You', title: 'Beautiful In The Body You Have' },
+] as const;
+
+/** Primary shop categories for editorial boutique */
 export const SHOP_CATEGORIES = [
-  { label: 'Waist Trainers', href: '/shop?category=waist-trainers' },
-  { label: 'BBL Corsets', href: '/shop?category=bbl-corsets' },
-  { label: 'Seamless Shapewear', href: '/shop?category=seamless-shapewear' },
-  { label: 'Bodysuits & Fajas', href: '/shop?category=bodysuits-fajas' },
+  { label: 'Activewear', href: '/shop?category=activewear' },
+  { label: 'Athleisure', href: '/shop?category=athleisure' },
+  { label: 'Loungewear', href: '/shop?category=loungewear' },
+  { label: 'Accessories', href: '/shop?category=accessories' },
+] as const;
+
+/** Named collections, each with its own colour story */
+export const SESA_COLLECTIONS = [
+  {
+    id: 'choco',
+    name: 'The Choco Collection',
+    slug: 'choco',
+    description: 'Rich chocolate tones for workout-to-travel ease.',
+    href: '/shop?collection=choco',
+    image: '/products/choco-swirl-set.jpg',
+  },
+  {
+    id: 'movement',
+    name: 'The Movement Collection',
+    slug: 'movement',
+    description: 'Activewear engineered for soft strength.',
+    href: '/shop?collection=movement',
+    image: '/categories/activewear.jpg',
+  },
+  {
+    id: 'everyday',
+    name: 'The Everyday Edit',
+    slug: 'everyday',
+    description: 'Athleisure that carries you through the day.',
+    href: '/shop?collection=everyday',
+    image: '/products/sage-second-skin-set.jpg',
+  },
+  {
+    id: 'soft-living',
+    name: 'The Soft Living Collection',
+    slug: 'soft-living',
+    description: 'Loungewear for slow mornings and easy evenings.',
+    href: '/shop?collection=soft-living',
+    image: '/categories/loungewear.jpg',
+  },
 ] as const;
 
 export const CUSTOMER_REVIEWS = [
   {
-    text: 'My dresses finally sit the way I want. The waist looks snatched without feeling trapped all day.',
+    text: 'I look good. I feel good. I don’t need to try too hard. That’s the SESA effect.',
     rating: 5,
   },
   {
-    text: 'Ordered on WhatsApp, paid on delivery, and the BBL corset gave me the curve I was after. Packaging was neat.',
+    text: 'From morning workout to catching a flight, I stayed comfortable without compromising how I looked.',
     rating: 5,
   },
   {
-    text: 'Seamless under my office wear, no lines, just a smoother silhouette. I feel more confident walking into rooms.',
+    text: 'Soft, beautiful, confident at the same time. The fit makes me feel put together in my own skin.',
     rating: 5,
   },
   {
-    text: 'This is not just underwear. It is how my outfits look finished. ShapewearBoss gets the assignment.',
+    text: 'I stopped overthinking my outfit. SESA just works for my whole day.',
     rating: 5,
   },
 ] as const;
 
-export const ABOUT_HEADLINE = 'Confidence In How You Fit';
+export const ABOUT_HEADLINE = 'Effortlessly You.';
 export const ABOUT_BODY =
-  'is a women’s body shaping brand for the hourglass look: waist trainers, BBL corsets, seamless shapewear, bodysuits and fajas. We sell appearance transformation: the confidence of clothes that skim, lift and define. Shop via TikTok, WhatsApp and nationwide delivery with pay on delivery.';
+  'sells the feeling of effortless confidence. Clothing that lets you look beautifully put together while staying comfortable in your own skin. Looking good should feel effortless.';
 
-/** PWA / browser theme. Keep in sync with brand.rose in tailwind.config.js. */
-export const THEME_COLOR = '#641D35';
-export const THEME_SURFACE = '#E8D5C8';
+export const SIZE_GUIDE = [
+  { size: 'XS', bust: '78–82', waist: '60–64', hip: '84–88' },
+  { size: 'S', bust: '82–86', waist: '64–68', hip: '88–92' },
+  { size: 'M', bust: '86–90', waist: '68–72', hip: '92–96' },
+  { size: 'L', bust: '90–96', waist: '72–78', hip: '96–102' },
+  { size: 'XL', bust: '96–102', waist: '78–84', hip: '102–108' },
+] as const;
+
+export const DELIVERY_NOTES = [
+  'Nationwide delivery across Ghana',
+  'Pay on delivery available on eligible orders',
+  'Easy WhatsApp support for sizing and orders',
+] as const;
+
+/** PWA / browser theme. Keep in sync with brand.DEFAULT in tailwind.config.js. */
+export const THEME_COLOR = '#642238';
+export const THEME_SURFACE = '#F5F0E8';
 
 export const BRAND_COLORS = {
-  burgundy: '#641D35',
-  gold: '#D6B58A',
-  nude: '#E8D5C8',
-  charcoal: '#292125',
-  cream: '#F6EEE8',
+  burgundy: '#642238',
+  gold: '#C8A45D',
+  ivory: '#F5F0E8',
+  cocoa: '#684D40',
+  sage: '#A5AC93',
+  blush: '#D9B6B8',
+  ink: '#2C1F24',
   white: '#FFFFFF',
 } as const;

@@ -13,13 +13,11 @@ const siteUrl = process.env.NEXT_PUBLIC_APP_URL || SITE_URL;
 
 export const SEO_KEYWORDS = [
   SITE_NAME,
-  'shapewear Ghana',
-  'waist trainer Accra',
-  'BBL corset',
-  'seamless shapewear',
-  'faja Ghana',
-  'body shaper',
-  'hourglass shapewear',
+  'activewear Ghana',
+  'athleisure Accra',
+  'loungewear',
+  'women matching sets',
+  'premium clothing',
   BUSINESS_CITY,
   BUSINESS_COUNTRY,
 ].filter(Boolean);
@@ -67,32 +65,32 @@ export function buildPageMetadata({
 export const pageSeoTemplates = {
   home: () =>
     buildPageMetadata({
-      title: `${SITE_NAME} | Shapewear & Body Confidence`,
+      title: `${SITE_NAME} | Effortlessly You`,
       description: SITE_DESCRIPTION,
       path: '/',
     }),
   shop: () =>
     buildPageMetadata({
-      title: `Shop Shapewear | ${SITE_NAME}`,
-      description: `Browse waist trainers, BBL corsets, seamless shapewear and fajas at ${SITE_NAME}. Nationwide delivery and pay on delivery.`,
+      title: `Shop | ${SITE_NAME}`,
+      description: `Shop activewear, athleisure and loungewear at ${SITE_NAME}. Comfort in every move. Confidence in every moment.`,
       path: '/shop',
     }),
   categories: () =>
     buildPageMetadata({
       title: `Collections | ${SITE_NAME}`,
-      description: `Shop waist trainers, BBL corsets, seamless shapewear and bodysuits at ${SITE_NAME}.`,
+      description: `Explore SESA collections — activewear, athleisure and loungewear made for every moment.`,
       path: '/categories',
     }),
   about: () =>
     buildPageMetadata({
       title: `About | ${SITE_NAME}`,
-      description: `Meet ${SITE_NAME}, a women’s body shaping brand for the hourglass look. Based in ${BUSINESS_ADDRESS}.`,
+      description: `Meet ${SITE_NAME}. Looking good should feel effortless. Based in ${BUSINESS_ADDRESS}.`,
       path: '/about',
     }),
   contact: () =>
     buildPageMetadata({
       title: `Contact | ${SITE_NAME}`,
-      description: `WhatsApp ${SITE_NAME} to order waist trainers, BBL corsets and seamless shapewear.`,
+      description: `Contact ${SITE_NAME} for orders, sizing help and support.`,
       path: '/contact',
     }),
 };

@@ -1,16 +1,16 @@
 {
-  "name": "ShapewearBoss",
-  "short_name": "ShapewearBoss",
-  "description": "Shape the Confidence.",
+  "name": "SESA",
+  "short_name": "SESA",
+  "description": "Effortlessly You.",
   "start_url": "/?source=pwa",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#E8D5C8",
-  "theme_color": "#641D35",
+  "background_color": "#F5F0E8",
+  "theme_color": "#642238",
   "dir": "ltr",
   "lang": "en",
-  "categories": ["shopping", "fashion"],
+  "categories": ["shopping", "fashion", "lifestyle"],
   "icons": [
     {
       "src": "/icon-192.png",
@@ -27,7 +27,7 @@
   ],
   "shortcuts": [
     {
-      "name": "Shop Shapewear",
+      "name": "Shop Collection",
       "short_name": "Shop",
       "url": "/shop?source=pwa-shortcut",
       "icons": [{ "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" }]

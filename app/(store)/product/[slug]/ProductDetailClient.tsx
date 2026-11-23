@@ -10,6 +10,7 @@ import {
   isMockCatalogMode,
   mockProductToDetail,
 } from '@/lib/mock-catalog';
+import { WHATSAPP_URL, SIZE_GUIDE, DELIVERY_NOTES } from '@/lib/site-brand';
 import { cachedQuery } from '@/lib/query-cache';
 import ProductCard from '@/components/ProductCard';
 import ProductReviews from '@/components/ProductReviews';
@@ -66,8 +67,10 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
             setLoading(false);
             return;
           }
-          setProduct(mockProductToDetail(mock));
+          const detail = mockProductToDetail(mock);
+          setProduct(detail);
           setRelatedProducts(getRelatedMockProducts(mock));
+          if (detail.colors?.[0]) setSelectedColor(detail.colors[0]);
           setLoading(false);
           return;
         }
@@ -140,11 +143,6 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
           preorderShipping: productData.metadata?.preorder_shipping || null
         };
 
-        // Ensure at least one image/placeholder
-        if (transformedProduct.images.length === 0) {
-          transformedProduct.images = ['https://via.placeholder.com/800x800?text=No+Image'];
-        }
-
         setProduct(transformedProduct);
 
         // Set initial quantity to MOQ
@@ -183,7 +181,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 slug: p.slug,
                 name: p.name,
                 price: p.price,
-                image: p.product_images?.[0]?.url || 'https://via.placeholder.com/800?text=No+Image',
+                image: p.product_images?.[0]?.url || '',
                 rating: p.rating_avg || 0,
                 reviewCount: 0,
                 inStock: effectiveStock > 0,
@@ -320,16 +318,24 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
               <div>
-                <div className="relative aspect-square rounded-3xl overflow-hidden bg-brand-ivory mb-4 shadow-[0_20px_60px_rgba(10,10,10,0.14)] border border-brand-gold/20">
-                  <Image
-                    src={product.images[selectedImage]}
-                    alt={product.name}
-                    fill
-                    className="object-cover object-center"
-                    sizes="(max-width: 1024px) 100vw, 50vw"
-                    priority
-                    quality={80}
-                  />
+                <div className="relative aspect-[3/4] md:aspect-square overflow-hidden bg-brand-latte mb-4 border border-brand-burgundy/10">
+                  {product.images?.[selectedImage] ? (
+                    <Image
+                      src={product.images[selectedImage]}
+                      alt={product.name}
+                      fill
+                      className="object-cover object-center"
+                      sizes="(max-width: 1024px) 100vw, 50vw"
+                      priority
+                      quality={80}
+                    />
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center p-8">
+                      <span className="font-serif text-2xl md:text-3xl text-brand-plum text-center leading-snug">
+                        {product.name}
+                      </span>
+                    </div>
+                  )}
                   {discount > 0 && (
                     <span className="absolute top-5 right-5 bg-brand-black text-brand-gold text-xs md:text-sm font-semibold px-4 py-2 rounded-full border border-brand-gold/25">
                       Save {discount}%
@@ -360,17 +366,29 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 )}
               </div>
 
-              <div className="boutique-panel !rounded-3xl p-5 sm:p-7">
+              <div className="bg-brand-ivory/60 border border-brand-burgundy/10 p-5 sm:p-8">
                 <div className="flex items-start justify-between mb-4">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.24em] text-brand-gold font-bold mb-2">{product.category}</p>
-                    <h1 className="text-3xl lg:text-4xl font-serif text-brand-black mb-3 leading-tight">{renderNameWithPlainAmpersand(product.name)}</h1>
+                    <p className="text-[10px] uppercase tracking-[0.28em] text-brand-gold font-medium mb-2">
+                      {product.collection || product.category}
+                    </p>
+                    <h1 className="text-3xl lg:text-4xl font-serif text-brand-plum mb-3 leading-tight italic font-medium">
+                      {renderNameWithPlainAmpersand(product.name)}
+                    </h1>
+                    {product.collectionSlug && (
+                      <Link
+                        href={`/shop?collection=${product.collectionSlug}`}
+                        className="text-[11px] uppercase tracking-[0.18em] text-brand-mocha/70 hover:text-brand-burgundy transition-colors"
+                      >
+                        View collection
+                      </Link>
+                    )}
                   </div>
                   <button
                     onClick={() => setIsWishlisted(!isWishlisted)}
-                    className="w-11 h-11 flex items-center justify-center border border-brand-gold/35 hover:border-brand-gold bg-brand-ivory/30 rounded-full transition-colors cursor-pointer"
+                    className="w-11 h-11 flex items-center justify-center border border-brand-burgundy/15 hover:border-brand-gold bg-brand-cream rounded-sm transition-colors cursor-pointer"
                   >
-                    <i className={`${isWishlisted ? 'ri-heart-fill text-brand-gold' : 'ri-heart-line text-brand-brown'} text-xl`}></i>
+                    <i className={`${isWishlisted ? 'ri-heart-fill text-brand-burgundy' : 'ri-heart-line text-brand-mocha'} text-xl`}></i>
                   </button>
                 </div>
 
@@ -399,7 +417,83 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   )}
                 </div>
 
-                <p className="text-brand-brown leading-relaxed mb-8 text-base md:text-lg">{product.description}</p>
+                <p className="text-brand-mocha/80 leading-relaxed mb-6 text-base md:text-lg font-light">{product.description}</p>
+
+                {product.fabric && (
+                  <p className="text-sm text-brand-plum/70 mb-8 border-l-2 border-brand-gold/50 pl-4 font-light">
+                    <span className="block text-[10px] uppercase tracking-[0.2em] text-brand-gold mb-1 font-medium">Fabric</span>
+                    {product.fabric}
+                  </p>
+                )}
+
+                {/* Simple colour selector for mock / non-variant products */}
+                {!hasVariants && product.colors?.length > 0 && (
+                  <div className="mb-6">
+                    <label className="block text-[11px] uppercase tracking-[0.2em] text-brand-plum font-medium mb-3">
+                      Colour{' '}
+                      {selectedColor ? (
+                        <span className="text-brand-gold normal-case tracking-normal">{selectedColor}</span>
+                      ) : null}
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {product.colors.map((color: string) => (
+                        <button
+                          key={color}
+                          type="button"
+                          onClick={() => setSelectedColor(color)}
+                          className={`inline-flex items-center gap-2 px-4 py-2 border text-sm transition-all ${
+                            selectedColor === color
+                              ? 'border-brand-burgundy bg-brand-burgundy text-brand-cream'
+                              : 'border-brand-burgundy/20 text-brand-plum hover:border-brand-gold'
+                          }`}
+                        >
+                          <span
+                            className="w-4 h-4 rounded-full border border-black/10"
+                            style={{ backgroundColor: product.colorHexMap?.[color] || colorNameToHex(color) }}
+                          />
+                          {color}
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {/* Simple size selector for mock / non-variant products */}
+                {!hasVariants && product.sizes?.length > 0 && (
+                  <div className="mb-8">
+                    <label className="block text-[11px] uppercase tracking-[0.2em] text-brand-plum font-medium mb-3">
+                      Size{' '}
+                      {selectedSize ? (
+                        <span className="text-brand-gold normal-case tracking-normal">{selectedSize}</span>
+                      ) : (
+                        <span className="text-brand-mocha/50 normal-case tracking-normal text-sm">Select a size</span>
+                      )}
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {product.sizes.map((size: string) => (
+                        <button
+                          key={size}
+                          type="button"
+                          onClick={() => setSelectedSize(size)}
+                          className={`min-w-[3rem] px-4 py-2.5 border text-sm font-medium transition-all ${
+                            selectedSize === size
+                              ? 'border-brand-burgundy bg-brand-burgundy text-brand-cream'
+                              : 'border-brand-burgundy/20 text-brand-plum hover:border-brand-gold'
+                          }`}
+                        >
+                          {size}
+                        </button>
+                      ))}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('size-guide')}
+                      className="mt-3 text-[11px] uppercase tracking-[0.16em] text-brand-gold hover:text-brand-burgundy transition-colors"
+                    >
+                      Size guide
+                    </button>
+                  </div>
+                )}
 
                 {/* Color Selector */}
                 {hasVariants && product.colors.length > 0 && (
@@ -609,44 +703,65 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <div className="flex flex-col sm:flex-row gap-3 mb-4">
                   <button
-                    disabled={activeStock === 0 || needsVariantSelection || needsColorSelection}
-                    className={`flex-1 boutique-btn-primary !py-4 !text-base w-full sm:w-auto ${(activeStock === 0 || needsVariantSelection || needsColorSelection) ? 'opacity-50 cursor-not-allowed hover:translate-y-0' : ''}`}
+                    disabled={
+                      activeStock === 0 ||
+                      needsVariantSelection ||
+                      needsColorSelection ||
+                      (!hasVariants && product.sizes?.length > 0 && !selectedSize)
+                    }
+                    className={`flex-1 boutique-btn-primary !py-4 w-full sm:w-auto ${
+                      activeStock === 0 ||
+                      needsVariantSelection ||
+                      needsColorSelection ||
+                      (!hasVariants && product.sizes?.length > 0 && !selectedSize)
+                        ? 'opacity-50 cursor-not-allowed hover:translate-y-0'
+                        : ''
+                    }`}
                     onClick={handleAddToCart}
                   >
-                    <i className="ri-shopping-cart-line text-xl"></i>
-                    <span>{activeStock === 0 ? 'Out of Stock' : needsColorSelection ? 'Select a Color' : needsVariantSelection ? 'Select a Variant' : 'Add to Cart'}</span>
+                    <i className="ri-shopping-bag-3-line text-lg"></i>
+                    <span>
+                      {activeStock === 0
+                        ? 'Out of stock'
+                        : needsColorSelection
+                          ? 'Select a colour'
+                          : needsVariantSelection
+                            ? 'Select a size'
+                            : !hasVariants && product.sizes?.length > 0 && !selectedSize
+                              ? 'Select a size'
+                              : 'Add to bag'}
+                    </span>
                   </button>
                   {activeStock > 0 && !needsVariantSelection && !needsColorSelection && (
-                    <button
-                      onClick={handleBuyNow}
-                      className="sm:w-auto boutique-btn-secondary !py-4"
-                    >
-                      Buy Now
+                    <button onClick={handleBuyNow} className="sm:w-auto boutique-btn-secondary !py-4">
+                      Buy now
                     </button>
                   )}
                 </div>
 
-                <div className="border-t border-brand-gold/20 pt-6 space-y-4">
-                  <div className="flex items-center text-brand-brown">
-                    <i className="ri-store-2-line text-xl text-brand-gold mr-3"></i>
-                    <span>Free store pickup available</span>
-                  </div>
-                  <div className="flex items-center text-brand-brown">
-                    <i className="ri-arrow-left-right-line text-xl text-brand-gold mr-3"></i>
-                    <span>30-day easy returns and exchanges</span>
-                  </div>
-                  <div className="flex items-center text-brand-brown">
-                    <i className="ri-shield-check-line text-xl text-brand-gold mr-3"></i>
-                    <span>Secure payment & buyer protection</span>
-                  </div>
-                  {product.sku && (
-                    <div className="flex items-center text-brand-brown">
-                      <i className="ri-barcode-line text-xl text-brand-gold mr-3"></i>
-                      <span>SKU: {product.sku}</span>
+                <a
+                  href={
+                    WHATSAPP_URL && WHATSAPP_URL !== 'https://wa.me/'
+                      ? `${WHATSAPP_URL}?text=${encodeURIComponent(`Hi SESA, I'm interested in ${product.name}`)}`
+                      : '/contact'
+                  }
+                  target={WHATSAPP_URL && WHATSAPP_URL !== 'https://wa.me/' ? '_blank' : undefined}
+                  rel={WHATSAPP_URL && WHATSAPP_URL !== 'https://wa.me/' ? 'noopener noreferrer' : undefined}
+                  className="mb-8 inline-flex w-full items-center justify-center gap-2 border border-brand-burgundy/15 py-3.5 text-[11px] uppercase tracking-[0.18em] text-brand-plum hover:border-brand-gold hover:text-brand-burgundy transition-colors"
+                >
+                  <i className="ri-whatsapp-line text-lg text-brand-gold" />
+                  WhatsApp us about this piece
+                </a>
+
+                <div className="border-t border-brand-burgundy/10 pt-6 space-y-3">
+                  {DELIVERY_NOTES.map((note) => (
+                    <div key={note} className="flex items-start text-brand-mocha text-sm font-light">
+                      <i className="ri-checkbox-circle-line text-brand-gold text-lg mr-3 mt-0.5" />
+                      <span>{note}</span>
                     </div>
-                  )}
+                  ))}
                 </div>
               </div>
             </div>
@@ -657,16 +772,23 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="border-b border-brand-gold/25 mb-8">
               <div className="flex space-x-4 sm:space-x-8 overflow-x-auto">
-                {['description', 'features', 'care', 'reviews'].map((tab) => (
+                {[
+                  { id: 'description', label: 'Description' },
+                  { id: 'features', label: 'Details' },
+                  { id: 'size-guide', label: 'Size guide' },
+                  { id: 'care', label: 'Care' },
+                  { id: 'reviews', label: 'Reviews' },
+                ].map((tab) => (
                   <button
-                    key={tab}
-                    onClick={() => setActiveTab(tab)}
-                    className={`pb-4 font-semibold transition-colors relative whitespace-nowrap cursor-pointer ${activeTab === tab
-                      ? 'text-brand-gold border-b-2 border-brand-gold'
-                      : 'text-brand-brown hover:text-brand-black'
-                      }`}
+                    key={tab.id}
+                    onClick={() => setActiveTab(tab.id)}
+                    className={`pb-4 font-medium text-[11px] uppercase tracking-[0.18em] transition-colors relative whitespace-nowrap cursor-pointer ${
+                      activeTab === tab.id
+                        ? 'text-brand-burgundy border-b-2 border-brand-gold'
+                        : 'text-brand-mocha hover:text-brand-plum'
+                    }`}
                   >
-                    {tab.charAt(0).toUpperCase() + tab.slice(1)}
+                    {tab.label}
                   </button>
                 ))}
               </div>
@@ -674,21 +796,58 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
             {activeTab === 'description' && (
               <div className="prose max-w-none">
-                <p className="text-brand-brown text-lg leading-relaxed">{product.description}</p>
+                <p className="text-brand-mocha text-lg leading-relaxed font-light">{product.description}</p>
+                {product.fabric && (
+                  <p className="mt-6 text-brand-plum/70">
+                    <strong className="font-medium text-brand-plum">Fabric: </strong>
+                    {product.fabric}
+                  </p>
+                )}
               </div>
             )}
 
             {activeTab === 'features' && (
               <div>
-                <h3 className="text-2xl font-serif text-brand-black mb-6">Key Features</h3>
+                <h3 className="text-2xl font-serif text-brand-plum mb-6 italic">Key details</h3>
                 <ul className="grid md:grid-cols-2 gap-4">
                   {product.features.map((feature: string, index: number) => (
                     <li key={index} className="flex items-start">
                       <i className="ri-checkbox-circle-fill text-brand-gold text-xl mr-3 mt-1"></i>
-                      <span className="text-brand-brown text-lg">{feature}</span>
+                      <span className="text-brand-mocha text-lg font-light">{feature}</span>
                     </li>
                   ))}
                 </ul>
+              </div>
+            )}
+
+            {activeTab === 'size-guide' && (
+              <div>
+                <h3 className="text-2xl font-serif text-brand-plum mb-3 italic">Size guide</h3>
+                <p className="text-brand-mocha/70 text-sm font-light mb-6">
+                  Measurements in centimetres. If you are between sizes, we recommend sizing up for ease.
+                </p>
+                <div className="overflow-x-auto border border-brand-burgundy/10">
+                  <table className="w-full text-sm text-left">
+                    <thead className="bg-brand-cream text-[10px] uppercase tracking-[0.18em] text-brand-mocha">
+                      <tr>
+                        <th className="px-4 py-3 font-medium">Size</th>
+                        <th className="px-4 py-3 font-medium">Bust</th>
+                        <th className="px-4 py-3 font-medium">Waist</th>
+                        <th className="px-4 py-3 font-medium">Hip</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {SIZE_GUIDE.map((row) => (
+                        <tr key={row.size} className="border-t border-brand-burgundy/10 text-brand-plum">
+                          <td className="px-4 py-3 font-medium">{row.size}</td>
+                          <td className="px-4 py-3 font-light">{row.bust}</td>
+                          <td className="px-4 py-3 font-light">{row.waist}</td>
+                          <td className="px-4 py-3 font-light">{row.hip}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
               </div>
             )}
 

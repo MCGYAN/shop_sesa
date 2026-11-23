@@ -20,7 +20,7 @@ function mapCategories(categoriesData: MockCategory[]) {
     const style = palette[i % palette.length];
     return {
       ...c,
-      image: c.image_url || 'https://via.placeholder.com/600x400?text=Category',
+      image: c.image_url || '',
       color: style.color,
       icon: style.icon,
       productCount: 'Browse',
@@ -51,7 +51,7 @@ export default async function CategoriesPage() {
       <PageHero
         eyebrow="Collections"
         title="Shop by Category"
-        subtitle="Shop dresses, sets, tops, jeans, accessories, and more."
+        subtitle="Activewear, athleisure, loungewear and accessories — made to move with you."
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -63,15 +63,23 @@ export default async function CategoriesPage() {
                 href={`/shop?category=${category.slug}`}
                 className="group boutique-panel overflow-hidden !rounded-2xl boutique-card-hover !p-0"
               >
-                <div className="relative h-52 overflow-hidden boutique-image-zoom">
-                  <img
-                    src={category.image}
-                    alt={category.name}
-                    className="boutique-img-target w-full h-full object-cover"
-                  />
-                  <span className="boutique-image-shine" aria-hidden />
-                  <span className="boutique-image-vignette opacity-70 group-active:opacity-100" aria-hidden />
-                  <div className="absolute inset-0 z-[4] bg-gradient-to-t from-brand-plum/80 via-brand-plum/20 to-transparent transition-opacity duration-300 group-active:from-brand-plum/90" />
+                <div className={`relative h-52 overflow-hidden boutique-image-zoom bg-gradient-to-br ${category.color}`}>
+                  {category.image ? (
+                    <>
+                      <img
+                        src={category.image}
+                        alt={category.name}
+                        className="boutique-img-target w-full h-full object-cover"
+                      />
+                      <span className="boutique-image-shine" aria-hidden />
+                      <span className="boutique-image-vignette opacity-70 group-active:opacity-100" aria-hidden />
+                      <div className="absolute inset-0 z-[4] bg-gradient-to-t from-brand-plum/80 via-brand-plum/20 to-transparent transition-opacity duration-300 group-active:from-brand-plum/90" />
+                    </>
+                  ) : (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <i className={`${category.icon} text-5xl text-brand-cream/80`} />
+                    </div>
+                  )}
                 </div>
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-3">

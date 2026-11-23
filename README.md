@@ -1,11 +1,14 @@
-# ShapewearBoss
+# SESA
 
-> Premium women’s shapewear and body-confidence fashion in Ghana — Shape the Confidence.
+> Effortlessly You. — Comfort in every move. Confidence in every moment.
+
+Premium women’s activewear, athleisure and loungewear.
 
 ## Getting Started
 
 ```bash
-npm install
+npm install --ignore-scripts
+npm run assets:sesa
 cp .env.example .env.local
 npm run dev
 ```
@@ -14,22 +17,18 @@ Open [http://localhost:3000](http://localhost:3000). Without Supabase keys, the 
 
 ## Brand
 
+- Concept: **Editorial Luxury Boutique**
 - Identity & copy: `lib/site-brand.ts`
-- Colors: Deep Burgundy `#641D35`, Champagne Gold `#D6B58A`, Warm Nude `#E8D5C8`, Soft Charcoal `#292125`
-- Tokens: `app/globals.css` and `tailwind.config.js`
-- Assets: `public/logo.png`, `public/hero-1.jpg` … `hero-3.jpg`
-
-Hero slider interval is **2 seconds** (`components/HeroImageSlider.tsx`).
+- Essence: **Looking good should feel effortless.** / **Effortlessly You.**
+- Primary emotion: **Confidence** (supported by beauty + ease)
+- Colors: Burgundy `#642238`, Champagne Gold `#C8A45D`, Soft Ivory `#F5F0E8`, Cocoa `#684D40`
+- Type: Cormorant Garamond (headlines) + DM Sans (UI)
+- Collections: Choco, Movement, Everyday Edit, Soft Living
+- Assets: `npm run assets:sesa`
 
 ## Customization
 
-See [CUSTOMIZE.md](./CUSTOMIZE.md). Add WhatsApp number and TikTok URL in `lib/site-brand.ts`.
-
-Regenerate logo icons:
-
-```bash
-node scripts/process-shapewearboss-assets.mjs
-```
+See [CUSTOMIZE.md](./CUSTOMIZE.md). Add WhatsApp number and social URLs in `lib/site-brand.ts`.
 
 ## License
 

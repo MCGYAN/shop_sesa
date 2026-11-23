@@ -90,14 +90,26 @@ export default function ProductCard({
         href={`/product/${slug}`}
         className="relative block aspect-[3/4] overflow-hidden rounded-xl mb-4 border border-brand-rose/10 bg-brand-latte/30 shadow-sm transition-shadow duration-500 ease-boutique active:shadow-boutique boutique-image-zoom md:rounded-2xl md:glass-card md:border-white/45 md:group-hover:shadow-boutique-glow"
       >
-        <LazyImage
-          src={image}
-          alt={name}
-          className="boutique-img-target w-full h-full object-cover object-top"
-        />
+        {image?.trim() ? (
+          <LazyImage
+            src={image}
+            alt={name}
+            className="boutique-img-target w-full h-full object-cover object-top"
+          />
+        ) : (
+          <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 bg-gradient-to-b from-brand-cream to-brand-latte px-4">
+            <span className="font-serif text-lg text-brand-plum text-center leading-snug line-clamp-3">
+              {name}
+            </span>
+          </div>
+        )}
 
-        <span className="boutique-image-vignette" aria-hidden />
-        <span className="boutique-image-shine" aria-hidden />
+        {image?.trim() && (
+          <>
+            <span className="boutique-image-vignette" aria-hidden />
+            <span className="boutique-image-shine" aria-hidden />
+          </>
+        )}
         <div className="absolute inset-0 z-[1] bg-gradient-to-t from-brand-plum/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-active:opacity-100 group-hover:opacity-100 pointer-events-none" />
 
         <div className="absolute top-3 left-3 flex flex-col gap-2">

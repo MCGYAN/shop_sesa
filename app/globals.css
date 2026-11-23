@@ -4,21 +4,21 @@
 @tailwind utilities;
 
 :root {
-  /* ShapewearBoss — Deep Burgundy + Champagne Gold + Warm Nude */
-  --brand-plum: #292125;
-  --brand-burgundy: #641d35;
-  --brand-rose-gold: #641d35;
-  --brand-sage: #d6b58a;
-  --brand-cream: #f6eee8;
-  --brand-mocha: #8a6f62;
-  --brand-latte: #e8d5c8;
-  --brand-ivory: #fbf7f4;
-  --brand-gold: #d6b58a;
-  --brand-nude: #e8d5c8;
-  --brand-warm-dark: #641d35;
-  --brand-royal-gold: #d6b58a;
-  --brand-deep-black: #292125;
-  --brand-champagne: #f0e4d8;
+  /* SESA — Warm luxury: Burgundy + Champagne Gold + Soft Ivory + Cocoa */
+  --brand-plum: #2c1f24;
+  --brand-burgundy: #642238;
+  --brand-rose-gold: #642238;
+  --brand-sage: #a5ac93;
+  --brand-cream: #f5f0e8;
+  --brand-mocha: #684d40;
+  --brand-latte: #ede6db;
+  --brand-ivory: #faf7f2;
+  --brand-gold: #c8a45d;
+  --brand-nude: #d9b6b8;
+  --brand-warm-dark: #642238;
+  --brand-royal-gold: #c8a45d;
+  --brand-deep-black: #2c1f24;
+  --brand-champagne: #e8d9b8;
 }
 
 /* ========================================
@@ -137,14 +137,14 @@
 }
 
 .btn-gold {
-  background: linear-gradient(135deg, var(--brand-rose-gold), #4a1528);
+  background: linear-gradient(135deg, var(--brand-gold), #642238);
   color: #ffffff;
-  box-shadow: 0 4px 14px rgba(100, 29, 53, 0.35);
+  box-shadow: 0 4px 14px rgba(100, 34, 56, 0.30);
   transition: all 0.3s ease;
 }
 .btn-gold:hover {
-  background: linear-gradient(135deg, #4a1528, var(--brand-rose-gold));
-  box-shadow: 0 6px 20px rgba(100, 29, 53, 0.45);
+  background: linear-gradient(135deg, #642238, var(--brand-gold));
+  box-shadow: 0 6px 20px rgba(100, 34, 56, 0.40);
   transform: translateY(-2px);
 }
 
@@ -751,7 +751,7 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #e8d5c8 0%, #641d35 55%, #4a1528 100%);
+  background: linear-gradient(135deg, #f5f0e8 0%, #642238 55%, #2c1f24 100%);
   animation: splashFadeOut 0.5s ease-out 1.5s forwards;
 }
 
@@ -830,7 +830,7 @@ body {
 }
 
 ::selection {
-  background: rgba(227, 24, 125, 0.35);
+  background: rgba(100, 34, 56, 0.18);
   color: var(--brand-plum);
 }
 
@@ -895,40 +895,39 @@ nav[aria-label='Mobile navigation'],
 
 @layer components {
   .boutique-panel {
-    border-radius: 1rem;
+    border-radius: 0.75rem;
     background: linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.72) 0%,
-      rgba(255, 255, 255, 0.38) 50%,
-      rgba(250, 246, 239, 0.45) 100%
+      rgba(255, 255, 255, 0.78) 0%,
+      rgba(250, 247, 242, 0.55) 50%,
+      rgba(245, 240, 232, 0.5) 100%
     );
-    backdrop-filter: blur(18px) saturate(1.2);
-    -webkit-backdrop-filter: blur(18px) saturate(1.2);
-    border: 1px solid rgba(255, 255, 255, 0.55);
+    backdrop-filter: blur(18px) saturate(1.15);
+    -webkit-backdrop-filter: blur(18px) saturate(1.15);
+    border: 1px solid rgba(200, 164, 93, 0.18);
     box-shadow:
-      0 4px 24px rgba(227, 24, 125, 0.06),
-      inset 0 1px 0 rgba(255, 255, 255, 0.8),
-      0 8px 40px rgba(227, 24, 125, 0.08);
+      0 4px 28px rgba(100, 34, 56, 0.05),
+      inset 0 1px 0 rgba(255, 255, 255, 0.85);
   }
 
   .boutique-section-eyebrow {
-    @apply inline-block text-[10px] md:text-xs font-semibold tracking-[0.28em] uppercase text-brand-rose/70 mb-3;
+    @apply inline-block text-[10px] md:text-[11px] font-medium tracking-[0.32em] uppercase text-brand-gold mb-3;
   }
 
   .boutique-section-title {
-    @apply font-serif text-3xl sm:text-4xl md:text-5xl text-brand-plum leading-tight;
+    @apply font-serif text-3xl sm:text-4xl md:text-5xl text-brand-burgundy leading-[1.08] font-light italic;
   }
 
   .boutique-btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-brand-rose text-white rounded-full font-semibold text-sm tracking-wide shadow-boutique transition-all duration-300 ease-boutique hover:bg-[#4a1528] hover:shadow-boutique-lg hover:-translate-y-0.5 active:translate-y-0;
+    @apply inline-flex items-center justify-center gap-2 px-9 py-3.5 bg-brand-burgundy text-brand-cream font-medium text-[11px] uppercase tracking-[0.2em] transition-colors duration-500 ease-boutique hover:bg-[#4a1828] active:bg-[#3d1422];
   }
 
   .boutique-btn-secondary {
-    @apply inline-flex items-center justify-center gap-2 px-8 py-3.5 bg-white border-2 border-brand-rose/30 text-brand-plum rounded-full font-semibold text-sm tracking-wide transition-all duration-300 ease-boutique hover:border-brand-rose hover:text-brand-rose hover:bg-brand-latte/50;
+    @apply inline-flex items-center justify-center gap-2 px-9 py-3.5 bg-transparent border border-brand-burgundy/30 text-brand-burgundy font-medium text-[11px] uppercase tracking-[0.2em] transition-all duration-500 ease-boutique hover:bg-brand-burgundy hover:text-brand-cream hover:border-brand-burgundy;
   }
 
   .boutique-btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-6 py-2.5 text-brand-plum/80 rounded-full text-sm font-medium transition-colors hover:text-brand-rose hover:bg-brand-latte/60;
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 text-brand-plum/70 rounded-sm text-[11px] uppercase tracking-[0.16em] font-medium transition-colors hover:text-brand-burgundy;
   }
 
   .boutique-chip {
@@ -944,12 +943,23 @@ nav[aria-label='Mobile navigation'],
   }
 
   .boutique-input {
-    @apply w-full px-4 py-3 rounded-xl text-brand-plum placeholder:text-brand-plum/40 focus:outline-none focus:ring-2 focus:ring-brand-rose/40 focus:border-brand-rose transition-all;
-    background: rgba(255, 255, 255, 0.55);
+    @apply w-full px-4 py-3.5 rounded-sm text-brand-plum placeholder:text-brand-plum/35 focus:outline-none focus:ring-1 focus:ring-brand-gold/50 focus:border-brand-gold/60 transition-all text-sm;
+    background: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(255, 255, 255, 0.6);
-    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(100, 34, 56, 0.12);
+  }
+
+  .sesa-fade-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .sesa-gold-rule {
+    @apply mx-auto h-px w-10 bg-brand-gold/70;
+  }
+
+  .sesa-burgundy-rule {
+    @apply mx-auto h-px w-12 bg-brand-burgundy/35;
   }
 
   .boutique-card-hover {
@@ -1128,18 +1138,18 @@ nav[aria-label='Mobile navigation'],
 @media (max-width: 1023px) {
   header[data-store-header],
   .mobile-header-glass {
-    background: rgba(246, 238, 232, 0.42);
-    backdrop-filter: blur(20px) saturate(1.35);
-    -webkit-backdrop-filter: blur(20px) saturate(1.35);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: 1px solid transparent;
     box-shadow: none;
   }
 
   header[data-store-header].is-scrolled,
   .mobile-header-glass.is-scrolled {
-    background: rgba(246, 238, 232, 0.78);
-    border-bottom-color: rgba(100, 29, 53, 0.08);
-    box-shadow: 0 8px 28px rgba(41, 33, 37, 0.06);
+    background: rgba(245, 240, 232, 0.94);
+    border-bottom-color: rgba(100, 34, 56, 0.08);
+    box-shadow: none;
   }
 
   .mobile-bottom-nav-dock {
@@ -1151,12 +1161,12 @@ nav[aria-label='Mobile navigation'],
   }
 
   .mobile-bottom-nav-glass {
-    background: rgba(255, 252, 249, 0.82);
+    background: rgba(250, 247, 242, 0.88);
     backdrop-filter: blur(28px) saturate(1.4);
     -webkit-backdrop-filter: blur(28px) saturate(1.4);
     box-shadow:
-      0 10px 40px rgba(41, 33, 37, 0.14),
-      0 2px 10px rgba(100, 29, 53, 0.08),
+      0 10px 40px rgba(44, 31, 36, 0.12),
+      0 2px 10px rgba(100, 34, 56, 0.06),
       inset 0 1px 0 rgba(255, 255, 255, 0.9);
     animation: slideUpNav 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
