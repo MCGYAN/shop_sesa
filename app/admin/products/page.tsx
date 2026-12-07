@@ -27,9 +27,9 @@ export default function ProductsPage() {
   });
 
   const statusColors: any = {
-    'active': 'bg-blue-100 text-blue-700',
-    'draft': 'bg-gray-100 text-gray-700',
-    'archived': 'bg-amber-100 text-amber-700',
+    'active': 'bg-brand-burgundy/10 text-brand-burgundy',
+    'draft': 'bg-brand-burgundy/5 text-brand-burgundy/80',
+    'archived': 'bg-brand-gold/15 text-brand-gold',
   };
 
   const fetchCategories = useCallback(async () => {
@@ -222,15 +222,15 @@ export default function ProductsPage() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Products</h1>
-          <p className="text-gray-600 mt-1">Manage your product catalog and inventory</p>
+          <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Products</h1>
+          <p className="text-brand-burgundy/60 mt-1">Manage your product catalog and inventory</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <button
             type="button"
             onClick={handleDownloadCatalogPdf}
             disabled={pdfGenerating || filteredProducts.length === 0}
-            className="px-6 py-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
+            className="px-6 py-3 bg-brand-ivory border border-brand-burgundy/15 hover:bg-brand-burgundy/[0.03] text-brand-burgundy/80 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center disabled:opacity-60 disabled:cursor-not-allowed"
             title="Download a PDF with product photos, names, prices, and stock"
           >
             {pdfGenerating ? (
@@ -251,14 +251,14 @@ export default function ProductsPage() {
           </button>
           <Link
             href="/admin/products/import"
-            className="px-6 py-3 bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center"
+            className="px-6 py-3 bg-brand-ivory border border-brand-burgundy/15 hover:bg-brand-burgundy/[0.03] text-brand-burgundy/80 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center"
           >
             <i className="ri-upload-2-line mr-2"></i>
             Import
           </Link>
           <Link
             href="/admin/products/new"
-            className="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center md:items-start"
+            className="px-6 py-3 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center md:items-start"
           >
             <i className="ri-add-line mr-2"></i>
             Add Product
@@ -267,36 +267,36 @@ export default function ProductsPage() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Total Products</p>
-          <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Total Products</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{stats.total}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Active</p>
-          <p className="text-2xl font-bold text-blue-700">{stats.active}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Active</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{stats.active}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Low Stock</p>
-          <p className="text-2xl font-bold text-amber-700">{stats.lowStock}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Low Stock</p>
+          <p className="text-2xl font-bold text-brand-gold">{stats.lowStock}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Out of Stock</p>
-          <p className="text-2xl font-bold text-red-700">{stats.outOfStock}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Out of Stock</p>
+          <p className="text-2xl font-bold text-brand-burgundy/70">{stats.outOfStock}</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
+      <div className="bg-brand-ivory border border-brand-burgundy/10">
+        <div className="p-6 border-b border-brand-burgundy/10">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between space-y-4 lg:space-y-0">
             <div className="flex-1 max-w-md">
               <div className="relative">
-                <i className="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg w-5 h-5 flex items-center justify-center"></i>
+                <i className="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-brand-burgundy/35 text-lg w-5 h-5 flex items-center justify-center"></i>
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search products by name, SKU, or category..."
-                  className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                  className="w-full pl-12 pr-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy text-sm"
                 />
               </div>
             </div>
@@ -304,7 +304,7 @@ export default function ProductsPage() {
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className="px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 transition-colors font-medium whitespace-nowrap cursor-pointer"
+                className="px-4 py-3 border-2 border-brand-burgundy/15 text-brand-burgundy/80 rounded-lg hover:border-brand-burgundy/30 transition-colors font-medium whitespace-nowrap cursor-pointer"
               >
                 <i className="ri-filter-line mr-2"></i>
                 Filters
@@ -312,7 +312,7 @@ export default function ProductsPage() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium cursor-pointer"
+                className="px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-medium cursor-pointer"
               >
                 <option value="newest">Newest First</option>
                 <option value="name">Sort by Name</option>
@@ -320,17 +320,17 @@ export default function ProductsPage() {
                 <option value="price_desc">Price: High to Low</option>
                 <option value="stock">Sort by Stock</option>
               </select>
-              <div className="flex border-2 border-gray-300 rounded-lg overflow-hidden">
+              <div className="flex border-2 border-brand-burgundy/15 rounded-lg overflow-hidden">
                 <button
                   onClick={() => setViewMode('list')}
-                  className={`w-10 h-10 flex items-center justify-center transition-colors cursor-pointer ${viewMode === 'list' ? 'bg-blue-700 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'
+                  className={`w-10 h-10 flex items-center justify-center transition-colors cursor-pointer ${viewMode === 'list' ? 'bg-brand-burgundy text-brand-cream' : 'bg-brand-ivory text-brand-burgundy/80 hover:bg-brand-burgundy/[0.03]'
                     }`}
                 >
                   <i className="ri-list-check text-xl w-5 h-5 flex items-center justify-center"></i>
                 </button>
                 <button
                   onClick={() => setViewMode('grid')}
-                  className={`w-10 h-10 flex items-center justify-center border-l-2 border-gray-300 transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-blue-700 text-white' : 'bg-white text-gray-700 hover:bg-gray-50'
+                  className={`w-10 h-10 flex items-center justify-center border-l-2 border-brand-burgundy/15 transition-colors cursor-pointer ${viewMode === 'grid' ? 'bg-brand-burgundy text-brand-cream' : 'bg-brand-ivory text-brand-burgundy/80 hover:bg-brand-burgundy/[0.03]'
                     }`}
                 >
                   <i className="ri-grid-line text-xl w-5 h-5 flex items-center justify-center"></i>
@@ -340,12 +340,12 @@ export default function ProductsPage() {
           </div>
 
           {showFilters && (
-            <div className="mt-4 p-4 bg-gray-50 rounded-lg grid md:grid-cols-4 gap-4">
-              <select className="px-3 py-2 pr-8 border-2 border-gray-300 rounded-lg text-sm cursor-pointer">
+            <div className="mt-4 p-4 bg-brand-cream rounded-lg grid md:grid-cols-4 gap-4">
+              <select className="px-3 py-2 pr-8 border-2 border-brand-burgundy/15 rounded-lg text-sm cursor-pointer">
                 <option value="">All Categories</option>
                 {categories.map((cat: any) => <option key={cat.name} value={cat.name}>{cat.name}</option>)}
               </select>
-              <select className="px-3 py-2 pr-8 border-2 border-gray-300 rounded-lg text-sm cursor-pointer">
+              <select className="px-3 py-2 pr-8 border-2 border-brand-burgundy/15 rounded-lg text-sm cursor-pointer">
                 <option>All Status</option>
                 <option>Active</option>
                 <option>Draft</option>
@@ -356,22 +356,22 @@ export default function ProductsPage() {
         </div>
 
         {selectedProducts.length > 0 && (
-          <div className="p-4 bg-blue-50 border-b border-blue-200 flex items-center justify-between">
-            <p className="text-blue-800 font-semibold">
+          <div className="p-4 bg-brand-burgundy/5 border-b border-brand-burgundy/15 flex items-center justify-between">
+            <p className="text-brand-burgundy font-semibold">
               {selectedProducts.length} product{selectedProducts.length > 1 ? 's' : ''} selected
             </p>
             <div className="flex items-center space-x-2">
               <button
                 onClick={handleDownloadCatalogPdf}
                 disabled={pdfGenerating}
-                className="px-4 py-2 bg-white border border-blue-300 text-blue-800 hover:bg-blue-100 rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
+                className="px-4 py-2 bg-brand-ivory border border-brand-burgundy/20 text-brand-burgundy hover:bg-brand-burgundy/10 rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer disabled:opacity-60"
               >
                 <i className="ri-file-pdf-line mr-1"></i>
                 Download PDF
               </button>
               <button
                 onClick={handleBulkDelete}
-                className="px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream text-sm font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer"
               >
                 Delete
               </button>
@@ -380,76 +380,76 @@ export default function ProductsPage() {
         )}
 
         {loading ? (
-          <div className="p-12 text-center text-gray-500">
+          <div className="p-12 text-center text-brand-burgundy/45">
             <i className="ri-loader-4-line animate-spin text-3xl mb-2 inline-block"></i>
             <p>Loading products...</p>
           </div>
         ) : filteredProducts.length === 0 ? (
-          <div className="p-12 text-center text-gray-500">
-            <i className="ri-inbox-line text-4xl mb-4 text-gray-300 inline-block"></i>
+          <div className="p-12 text-center text-brand-burgundy/45">
+            <i className="ri-inbox-line text-4xl mb-4 text-brand-burgundy/20 inline-block"></i>
             <p className="text-lg">No products found</p>
-            <p className="text-sm text-gray-400 mt-1">Try adjusting your search or filters</p>
+            <p className="text-sm text-brand-burgundy/35 mt-1">Try adjusting your search or filters</p>
           </div>
         ) : viewMode === 'list' ? (
           <div className="overflow-x-auto">
             <table className="w-full">
-              <thead className="bg-gray-50 border-b border-gray-200">
+              <thead className="bg-brand-cream border-b border-brand-burgundy/10">
                 <tr>
                   <th className="py-4 px-6">
                     <input
                       type="checkbox"
                       checked={selectedProducts.length === products.length && products.length > 0}
                       onChange={handleSelectAll}
-                      className="w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                      className="w-4 h-4 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                     />
                   </th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Product</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">SKU</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Category</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Price</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Stock</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Status</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Actions</th>
+                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Product</th>
+                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">SKU</th>
+                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Category</th>
+                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Price</th>
+                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Stock</th>
+                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Status</th>
+                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredProducts.map((product) => (
-                  <tr key={product.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                  <tr key={product.id} className="border-b border-brand-burgundy/10 hover:bg-brand-burgundy/[0.03] transition-colors">
                     <td className="py-4 px-6">
                       <input
                         type="checkbox"
                         checked={selectedProducts.includes(product.id)}
                         onChange={() => handleSelectProduct(product.id)}
-                        className="w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                        className="w-4 h-4 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                       />
                     </td>
                     <td className="py-4 px-4">
                       <div className="flex items-center space-x-3">
-                        <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
+                        <div className="w-16 h-16 bg-brand-burgundy/5 rounded-lg overflow-hidden border border-brand-burgundy/10">
                           <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                         </div>
                         <div>
-                          <p className="font-semibold text-gray-900">{product.name}</p>
+                          <p className="font-semibold text-brand-burgundy">{product.name}</p>
                           <div className="flex items-center mt-1">
-                            <span className="text-xs text-gray-400">ID: {product.id.substring(0, 8)}...</span>
+                            <span className="text-xs text-brand-burgundy/35">ID: {product.id.substring(0, 8)}...</span>
                           </div>
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-4 text-gray-700 text-sm font-mono">{product.sku || '-'}</td>
-                    <td className="py-4 px-4 text-gray-700 text-sm">{product.category}</td>
-                    <td className="py-4 px-4 font-semibold text-gray-900 whitespace-nowrap">GH₵ {product.price.toFixed(2)}</td>
-                    <td className="py-4 px-4 text-gray-700">
+                    <td className="py-4 px-4 text-brand-burgundy/80 text-sm font-mono">{product.sku || '-'}</td>
+                    <td className="py-4 px-4 text-brand-burgundy/80 text-sm">{product.category}</td>
+                    <td className="py-4 px-4 font-semibold text-brand-burgundy whitespace-nowrap">GH₵ {product.price.toFixed(2)}</td>
+                    <td className="py-4 px-4 text-brand-burgundy/80">
                       {product.stock}
                       {product.stock <= (product.metadata?.low_stock_threshold || 5) && product.stock > 0 && (
-                        <span className="ml-2 w-2 h-2 rounded-full bg-amber-500 inline-block" title="Low Stock"></span>
+                        <span className="ml-2 w-2 h-2 rounded-full bg-brand-gold/100 inline-block" title="Low Stock"></span>
                       )}
                       {product.stock === 0 && (
-                        <span className="ml-2 w-2 h-2 rounded-full bg-red-500 inline-block" title="Out of Stock"></span>
+                        <span className="ml-2 w-2 h-2 rounded-full bg-brand-burgundy/50 inline-block" title="Out of Stock"></span>
                       )}
                     </td>
                     <td className="py-4 px-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap capitalize ${statusColors[product.status] || 'bg-gray-100 text-gray-600'}`}>
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap capitalize ${statusColors[product.status] || 'bg-brand-burgundy/5 text-brand-burgundy/60'}`}>
                         {product.status}
                       </span>
                     </td>
@@ -457,13 +457,13 @@ export default function ProductsPage() {
                       <div className="flex items-center space-x-2">
                         <Link
                           href={`/admin/products/${product.id}`}
-                          className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer"
                         >
                           <i className="ri-edit-line text-lg"></i>
                         </Link>
                         <button
                           onClick={() => handleDeleteProduct(product.id)}
-                          className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy/70 hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer"
                         >
                           <i className="ri-delete-bin-line text-lg"></i>
                         </button>
@@ -477,39 +477,39 @@ export default function ProductsPage() {
         ) : (
           <div className="p-6 grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredProducts.map((product) => (
-              <div key={product.id} className="border-2 border-gray-200 rounded-xl p-4 hover:shadow-lg transition-shadow">
+              <div key={product.id} className="border-2 border-brand-burgundy/10 rounded-xl p-4 hover:shadow-lg transition-shadow">
                 <div className="relative">
                   <input
                     type="checkbox"
                     checked={selectedProducts.includes(product.id)}
                     onChange={() => handleSelectProduct(product.id)}
-                    className="absolute top-2 left-2 w-5 h-5 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer z-10"
+                    className="absolute top-2 left-2 w-5 h-5 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer z-10"
                   />
-                  <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-3 border border-gray-200">
+                  <div className="aspect-square bg-brand-burgundy/5 rounded-lg overflow-hidden mb-3 border border-brand-burgundy/10">
                     <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
                   </div>
                 </div>
-                <span className={`inline-block px-2 py-1 rounded-full text-xs font-semibold mb-2 capitalize ${statusColors[product.status] || 'bg-gray-100 text-gray-600'}`}>
+                <span className={`inline-block px-2 py-1 rounded-full text-xs font-semibold mb-2 capitalize ${statusColors[product.status] || 'bg-brand-burgundy/5 text-brand-burgundy/60'}`}>
                   {product.status}
                 </span>
-                <h3 className="font-semibold text-gray-900 mb-1 line-clamp-2">{product.name}</h3>
-                <p className="text-sm text-gray-600 mb-2">{product.category}</p>
+                <h3 className="font-semibold text-brand-burgundy mb-1 line-clamp-2">{product.name}</h3>
+                <p className="text-sm text-brand-burgundy/60 mb-2">{product.category}</p>
                 <div className="flex items-center justify-between mb-3">
-                  <p className="text-lg font-bold text-gray-900">GH₵ {product.price}</p>
+                  <p className="text-lg font-bold text-brand-burgundy">GH₵ {product.price}</p>
                 </div>
-                <div className="flex items-center justify-between text-sm text-gray-600 mb-3 pb-3 border-b border-gray-200">
+                <div className="flex items-center justify-between text-sm text-brand-burgundy/60 mb-3 pb-3 border-b border-brand-burgundy/10">
                   <span>Stock: {product.stock}</span>
                 </div>
                 <div className="flex items-center space-x-2">
                   <Link
                     href={`/admin/products/${product.id}`}
-                    className="flex-1 bg-blue-700 hover:bg-blue-800 text-white py-2 rounded-lg text-sm font-medium text-center transition-colors whitespace-nowrap cursor-pointer"
+                    className="flex-1 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream py-2 rounded-lg text-sm font-medium text-center transition-colors whitespace-nowrap cursor-pointer"
                   >
                     Edit
                   </Link>
                   <button
                     onClick={() => handleDeleteProduct(product.id)}
-                    className="w-9 h-9 flex items-center justify-center border-2 border-gray-300 text-gray-700 hover:border-red-600 hover:text-red-600 rounded-lg transition-colors cursor-pointer"
+                    className="w-9 h-9 flex items-center justify-center border-2 border-brand-burgundy/15 text-brand-burgundy/80 hover:border-brand-burgundy/40 hover:text-brand-burgundy/65 rounded-lg transition-colors cursor-pointer"
                   >
                     <i className="ri-delete-bin-line"></i>
                   </button>
@@ -519,8 +519,8 @@ export default function ProductsPage() {
           </div>
         )}
 
-        <div className="p-6 border-t border-gray-200 flex items-center justify-between">
-          <p className="text-sm text-gray-500">
+        <div className="p-6 border-t border-brand-burgundy/10 flex items-center justify-between">
+          <p className="text-sm text-brand-burgundy/45">
             {filteredProducts.length === 0 ? 'No products' : `Showing ${filteredProducts.length} product${filteredProducts.length !== 1 ? 's' : ''}`}
           </p>
         </div>

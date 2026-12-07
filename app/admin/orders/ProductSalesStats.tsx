@@ -136,32 +136,32 @@ export default function ProductSalesStats({ isOpen, onClose }: { isOpen: boolean
     if (!isOpen) return null;
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-            <div className="bg-white rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-brand-burgundy/70 backdrop-blur-sm">
+            <div className="bg-brand-ivory rounded-2xl shadow-2xl w-full max-w-5xl max-h-[90vh] flex flex-col overflow-hidden animate-in fade-in zoom-in duration-200">
 
                 {/* Header */}
-                <div className="p-6 border-b border-gray-100 flex justify-between items-center bg-gray-50/50">
+                <div className="p-6 border-b border-brand-burgundy/10 flex justify-between items-center bg-brand-cream/80">
                     <div>
-                        <h2 className="text-xl font-bold text-gray-900">Product Sales Breakdown</h2>
-                        <p className="text-sm text-gray-500 mt-1">See which products are performing best</p>
+                        <h2 className="text-xl font-bold text-brand-burgundy">Product Sales Breakdown</h2>
+                        <p className="text-sm text-brand-burgundy/45 mt-1">See which products are performing best</p>
                     </div>
                     <button
                         onClick={onClose}
-                        className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-gray-100 transition-colors cursor-pointer"
+                        className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-brand-burgundy/5 transition-colors cursor-pointer"
                     >
-                        <i className="ri-close-line text-2xl text-gray-500"></i>
+                        <i className="ri-close-line text-2xl text-brand-burgundy/45"></i>
                     </button>
                 </div>
 
                 {/* Filters */}
-                <div className="px-6 py-4 bg-white border-b border-gray-100 flex gap-2">
+                <div className="px-6 py-4 bg-brand-ivory border-b border-brand-burgundy/10 flex gap-2">
                     {(['24h', '7d', '30d', 'all'] as const).map((p) => (
                         <button
                             key={p}
                             onClick={() => setPeriod(p)}
                             className={`px-4 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-all cursor-pointer ${period === p
-                                    ? 'bg-blue-600 text-white shadow-md shadow-blue-200'
-                                    : 'bg-gray-50 text-gray-600 hover:bg-gray-100 border border-transparent'
+                                    ? 'bg-brand-burgundy text-brand-cream shadow-md shadow-brand-burgundy/10'
+                                    : 'bg-brand-cream text-brand-burgundy/60 hover:bg-brand-burgundy/5 border border-transparent'
                                 }`}
                         >
                             {p === 'all' ? 'All Time' : p === '24h' ? 'Last 24 Hours' : p === '7d' ? 'Last 7 Days' : 'Last 30 Days'}
@@ -170,9 +170,9 @@ export default function ProductSalesStats({ isOpen, onClose }: { isOpen: boolean
                 </div>
 
                 {/* Content */}
-                <div className="flex-1 overflow-auto bg-gray-50/30">
+                <div className="flex-1 overflow-auto bg-brand-cream/50">
                     <table className="w-full text-left text-sm">
-                        <thead className="bg-gray-50 text-gray-500 font-semibold uppercase tracking-wider sticky top-0 border-b border-gray-200">
+                        <thead className="bg-brand-cream text-brand-burgundy/45 font-semibold uppercase tracking-wider sticky top-0 border-b border-brand-burgundy/10">
                             <tr>
                                 <th className="p-4 pl-6">Product Name</th>
                                 <th className="p-4 text-center">Orders Count</th>
@@ -180,18 +180,18 @@ export default function ProductSalesStats({ isOpen, onClose }: { isOpen: boolean
                                 <th className="p-4 text-right pr-6">Revenue (Est.)</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-gray-100 bg-white">
+                        <tbody className="divide-y divide-brand-burgundy/5 bg-brand-ivory">
                             {loading ? (
                                 <tr>
-                                    <td colSpan={4} className="p-12 text-center text-gray-500">
-                                        <i className="ri-loader-4-line text-3xl animate-spin text-blue-600 mb-2 block"></i>
+                                    <td colSpan={4} className="p-12 text-center text-brand-burgundy/45">
+                                        <i className="ri-loader-4-line text-3xl animate-spin text-brand-burgundy mb-2 block"></i>
                                         Loading sales data...
                                     </td>
                                 </tr>
                             ) : stats.length === 0 ? (
                                 <tr>
-                                    <td colSpan={4} className="p-12 text-center text-gray-500">
-                                        <i className="ri-inbox-line text-3xl mb-2 block text-gray-300"></i>
+                                    <td colSpan={4} className="p-12 text-center text-brand-burgundy/45">
+                                        <i className="ri-inbox-line text-3xl mb-2 block text-brand-burgundy/20"></i>
                                         No products sold in this period.
                                     </td>
                                 </tr>
@@ -203,48 +203,48 @@ export default function ProductSalesStats({ isOpen, onClose }: { isOpen: boolean
                                         return (
                                     <>
                                     <tr 
-                                        className={`hover:bg-blue-50/30 transition-colors ${hasVariants ? 'cursor-pointer' : ''}`}
+                                        className={`hover:bg-brand-burgundy/5/30 transition-colors ${hasVariants ? 'cursor-pointer' : ''}`}
                                         onClick={() => hasVariants && setExpandedProduct(expandedProduct === s.productId ? null : s.productId)}
                                     >
-                                        <td className="p-4 pl-6 font-medium text-gray-900">
+                                        <td className="p-4 pl-6 font-medium text-brand-burgundy">
                                             <div className="flex items-center space-x-2">
                                                 {hasVariants ? (
-                                                    <i className={`ri-arrow-${expandedProduct === s.productId ? 'down' : 'right'}-s-line text-gray-400`}></i>
+                                                    <i className={`ri-arrow-${expandedProduct === s.productId ? 'down' : 'right'}-s-line text-brand-burgundy/35`}></i>
                                                 ) : (
                                                     <span className="w-4"></span>
                                                 )}
                                                 <span>{s.productName}</span>
                                                 {hasVariants && (
-                                                    <span className="text-[10px] bg-purple-100 text-purple-700 px-1.5 py-0.5 rounded-full font-semibold">
+                                                    <span className="text-[10px] bg-brand-burgundy/10 text-brand-burgundy px-1.5 py-0.5 rounded-full font-semibold">
                                                         {s.variants.length} variants
                                                     </span>
                                                 )}
                                             </div>
                                         </td>
                                         <td className="p-4 text-center">
-                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                                            <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-brand-burgundy/10 text-brand-burgundy">
                                                 {s.ordersCount}
                                             </span>
                                         </td>
                                         <td className="p-4 text-center">
-                                            <span className="font-bold text-blue-700 text-base">{s.itemsSold}</span>
+                                            <span className="font-bold text-brand-burgundy text-base">{s.itemsSold}</span>
                                         </td>
-                                        <td className="p-4 text-right pr-6 text-gray-600 font-mono">
+                                        <td className="p-4 text-right pr-6 text-brand-burgundy/60 font-mono">
                                             {s.totalRevenue > 0 ? s.totalRevenue.toLocaleString() : '-'}
                                         </td>
                                     </tr>
                                     {expandedProduct === s.productId && hasVariants && (
                                         s.variants.map((v) => (
-                                            <tr key={`${s.productId}-${v.name}`} className="bg-gray-50/80 border-l-2 border-purple-200">
-                                                <td className="p-3 pl-14 text-gray-600 text-xs">
+                                            <tr key={`${s.productId}-${v.name}`} className="bg-brand-cream/70 border-l-2 border-brand-burgundy/15">
+                                                <td className="p-3 pl-14 text-brand-burgundy/60 text-xs">
                                                     <span className="inline-flex items-center space-x-1.5">
                                                         <i className="ri-price-tag-3-line text-purple-400"></i>
                                                         <span className="font-medium">{v.name}</span>
                                                     </span>
                                                 </td>
-                                                <td className="p-3 text-center text-xs text-gray-400">, </td>
-                                                <td className="p-3 text-center text-xs font-semibold text-gray-700">{v.quantity}</td>
-                                                <td className="p-3 text-right pr-6 text-xs text-gray-500 font-mono">
+                                                <td className="p-3 text-center text-xs text-brand-burgundy/35">, </td>
+                                                <td className="p-3 text-center text-xs font-semibold text-brand-burgundy/80">{v.quantity}</td>
+                                                <td className="p-3 text-right pr-6 text-xs text-brand-burgundy/45 font-mono">
                                                     {v.revenue > 0 ? v.revenue.toLocaleString() : '-'}
                                                 </td>
                                             </tr>
@@ -260,7 +260,7 @@ export default function ProductSalesStats({ isOpen, onClose }: { isOpen: boolean
                     </table>
                 </div>
 
-                <div className="p-4 border-t border-gray-100 bg-gray-50 text-xs text-gray-500 flex justify-between">
+                <div className="p-4 border-t border-brand-burgundy/10 bg-brand-cream text-xs text-brand-burgundy/45 flex justify-between">
                     <span>* Only paid/confirmed orders. Click a row to see variant breakdown</span>
                     <span>Showing top {stats.length} products</span>
                 </div>

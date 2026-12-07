@@ -243,16 +243,16 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
   const statusOptions = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
   const statusLabel = (s: string) => s === 'shipped' ? 'Packaged' : s.charAt(0).toUpperCase() + s.slice(1);
   const statusColors: any = {
-    'pending': 'bg-amber-100 text-amber-700 border-amber-200',
-    'processing': 'bg-blue-100 text-blue-700 border-blue-200',
-    'shipped': 'bg-purple-100 text-purple-700 border-purple-200',
-    'delivered': 'bg-blue-100 text-blue-700 border-blue-200',
-    'cancelled': 'bg-red-100 text-red-700 border-red-200',
-    'awaiting_payment': 'bg-gray-100 text-gray-700 border-gray-200'
+    'pending': 'bg-brand-gold/15 text-brand-gold border-brand-gold/25',
+    'processing': 'bg-brand-burgundy/10 text-brand-burgundy border-brand-burgundy/15',
+    'shipped': 'bg-brand-burgundy/10 text-brand-burgundy border-brand-burgundy/15',
+    'delivered': 'bg-brand-burgundy/10 text-brand-burgundy border-brand-burgundy/15',
+    'cancelled': 'bg-brand-burgundy/10 text-brand-burgundy/70 border-brand-burgundy/20',
+    'awaiting_payment': 'bg-brand-burgundy/5 text-brand-burgundy/80 border-brand-burgundy/10'
   };
 
   if (loading) return <div className="p-8 text-center">Loading...</div>;
-  if (error || !order) return <div className="p-8 text-center text-red-500">{error || 'Order not found'}</div>;
+  if (error || !order) return <div className="p-8 text-center text-brand-burgundy/60">{error || 'Order not found'}</div>;
 
   const currentStatus = order.status || 'pending';
   const shippingAddress = order.shipping_address || {};
@@ -276,17 +276,17 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div>
       {/* Print styles injected via useEffect */}
 
       {/* Printable Order Slip */}
-      <div className="print-section hidden print:block bg-white p-8">
+      <div className="print-section hidden print:block bg-brand-ivory p-8">
         <div className="border-2 border-gray-800 p-6">
           {/* Header */}
           <div className="flex justify-between items-start border-b-2 border-gray-800 pb-4 mb-4">
             <div>
               <h1 className="text-2xl font-bold">{SITE_NAME}</h1>
-              <p className="text-sm text-gray-600">Order Packing Slip</p>
+              <p className="text-sm text-brand-burgundy/60">Order Packing Slip</p>
             </div>
             <div className="text-right">
               <p className="font-bold text-lg">{order?.order_number}</p>
@@ -296,7 +296,7 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
 
           {/* Ship To */}
           <div className="mb-6">
-            <h2 className="font-bold text-lg mb-2 bg-gray-200 px-2 py-1">SHIP TO:</h2>
+            <h2 className="font-bold text-lg mb-2 bg-brand-burgundy/10 px-2 py-1">SHIP TO:</h2>
             <div className="pl-2">
               <p className="font-bold text-lg">{customerName}</p>
               <p>{shippingAddress.phone || order?.phone}</p>
@@ -307,7 +307,7 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
 
           {/* Order Items */}
           <div className="mb-6">
-            <h2 className="font-bold text-lg mb-2 bg-gray-200 px-2 py-1">ORDER ITEMS:</h2>
+            <h2 className="font-bold text-lg mb-2 bg-brand-burgundy/10 px-2 py-1">ORDER ITEMS:</h2>
             <table className="w-full">
               <thead>
                 <tr className="border-b border-gray-400">
@@ -319,7 +319,7 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
               </thead>
               <tbody>
                 {order?.order_items?.map((item: any) => (
-                  <tr key={item.id} className="border-b border-gray-200">
+                  <tr key={item.id} className="border-b border-brand-burgundy/10">
                     <td className="py-2 px-2 font-medium">{item.product_name}</td>
                     <td className="py-2 px-2 text-sm">{item.variant_name || '-'}</td>
                     <td className="py-2 px-2 text-center font-bold">{item.quantity}</td>
@@ -345,7 +345,7 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
           </div>
 
           {/* Footer */}
-          <div className="border-t-2 border-gray-800 pt-4 text-center text-sm text-gray-600">
+          <div className="border-t-2 border-gray-800 pt-4 text-center text-sm text-brand-burgundy/60">
             <p>Thank you for shopping with {SITE_NAME}!</p>
             <p>Questions? Call CONTACT_PHONE or WhatsApp CONTACT_PHONE, CONTACT_EMAIL</p>
           </div>
@@ -356,17 +356,17 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
         {/* Page Header with Print Button */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center space-x-4">
-            <Link href="/admin/orders" className="text-gray-600 hover:text-gray-900">
+            <Link href="/admin/orders" className="text-brand-burgundy/60 hover:text-brand-burgundy">
               <i className="ri-arrow-left-line text-2xl"></i>
             </Link>
             <div>
-              <h1 className="text-2xl font-bold text-gray-900">{order?.order_number}</h1>
-              <p className="text-sm text-gray-600">Order placed on {order ? new Date(order.created_at).toLocaleDateString() : ''}</p>
+              <h1 className="text-2xl font-bold text-brand-burgundy">{order?.order_number}</h1>
+              <p className="text-sm text-brand-burgundy/60">Order placed on {order ? new Date(order.created_at).toLocaleDateString() : ''}</p>
             </div>
           </div>
           <button
             onClick={handlePrint}
-            className="flex items-center space-x-2 bg-gray-800 hover:bg-gray-900 text-white px-4 py-2 rounded-lg font-medium transition-colors"
+            className="flex items-center space-x-2 bg-brand-burgundy hover:bg-brand-burgundy text-brand-cream px-4 py-2 rounded-lg font-medium transition-colors"
           >
             <i className="ri-printer-line text-lg"></i>
             <span>Print Order</span>
@@ -383,16 +383,16 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
               />
             )}
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
               <div className="flex items-center justify-between mb-6">
-                <h2 className="text-xl font-bold text-gray-900">Order Items</h2>
-                <span className="text-gray-600">{order.order_items?.length || 0} items</span>
+                <h2 className="text-xl font-bold text-brand-burgundy">Order Items</h2>
+                <span className="text-brand-burgundy/60">{order.order_items?.length || 0} items</span>
               </div>
 
               <div className="space-y-4">
                 {order.order_items?.map((item: any) => (
-                  <div key={item.id} className="flex items-start space-x-4 p-4 bg-gray-50 rounded-lg">
-                    <div className="w-20 h-20 bg-white rounded-lg overflow-hidden border border-gray-200 flex items-center justify-center relative">
+                  <div key={item.id} className="flex items-start space-x-4 p-4 bg-brand-cream rounded-lg">
+                    <div className="w-20 h-20 bg-brand-ivory rounded-lg overflow-hidden border border-brand-burgundy/10 flex items-center justify-center relative">
                       {item.products?.product_images?.[0]?.url ? (
                         <img
                           src={item.products.product_images[0].url}
@@ -400,54 +400,54 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
                           className="w-full h-full object-cover"
                         />
                       ) : (
-                        <i className="ri-image-line text-2xl text-gray-300"></i>
+                        <i className="ri-image-line text-2xl text-brand-burgundy/20"></i>
                       )}
                     </div>
                     <div className="flex-1">
-                      <h3 className="font-semibold text-gray-900 mb-1">{item.product_name}</h3>
-                      <p className="text-sm text-gray-600 mb-1">{item.variant_name}</p>
-                      <p className="text-xs text-gray-500">SKU: {item.sku}</p>
+                      <h3 className="font-semibold text-brand-burgundy mb-1">{item.product_name}</h3>
+                      <p className="text-sm text-brand-burgundy/60 mb-1">{item.variant_name}</p>
+                      <p className="text-xs text-brand-burgundy/45">SKU: {item.sku}</p>
                     </div>
                     <div className="text-right">
-                      <p className="font-semibold text-gray-900 mb-1">GH₵ {item.unit_price?.toFixed(2)}</p>
-                      <p className="text-sm text-gray-600">Qty: {item.quantity}</p>
+                      <p className="font-semibold text-brand-burgundy mb-1">GH₵ {item.unit_price?.toFixed(2)}</p>
+                      <p className="text-sm text-brand-burgundy/60">Qty: {item.quantity}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="mt-6 pt-6 border-t border-gray-200 space-y-3">
-                <div className="flex justify-between text-gray-700">
+              <div className="mt-6 pt-6 border-t border-brand-burgundy/10 space-y-3">
+                <div className="flex justify-between text-brand-burgundy/80">
                   <span>Subtotal</span>
                   <span>GH₵ {order.subtotal?.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-gray-700">
+                <div className="flex justify-between text-brand-burgundy/80">
                   <span>Shipping</span>
                   <span>GH₵ {order.shipping_total?.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between text-gray-700">
+                <div className="flex justify-between text-brand-burgundy/80">
                   <span>Tax</span>
                   <span>GH₵ {order.tax_total?.toFixed(2)}</span>
                 </div>
                 {order.discount_total > 0 && (
-                  <div className="flex justify-between text-blue-700 font-semibold">
+                  <div className="flex justify-between text-brand-burgundy font-semibold">
                     <span>Discount</span>
                     <span>-GH₵ {order.discount_total?.toFixed(2)}</span>
                   </div>
                 )}
-                <div className="flex justify-between text-xl font-bold text-gray-900 pt-3 border-t border-gray-200">
+                <div className="flex justify-between text-xl font-bold text-brand-burgundy pt-3 border-t border-brand-burgundy/10">
                   <span>Total</span>
                   <span>GH₵ {order.total?.toFixed(2)}</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-6">Order Timeline</h2>
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+              <h2 className="text-xl font-bold text-brand-burgundy mb-6">Order Timeline</h2>
               <div className="space-y-4">
                 {timeline.map((event, index) => (
                   <div key={index} className="flex items-start space-x-4">
-                    <div className={`w-10 h-10 flex items-center justify-center rounded-full border-2 ${event.completed ? 'bg-blue-700 border-blue-700' : 'bg-white border-gray-300'
+                    <div className={`w-10 h-10 flex items-center justify-center rounded-full border-2 ${event.completed ? 'bg-brand-burgundy border-brand-burgundy' : 'bg-brand-ivory border-brand-burgundy/15'
                       }`}>
                       {event.completed ? (
                         <i className="ri-check-line text-white text-xl"></i>
@@ -455,12 +455,12 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
                         <span className="w-3 h-3 bg-gray-300 rounded-full"></span>
                       )}
                     </div>
-                    <div className="flex-1 pb-6 border-b border-gray-200 last:border-0">
-                      <p className={`font-semibold ${event.completed ? 'text-gray-900' : 'text-gray-500'}`}>
+                    <div className="flex-1 pb-6 border-b border-brand-burgundy/10 last:border-0">
+                      <p className={`font-semibold ${event.completed ? 'text-brand-burgundy' : 'text-brand-burgundy/45'}`}>
                         {event.status}
                       </p>
                       {event.date && (
-                        <p className="text-sm text-gray-600 mt-1">{event.date}</p>
+                        <p className="text-sm text-brand-burgundy/60 mt-1">{event.date}</p>
                       )}
                     </div>
                   </div>
@@ -470,25 +470,25 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
           </div>
 
           <div className="space-y-6">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Order Status</h2>
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+              <h2 className="text-lg font-bold text-brand-burgundy mb-4">Order Status</h2>
               <div className="relative">
                 <button
                   onClick={() => setShowStatusMenu(!showStatusMenu)}
-                  className={`w-full px-4 py-3 rounded-lg border-2 font-semibold text-left flex items-center justify-between ${statusColors[currentStatus] || 'bg-gray-100'}`}
+                  className={`w-full px-4 py-3 rounded-lg border-2 font-semibold text-left flex items-center justify-between ${statusColors[currentStatus] || 'bg-brand-burgundy/5'}`}
                 >
                   <span>{statusLabel(currentStatus)}</span>
                   <i className="ri-arrow-down-s-line text-xl"></i>
                 </button>
                 {showStatusMenu && (
-                  <div className="absolute top-full left-0 right-0 mt-2 bg-white border-2 border-gray-200 rounded-lg shadow-lg overflow-hidden z-10">
+                  <div className="absolute top-full left-0 right-0 mt-2 bg-brand-ivory border-2 border-brand-burgundy/10 rounded-lg shadow-lg overflow-hidden z-10">
                     {statusOptions.map((status) => (
                       <button
                         key={status}
                         onClick={() => {
                           handleUpdateStatus(status);
                         }}
-                        className={`w-full px-4 py-3 text-left hover:bg-gray-50 transition-colors ${status === currentStatus ? 'bg-blue-50 font-semibold' : ''
+                        className={`w-full px-4 py-3 text-left hover:bg-brand-burgundy/[0.03] transition-colors ${status === currentStatus ? 'bg-brand-burgundy/5 font-semibold' : ''
                           }`}
                       >
                         {statusLabel(status)}
@@ -499,43 +499,43 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
               </div>
 
               <div className="mt-4">
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Tracking Number
                 </label>
                 <input
                   type="text"
                   value={trackingNumber}
                   onChange={(e) => setTrackingNumber(e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                 />
               </div>
 
               <button
                 onClick={() => handleUpdateStatus()}
                 disabled={statusUpdating}
-                className="w-full mt-4 bg-blue-700 hover:bg-blue-800 text-white py-3 rounded-lg font-semibold transition-colors whitespace-nowrap disabled:opacity-50"
+                className="w-full mt-4 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream py-3 font-medium tracking-wide transition-colors whitespace-nowrap disabled:opacity-50"
               >
                 {statusUpdating ? 'Updating...' : 'Update Status'}
               </button>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Customer</h2>
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+              <h2 className="text-lg font-bold text-brand-burgundy mb-4">Customer</h2>
               <div className="flex items-start space-x-3 mb-4">
-                <div className="w-12 h-12 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full font-semibold uppercase">
+                <div className="w-12 h-12 flex items-center justify-center bg-brand-burgundy/10 text-brand-burgundy rounded-full font-semibold uppercase">
                   {customerName.substring(0, 2)}
                 </div>
                 <div>
-                  <p className="font-semibold text-gray-900">{customerName}</p>
-                  <p className="text-sm text-gray-600">{order.email}</p>
-                  <p className="text-sm text-gray-600">{shippingAddress.phone || order.phone}</p>
+                  <p className="font-semibold text-brand-burgundy">{customerName}</p>
+                  <p className="text-sm text-brand-burgundy/60">{order.email}</p>
+                  <p className="text-sm text-brand-burgundy/60">{shippingAddress.phone || order.phone}</p>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Shipping Address</h2>
-              <div className="text-gray-700 space-y-1">
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+              <h2 className="text-lg font-bold text-brand-burgundy mb-4">Shipping Address</h2>
+              <div className="text-brand-burgundy/80 space-y-1">
                 {/* Support both old field names (address_line1) and new (address) */}
                 <p>{shippingAddress.address || shippingAddress.address_line1}</p>
                 {(shippingAddress.address_line2) && <p>{shippingAddress.address_line2}</p>}
@@ -548,38 +548,38 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Payment Info</h2>
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+              <h2 className="text-lg font-bold text-brand-burgundy mb-4">Payment Info</h2>
               <div className="space-y-3">
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Method</span>
-                  <span className="font-semibold text-gray-900 capitalize">{order.payment_method}</span>
+                  <span className="text-brand-burgundy/60">Method</span>
+                  <span className="font-semibold text-brand-burgundy capitalize">{order.payment_method}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-gray-600">Status</span>
-                  <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold whitespace-nowrap capitalize">
+                  <span className="text-brand-burgundy/60">Status</span>
+                  <span className="px-3 py-1 bg-brand-burgundy/10 text-brand-burgundy rounded-full text-sm font-semibold whitespace-nowrap capitalize">
                     {order.payment_status}
                   </span>
                 </div>
                 <div className="flex justify-between">
                   {/* Transaction ID might be in metadata depending on callback */}
-                  <span className="text-gray-600">Transaction</span>
-                  <span className="text-sm text-gray-900 font-mono truncate max-w-[150px]">
+                  <span className="text-brand-burgundy/60">Transaction</span>
+                  <span className="text-sm text-brand-burgundy font-mono truncate max-w-[150px]">
                     {order.metadata?.moolre_reference || order.payment_transaction_id || 'N/A'}
                   </span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Notifications</h2>
-              <p className="text-sm text-gray-600 mb-4">
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+              <h2 className="text-lg font-bold text-brand-burgundy mb-4">Notifications</h2>
+              <p className="text-sm text-brand-burgundy/60 mb-4">
                 Resend email and SMS notifications to the customer about the current order status.
               </p>
               <button
                 onClick={handleResendNotification}
                 disabled={resendingNotification}
-                className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition-colors whitespace-nowrap disabled:opacity-50 flex items-center justify-center"
+                className="w-full bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream py-3 font-medium tracking-wide transition-colors whitespace-nowrap disabled:opacity-50 flex items-center justify-center"
               >
                 {resendingNotification ? (
                   <>
@@ -593,25 +593,25 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
                   </>
                 )}
               </button>
-              <p className="text-xs text-gray-500 mt-2">
+              <p className="text-xs text-brand-burgundy/45 mt-2">
                 Phone: {order.phone || shippingAddress.phone || 'Not provided'}
               </p>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-lg font-bold text-gray-900 mb-4">Admin Notes</h2>
+            <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+              <h2 className="text-lg font-bold text-brand-burgundy mb-4">Admin Notes</h2>
               <textarea
                 value={adminNotes}
                 onChange={(e) => setAdminNotes(e.target.value)}
                 placeholder="Add internal notes about this order..."
                 rows={4}
                 maxLength={500}
-                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy resize-none"
               />
               <button
                 onClick={() => handleUpdateStatus()}
                 disabled={statusUpdating}
-                className="w-full mt-3 bg-gray-700 hover:bg-gray-800 text-white py-2 rounded-lg font-medium transition-colors whitespace-nowrap disabled:opacity-50"
+                className="w-full mt-3 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream py-2 rounded-lg font-medium transition-colors whitespace-nowrap disabled:opacity-50"
               >
                 Save Note
               </button>

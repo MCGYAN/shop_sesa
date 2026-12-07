@@ -6,17 +6,17 @@ export default function CSVGuide() {
   const [open, setOpen] = useState(false);
 
   return (
-    <div className="border border-gray-200 rounded-lg bg-gray-50 overflow-hidden">
+    <div className="border border-brand-burgundy/10 rounded-lg bg-brand-cream overflow-hidden">
       <button
         type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium text-gray-700 hover:bg-gray-100 transition-colors"
+        className="w-full flex items-center justify-between px-4 py-3 text-left text-sm font-medium text-brand-burgundy/80 hover:bg-brand-burgundy/5 transition-colors"
       >
         <span>CSV column specification and format guide</span>
-        <i className={`ri-arrow-${open ? 'up' : 'down'}-s-line text-lg text-gray-500`} />
+        <i className={`ri-arrow-${open ? 'up' : 'down'}-s-line text-lg text-brand-burgundy/45`} />
       </button>
       {open && (
-        <div className="px-4 pb-4 pt-0 text-sm text-gray-600 space-y-3 border-t border-gray-200">
+        <div className="px-4 pb-4 pt-0 text-sm text-brand-burgundy/60 space-y-3 border-t border-brand-burgundy/10">
           <p className="pt-3">
             <strong>Required columns:</strong> name, price (in GH₵). SKU and slug are auto-generated.
           </p>

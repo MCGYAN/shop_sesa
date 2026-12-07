@@ -44,30 +44,30 @@ export default function ProductEditor({ productId }: { productId: string }) {
         <div className="flex items-center space-x-4">
           <Link
             href="/admin/products"
-            className="w-10 h-10 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:border-gray-400 transition-colors"
+            className="w-10 h-10 flex items-center justify-center border-2 border-brand-burgundy/15 rounded-lg hover:border-brand-burgundy/30 transition-colors"
           >
-            <i className="ri-arrow-left-line text-xl text-gray-700"></i>
+            <i className="ri-arrow-left-line text-xl text-brand-burgundy/80"></i>
           </Link>
           <div>
-            <h1 className="text-3xl font-bold text-gray-900">Edit Product</h1>
-            <p className="text-gray-600 mt-1">Update product information and settings</p>
+            <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Edit Product</h1>
+            <p className="text-brand-burgundy/60 mt-1">Update product information and settings</p>
           </div>
         </div>
 
         <div className="flex items-center space-x-3">
-          <button className="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 transition-colors font-semibold whitespace-nowrap cursor-pointer">
+          <button className="px-6 py-3 border-2 border-brand-burgundy/15 text-brand-burgundy/80 rounded-lg hover:border-brand-burgundy/30 transition-colors font-semibold whitespace-nowrap cursor-pointer">
             <i className="ri-eye-line mr-2"></i>
             Preview
           </button>
-          <button className="px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer">
+          <button className="px-6 py-3 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer">
             <i className="ri-save-line mr-2"></i>
             Save Changes
           </button>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="border-b border-gray-200 overflow-x-auto">
+      <div className="bg-brand-ivory border border-brand-burgundy/10 overflow-hidden">
+        <div className="border-b border-brand-burgundy/10 overflow-x-auto">
           <div className="flex">
             {tabs.map((tab) => (
               <button
@@ -75,8 +75,8 @@ export default function ProductEditor({ productId }: { productId: string }) {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center space-x-2 px-6 py-4 font-semibold whitespace-nowrap transition-colors border-b-2 cursor-pointer ${
                   activeTab === tab.id
-                    ? 'border-blue-700 text-blue-700 bg-blue-50'
-                    : 'border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                    ? 'border-brand-burgundy text-brand-burgundy bg-brand-burgundy/5'
+                    : 'border-transparent text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/[0.03]'
                 }`}
               >
                 <i className={`${tab.icon} text-xl`}></i>
@@ -90,20 +90,20 @@ export default function ProductEditor({ productId }: { productId: string }) {
           {activeTab === 'general' && (
             <div className="space-y-6 max-w-3xl">
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Product Name *
                 </label>
                 <input
                   type="text"
                   value={productName}
                   onChange={(e) => setProductName(e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                   placeholder="Enter product name"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Description
                 </label>
                 <textarea
@@ -111,21 +111,21 @@ export default function ProductEditor({ productId }: { productId: string }) {
                   onChange={(e) => setDescription(e.target.value)}
                   rows={6}
                   maxLength={500}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy resize-none"
                   placeholder="Describe your product..."
                 />
-                <p className="text-sm text-gray-500 mt-2">{description.length}/500 characters</p>
+                <p className="text-sm text-brand-burgundy/45 mt-2">{description.length}/500 characters</p>
               </div>
 
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                     Category *
                   </label>
                   <select
                     value={category}
                     onChange={(e) => setCategory(e.target.value)}
-                    className="w-full px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+                    className="w-full px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy cursor-pointer"
                   >
                     <option>Bags & Accessories</option>
                     <option>Home Decor</option>
@@ -137,13 +137,13 @@ export default function ProductEditor({ productId }: { productId: string }) {
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                     Status
                   </label>
                   <select
                     value={status}
                     onChange={(e) => setStatus(e.target.value)}
-                    className="w-full px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+                    className="w-full px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy cursor-pointer"
                   >
                     <option>Active</option>
                     <option>Draft</option>
@@ -157,9 +157,9 @@ export default function ProductEditor({ productId }: { productId: string }) {
                   type="checkbox"
                   checked={featured}
                   onChange={(e) => setFeatured(e.target.checked)}
-                  className="w-5 h-5 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                  className="w-5 h-5 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                 />
-                <label className="text-gray-900 font-medium">
+                <label className="text-brand-burgundy font-medium">
                   Feature this product on homepage
                 </label>
               </div>
@@ -170,42 +170,42 @@ export default function ProductEditor({ productId }: { productId: string }) {
             <div className="space-y-6 max-w-3xl">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                     Price (GH₵) *
                   </label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 font-semibold">GH₵</span>
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-burgundy/60 font-semibold">GH₵</span>
                     <input
                       type="number"
                       value={price}
                       onChange={(e) => setPrice(e.target.value)}
-                      className="w-full pl-16 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full pl-16 pr-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                       step="0.01"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                     Compare at Price (GH₵)
                   </label>
                   <div className="relative">
-                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 font-semibold">GH₵</span>
+                    <span className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-burgundy/60 font-semibold">GH₵</span>
                     <input
                       type="number"
                       value={comparePrice}
                       onChange={(e) => setComparePrice(e.target.value)}
-                      className="w-full pl-16 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full pl-16 pr-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                       step="0.01"
                     />
                   </div>
-                  <p className="text-sm text-gray-500 mt-2">Show original price for comparison</p>
+                  <p className="text-sm text-brand-burgundy/45 mt-2">Show original price for comparison</p>
                 </div>
               </div>
 
-              <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                <p className="text-blue-900 font-semibold mb-1">Discount Calculation</p>
-                <p className="text-blue-800">
+              <div className="p-4 bg-brand-burgundy/5 border border-brand-burgundy/15 rounded-lg">
+                <p className="text-brand-burgundy font-semibold mb-1">Discount Calculation</p>
+                <p className="text-brand-burgundy">
                   Savings: GH₵ {(parseFloat(comparePrice) - parseFloat(price)).toFixed(2)} 
                   <span className="ml-2">
                     ({(((parseFloat(comparePrice) - parseFloat(price)) / parseFloat(comparePrice)) * 100).toFixed(0)}% off)
@@ -213,47 +213,47 @@ export default function ProductEditor({ productId }: { productId: string }) {
                 </p>
               </div>
 
-              <div className="pt-6 border-t border-gray-200">
-                <h3 className="text-lg font-bold text-gray-900 mb-4">Inventory</h3>
+              <div className="pt-6 border-t border-brand-burgundy/10">
+                <h3 className="text-lg font-bold text-brand-burgundy mb-4">Inventory</h3>
                 
                 <div className="grid md:grid-cols-2 gap-6">
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                       SKU *
                     </label>
                     <input
                       type="text"
                       value={sku}
                       onChange={(e) => setSku(e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono"
+                      className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-mono"
                       placeholder="PROD-SKU-001"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                       Stock Quantity *
                     </label>
                     <input
                       type="number"
                       value={stock}
                       onChange={(e) => setStock(e.target.value)}
-                      className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                      className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                     />
                   </div>
                 </div>
 
                 <div className="mt-6">
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                     Low Stock Threshold
                   </label>
                   <input
                     type="number"
                     value={lowStockThreshold}
                     onChange={(e) => setLowStockThreshold(e.target.value)}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                   />
-                  <p className="text-sm text-gray-500 mt-2">Get notified when stock falls below this number</p>
+                  <p className="text-sm text-brand-burgundy/45 mt-2">Get notified when stock falls below this number</p>
                 </div>
               </div>
             </div>
@@ -263,10 +263,10 @@ export default function ProductEditor({ productId }: { productId: string }) {
             <div className="space-y-6">
               <div className="flex items-center justify-between">
                 <div>
-                  <h3 className="text-lg font-bold text-gray-900">Product Variants</h3>
-                  <p className="text-gray-600 mt-1">Manage different versions of this product</p>
+                  <h3 className="text-lg font-bold text-brand-burgundy">Product Variants</h3>
+                  <p className="text-brand-burgundy/60 mt-1">Manage different versions of this product</p>
                 </div>
-                <button className="px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer">
+                <button className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer">
                   <i className="ri-add-line mr-2"></i>
                   Add Variant
                 </button>
@@ -274,37 +274,37 @@ export default function ProductEditor({ productId }: { productId: string }) {
 
               <div className="overflow-x-auto">
                 <table className="w-full">
-                  <thead className="bg-gray-50 border-b border-gray-200">
+                  <thead className="bg-brand-cream border-b border-brand-burgundy/10">
                     <tr>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Variant Name</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">SKU</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Price</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Stock</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Actions</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Variant Name</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">SKU</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Price</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Stock</th>
+                      <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Actions</th>
                     </tr>
                   </thead>
                   <tbody>
                     {variants.map((variant) => (
-                      <tr key={variant.id} className="border-b border-gray-100">
+                      <tr key={variant.id} className="border-b border-brand-burgundy/10">
                         <td className="py-4 px-4">
                           <input
                             type="text"
                             defaultValue={variant.name}
-                            className="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border-2 border-brand-burgundy/15 rounded-lg text-sm"
                           />
                         </td>
                         <td className="py-4 px-4">
                           <input
                             type="text"
                             defaultValue={variant.sku}
-                            className="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm font-mono"
+                            className="w-full px-3 py-2 border-2 border-brand-burgundy/15 rounded-lg text-sm font-mono"
                           />
                         </td>
                         <td className="py-4 px-4">
                           <input
                             type="number"
                             defaultValue={variant.price}
-                            className="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border-2 border-brand-burgundy/15 rounded-lg text-sm"
                             step="0.01"
                           />
                         </td>
@@ -312,11 +312,11 @@ export default function ProductEditor({ productId }: { productId: string }) {
                           <input
                             type="number"
                             defaultValue={variant.stock}
-                            className="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm"
+                            className="w-full px-3 py-2 border-2 border-brand-burgundy/15 rounded-lg text-sm"
                           />
                         </td>
                         <td className="py-4 px-4">
-                          <button className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer">
+                          <button className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy/70 hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer">
                             <i className="ri-delete-bin-line text-lg"></i>
                           </button>
                         </td>
@@ -331,40 +331,40 @@ export default function ProductEditor({ productId }: { productId: string }) {
           {activeTab === 'images' && (
             <div className="space-y-6">
               <div>
-                <h3 className="text-lg font-bold text-gray-900 mb-1">Product Images</h3>
-                <p className="text-gray-600">Add up to 10 images. First image will be the primary image.</p>
+                <h3 className="text-lg font-bold text-brand-burgundy mb-1">Product Images</h3>
+                <p className="text-brand-burgundy/60">Add up to 10 images. First image will be the primary image.</p>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {images.map((image, index) => (
                   <div key={index} className="relative group">
-                    <div className="aspect-square bg-gray-100 rounded-xl overflow-hidden border-2 border-gray-200">
+                    <div className="aspect-square bg-brand-burgundy/5 rounded-xl overflow-hidden border-2 border-brand-burgundy/10">
                       <img src={image} alt={`Product ${index + 1}`} className="w-full h-full object-cover" />
                     </div>
                     {index === 0 && (
-                      <span className="absolute top-2 left-2 bg-blue-700 text-white px-2 py-1 rounded text-xs font-semibold whitespace-nowrap">
+                      <span className="absolute top-2 left-2 bg-brand-burgundy text-brand-cream px-2 py-1 rounded text-xs font-semibold whitespace-nowrap">
                         Primary
                       </span>
                     )}
                     <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2 rounded-xl">
-                      <button className="w-9 h-9 flex items-center justify-center bg-white text-gray-900 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                      <button className="w-9 h-9 flex items-center justify-center bg-brand-ivory text-brand-burgundy rounded-lg hover:bg-brand-burgundy/5 transition-colors cursor-pointer">
                         <i className="ri-eye-line"></i>
                       </button>
-                      <button className="w-9 h-9 flex items-center justify-center bg-white text-red-600 rounded-lg hover:bg-red-50 transition-colors cursor-pointer">
+                      <button className="w-9 h-9 flex items-center justify-center bg-brand-ivory text-brand-burgundy/65 rounded-lg hover:bg-brand-burgundy/5 transition-colors cursor-pointer">
                         <i className="ri-delete-bin-line"></i>
                       </button>
                     </div>
                   </div>
                 ))}
                 
-                <button className="aspect-square border-2 border-dashed border-gray-300 rounded-xl hover:border-blue-700 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center space-y-2 text-gray-600 hover:text-blue-700 cursor-pointer">
+                <button className="aspect-square border-2 border-dashed border-brand-burgundy/15 rounded-xl hover:border-brand-burgundy hover:bg-brand-burgundy/5 transition-colors flex flex-col items-center justify-center space-y-2 text-brand-burgundy/60 hover:text-brand-burgundy cursor-pointer">
                   <i className="ri-upload-2-line text-3xl"></i>
                   <span className="text-sm font-semibold">Upload Image</span>
                 </button>
               </div>
 
-              <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
-                <p className="text-sm text-gray-700">
+              <div className="p-4 bg-brand-cream border border-brand-burgundy/10 rounded-lg">
+                <p className="text-sm text-brand-burgundy/80">
                   <strong>Image Guidelines:</strong> Use high-quality images (min 1000x1000px), white or neutral backgrounds work best. 
                   Supported formats: JPG, PNG, WebP (max 5MB each).
                 </p>
@@ -375,61 +375,61 @@ export default function ProductEditor({ productId }: { productId: string }) {
           {activeTab === 'seo' && (
             <div className="space-y-6 max-w-3xl">
               <div>
-                <h3 className="text-lg font-bold text-gray-900 mb-1">Search Engine Optimization</h3>
-                <p className="text-gray-600">Optimize how this product appears in search results</p>
+                <h3 className="text-lg font-bold text-brand-burgundy mb-1">Search Engine Optimization</h3>
+                <p className="text-brand-burgundy/60">Optimize how this product appears in search results</p>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Page Title
                 </label>
                 <input
                   type="text"
                   defaultValue="Premium Leather Crossbody Bag - Elegant & Functional"
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                 />
-                <p className="text-sm text-gray-500 mt-2">60 characters recommended</p>
+                <p className="text-sm text-brand-burgundy/45 mt-2">60 characters recommended</p>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Meta Description
                 </label>
                 <textarea
                   rows={3}
                   maxLength={500}
                   defaultValue="Quality product sourced and inspected for durability and style. Available for retail and wholesale orders."
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy resize-none"
                 />
-                <p className="text-sm text-gray-500 mt-2">160 characters recommended</p>
+                <p className="text-sm text-brand-burgundy/45 mt-2">160 characters recommended</p>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   URL Slug
                 </label>
                 <div className="flex items-center">
-                  <span className="text-gray-600 bg-gray-100 px-4 py-3 border-2 border-r-0 border-gray-300 rounded-l-lg">
+                  <span className="text-brand-burgundy/60 bg-brand-burgundy/5 px-4 py-3 border-2 border-r-0 border-brand-burgundy/15 rounded-l-lg">
                     example.com/product/
                   </span>
                   <input
                     type="text"
                     defaultValue="premium-leather-crossbody-bag"
-                    className="flex-1 px-4 py-3 border-2 border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="flex-1 px-4 py-3 border-2 border-brand-burgundy/15 rounded-r-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Keywords
                 </label>
                 <input
                   type="text"
                   defaultValue="SITE_NAME, online store, BUSINESS_ADDRESS"
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                 />
-                <p className="text-sm text-gray-500 mt-2">Separate keywords with commas</p>
+                <p className="text-sm text-brand-burgundy/45 mt-2">Separate keywords with commas</p>
               </div>
             </div>
           )}

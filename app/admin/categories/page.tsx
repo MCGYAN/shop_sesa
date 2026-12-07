@@ -167,8 +167,8 @@ export default function AdminCategoriesPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Categories</h1>
-          <p className="text-gray-600 mt-1">Organize your products into categories</p>
+          <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Categories</h1>
+          <p className="text-brand-burgundy/60 mt-1">Organize your products into categories</p>
         </div>
         <button
           onClick={() => {
@@ -176,7 +176,7 @@ export default function AdminCategoriesPage() {
             setFormData({ name: '', slug: '', description: '', image_url: '', parent_id: '', featured: false, status: 'active' });
             setShowAddModal(true);
           }}
-          className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer"
+          className="bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer"
         >
           <i className="ri-add-line mr-2"></i>
           Add Category
@@ -184,85 +184,85 @@ export default function AdminCategoriesPage() {
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Total Categories</p>
-          <p className="text-2xl font-bold text-gray-900">{categories.length}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Total Categories</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{categories.length}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Active</p>
-          <p className="text-2xl font-bold text-blue-700">{categories.filter(c => c.status === 'active').length}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Active</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{categories.filter(c => c.status === 'active').length}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Featured</p>
-          <p className="text-2xl font-bold text-blue-700">{categories.filter(c => c.metadata?.featured).length}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Featured</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{categories.filter(c => c.metadata?.featured).length}</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
+      <div className="bg-brand-ivory border border-brand-burgundy/10">
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-brand-cream border-b border-brand-burgundy/10">
               <tr>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Category</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Slug</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Parent</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Status</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Featured</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Actions</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Category</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Slug</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Parent</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Status</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Featured</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={6} className="p-8 text-center text-gray-500">Loading categories...</td></tr>
+                <tr><td colSpan={6} className="p-8 text-center text-brand-burgundy/45">Loading categories...</td></tr>
               ) : categories.length === 0 ? (
-                <tr><td colSpan={6} className="p-8 text-center text-gray-500">No categories found. Create one to get started!</td></tr>
+                <tr><td colSpan={6} className="p-8 text-center text-brand-burgundy/45">No categories found. Create one to get started!</td></tr>
               ) : (
                 categories.map((category) => (
-                  <tr key={category.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                  <tr key={category.id} className="border-b border-brand-burgundy/10 hover:bg-brand-burgundy/[0.03] transition-colors">
                     <td className="py-4 px-4">
                       <div className="flex items-center space-x-3">
-                        <div className="w-16 h-16 bg-gray-100 rounded-lg overflow-hidden border border-gray-200">
+                        <div className="w-16 h-16 bg-brand-burgundy/5 rounded-lg overflow-hidden border border-brand-burgundy/10">
                           {category.image_url ? (
                             <img src={category.image_url} alt={category.name} className="w-full h-full object-cover" />
                           ) : (
-                            <div className="w-full h-full flex items-center justify-center text-gray-400">
+                            <div className="w-full h-full flex items-center justify-center text-brand-burgundy/35">
                               <i className="ri-image-line text-2xl"></i>
                             </div>
                           )}
                         </div>
-                        <span className="font-semibold text-gray-900">{category.name}</span>
+                        <span className="font-semibold text-brand-burgundy">{category.name}</span>
                       </div>
                     </td>
-                    <td className="py-4 px-4 text-gray-700 text-sm font-mono">{category.slug}</td>
-                    <td className="py-4 px-4 text-sm text-gray-600">
+                    <td className="py-4 px-4 text-brand-burgundy/80 text-sm font-mono">{category.slug}</td>
+                    <td className="py-4 px-4 text-sm text-brand-burgundy/60">
                       {categories.find(c => c.id === category.parent_id)?.name || '-'}
                     </td>
                     <td className="py-4 px-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap capitalize ${category.status === 'active' ? 'bg-blue-100 text-blue-700' : 'bg-gray-100 text-gray-600'
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap capitalize ${category.status === 'active' ? 'bg-brand-burgundy/10 text-brand-burgundy' : 'bg-brand-burgundy/5 text-brand-burgundy/60'
                         }`}>
                         {category.status}
                       </span>
                     </td>
                     <td className="py-4 px-4">
                       {category.metadata?.featured ? (
-                        <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold whitespace-nowrap">
+                        <span className="px-3 py-1 bg-brand-burgundy/10 text-brand-burgundy rounded-full text-xs font-semibold whitespace-nowrap">
                           Featured
                         </span>
                       ) : (
-                        <span className="text-gray-400 text-sm">-</span>
+                        <span className="text-brand-burgundy/35 text-sm">-</span>
                       )}
                     </td>
                     <td className="py-4 px-4">
                       <div className="flex items-center space-x-2">
                         <button
                           onClick={() => handleEdit(category)}
-                          className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer"
                         >
                           <i className="ri-edit-line text-lg w-4 h-4 flex items-center justify-center"></i>
                         </button>
                         <button
                           onClick={() => handleDelete(category.id)}
-                          className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy/70 hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer"
                         >
                           <i className="ri-delete-bin-line text-lg w-4 h-4 flex items-center justify-center"></i>
                         </button>
@@ -278,9 +278,9 @@ export default function AdminCategoriesPage() {
 
       {(showAddModal || showEditModal) && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
-            <div className="p-6 border-b border-gray-200 flex items-center justify-between sticky top-0 bg-white z-10">
-              <h2 className="text-2xl font-bold text-gray-900">
+          <div className="bg-brand-ivory rounded-2xl shadow-2xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
+            <div className="p-6 border-b border-brand-burgundy/10 flex items-center justify-between sticky top-0 bg-brand-ivory z-10">
+              <h2 className="text-2xl font-bold text-brand-burgundy">
                 {showAddModal ? 'Add New Category' : 'Edit Category'}
               </h2>
               <button
@@ -289,7 +289,7 @@ export default function AdminCategoriesPage() {
                   setShowEditModal(false);
                   setEditingCategory(null);
                 }}
-                className="w-10 h-10 flex items-center justify-center text-gray-400 hover:text-gray-700 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+                className="w-10 h-10 flex items-center justify-center text-brand-burgundy/35 hover:text-brand-burgundy/80 hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer"
               >
                 <i className="ri-close-line text-2xl w-6 h-6 flex items-center justify-center"></i>
               </button>
@@ -298,26 +298,26 @@ export default function AdminCategoriesPage() {
             <div className="p-6 space-y-5">
               <div className="grid md:grid-cols-2 gap-6">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                     Category Name *
                   </label>
                   <input
                     type="text"
                     value={formData.name}
                     onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                     placeholder="Enter category name"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                     Parent Category (Optional)
                   </label>
                   <select
                     value={formData.parent_id || ''}
                     onChange={(e) => setFormData({ ...formData, parent_id: e.target.value || null })}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                   >
                     <option value="">None (Top Level)</option>
                     {categories
@@ -331,20 +331,20 @@ export default function AdminCategoriesPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   URL Slug *
                 </label>
                 <input
                   type="text"
                   value={formData.slug}
                   onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                   placeholder="category-url-slug"
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Description
                 </label>
                 <textarea
@@ -352,26 +352,26 @@ export default function AdminCategoriesPage() {
                   maxLength={500}
                   value={formData.description}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                  className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy resize-none"
                   placeholder="Brief description of this category..."
                 />
               </div>
 
               <div>
-                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                   Category Image
                 </label>
-                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-blue-700 hover:bg-blue-50 transition-colors relative">
+                <div className="border-2 border-dashed border-brand-burgundy/15 rounded-lg p-8 text-center hover:border-brand-burgundy hover:bg-brand-burgundy/5 transition-colors relative">
                   {uploading ? (
                     <div className="flex flex-col items-center">
-                      <i className="ri-loader-4-line animate-spin text-3xl mb-2 text-blue-700"></i>
-                      <span className="text-sm font-medium text-gray-600">Uploading...</span>
+                      <i className="ri-loader-4-line animate-spin text-3xl mb-2 text-brand-burgundy"></i>
+                      <span className="text-sm font-medium text-brand-burgundy/60">Uploading...</span>
                     </div>
                   ) : formData.image_url ? (
                     <div className="relative group">
                       <img src={formData.image_url} alt="Category" className="h-40 mx-auto object-contain rounded-lg shadow-sm" />
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity rounded-lg">
-                        <label className="cursor-pointer bg-white px-4 py-2 rounded-lg font-semibold text-sm hover:bg-gray-100">
+                        <label className="cursor-pointer bg-brand-ivory px-4 py-2 font-medium tracking-wide text-sm hover:bg-brand-burgundy/5">
                           Change Image
                           <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                         </label>
@@ -379,9 +379,9 @@ export default function AdminCategoriesPage() {
                     </div>
                   ) : (
                     <label className="cursor-pointer block">
-                      <i className="ri-upload-cloud-line text-4xl text-gray-400 mb-2 w-10 h-10 flex items-center justify-center mx-auto"></i>
-                      <p className="text-gray-700 font-medium">Click to upload image</p>
-                      <p className="text-sm text-gray-500 mt-1">Square (1:1) Recommended (e.g., 800x800px)</p>
+                      <i className="ri-upload-cloud-line text-4xl text-brand-burgundy/35 mb-2 w-10 h-10 flex items-center justify-center mx-auto"></i>
+                      <p className="text-brand-burgundy/80 font-medium">Click to upload image</p>
+                      <p className="text-sm text-brand-burgundy/45 mt-1">Square (1:1) Recommended (e.g., 800x800px)</p>
                       <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
                     </label>
                   )}
@@ -390,11 +390,11 @@ export default function AdminCategoriesPage() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-semibold text-gray-900 mb-2">Status</label>
+                  <label className="block text-sm font-semibold text-brand-burgundy mb-2">Status</label>
                   <select
                     value={formData.status}
                     onChange={(e) => setFormData({ ...formData, status: e.target.value })}
-                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy cursor-pointer"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>
@@ -405,9 +405,9 @@ export default function AdminCategoriesPage() {
                     type="checkbox"
                     checked={formData.featured}
                     onChange={(e) => setFormData({ ...formData, featured: e.target.checked })}
-                    className="w-5 h-5 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                    className="w-5 h-5 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                   />
-                  <label className="text-gray-900 font-medium">
+                  <label className="text-brand-burgundy font-medium">
                     Feature on homepage
                   </label>
                 </div>
@@ -415,7 +415,7 @@ export default function AdminCategoriesPage() {
 
             </div>
 
-            <div className="p-6 border-t border-gray-200 flex items-center justify-end space-x-3 bg-gray-50 rounded-b-2xl">
+            <div className="p-6 border-t border-brand-burgundy/10 flex items-center justify-end space-x-3 bg-brand-cream rounded-b-2xl">
               <button
                 onClick={() => {
                   setShowAddModal(false);
@@ -423,14 +423,14 @@ export default function AdminCategoriesPage() {
                   setEditingCategory(null);
                 }}
                 disabled={saving}
-                className="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                className="px-6 py-3 border-2 border-brand-burgundy/15 text-brand-burgundy/80 rounded-lg hover:border-brand-burgundy/30 font-semibold transition-colors whitespace-nowrap cursor-pointer"
               >
                 Cancel
               </button>
               <button
                 onClick={handleSubmit}
                 disabled={saving || uploading}
-                className={`px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center ${saving ? 'opacity-70' : ''}`}
+                className={`px-6 py-3 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer flex items-center ${saving ? 'opacity-70' : ''}`}
               >
                 {saving && <i className="ri-loader-4-line animate-spin mr-2"></i>}
                 {showAddModal ? 'Add Category' : 'Save Changes'}

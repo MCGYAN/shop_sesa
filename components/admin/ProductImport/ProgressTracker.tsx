@@ -61,7 +61,7 @@ export default function ProgressTracker({ progress, productLog, summary }: Progr
       {progress && (
         <>
           <div>
-            <div className="flex justify-between text-sm text-gray-600 mb-1">
+            <div className="flex justify-between text-sm text-brand-burgundy/60 mb-1">
               <span>{phaseLabels[progress.phase] ?? progress.message}</span>
               {progress.total > 0 && (
                 <span>
@@ -69,31 +69,31 @@ export default function ProgressTracker({ progress, productLog, summary }: Progr
                 </span>
               )}
             </div>
-            <div className="h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-3 bg-brand-burgundy/10 rounded-full overflow-hidden">
               <div
-                className="h-full bg-green-500 transition-all duration-300"
+                className="h-full bg-brand-burgundy transition-all duration-300"
                 style={{ width: `${percent}%` }}
               />
             </div>
           </div>
 
-          <div className="border border-gray-200 rounded-lg bg-white max-h-64 overflow-y-auto">
+          <div className="border border-brand-burgundy/10 rounded-lg bg-brand-ivory max-h-64 overflow-y-auto">
             <div className="p-2 space-y-1 text-sm">
               {productLog.map((entry, i) => (
                 <div
                   key={`${entry.row}-${i}`}
                   className="flex items-center gap-2 py-1 px-2 rounded"
                 >
-                  <span className="text-gray-500 shrink-0">Row {entry.row}</span>
+                  <span className="text-brand-burgundy/45 shrink-0">Row {entry.row}</span>
                   <span className="truncate flex-1">{entry.name || ', '}</span>
                   {entry.status === 'success' && (
-                    <span className="text-green-600 shrink-0" title="Success">✓</span>
+                    <span className="text-brand-burgundy shrink-0" title="Success">✓</span>
                   )}
                   {entry.status === 'error' && (
-                    <span className="text-red-600 shrink-0" title={entry.error}>✗</span>
+                    <span className="text-brand-burgundy/65 shrink-0" title={entry.error}>✗</span>
                   )}
                   {entry.status === 'skipped' && (
-                    <span className="text-amber-600 shrink-0" title="Skipped">⚠</span>
+                    <span className="text-brand-gold shrink-0" title="Skipped">⚠</span>
                   )}
                 </div>
               ))}
@@ -102,15 +102,15 @@ export default function ProgressTracker({ progress, productLog, summary }: Progr
           </div>
 
           {summary && (
-            <div className="flex flex-wrap gap-4 text-sm text-gray-600">
+            <div className="flex flex-wrap gap-4 text-sm text-brand-burgundy/60">
               <span>{summary.productsCreated} products created</span>
               <span>{summary.variantsCreated} variants</span>
               <span>{summary.imagesUploaded} images uploaded</span>
-              {summary.errors > 0 && <span className="text-red-600">{summary.errors} errors</span>}
+              {summary.errors > 0 && <span className="text-brand-burgundy/65">{summary.errors} errors</span>}
               {summary.warnings > 0 && (
-                <span className="text-amber-600">{summary.warnings} warnings</span>
+                <span className="text-brand-gold">{summary.warnings} warnings</span>
               )}
-              {summary.skipped > 0 && <span className="text-amber-600">{summary.skipped} skipped</span>}
+              {summary.skipped > 0 && <span className="text-brand-gold">{summary.skipped} skipped</span>}
               <span>Duration: {summary.duration}</span>
             </div>
           )}

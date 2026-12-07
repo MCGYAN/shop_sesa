@@ -388,15 +388,15 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                 <div className="flex items-center space-x-4">
                     <Link
                         href="/admin/products"
-                        className="w-10 h-10 flex items-center justify-center border-2 border-gray-300 rounded-lg hover:border-gray-400 transition-colors"
+                        className="w-10 h-10 flex items-center justify-center border-2 border-brand-burgundy/15 rounded-lg hover:border-brand-burgundy/30 transition-colors"
                     >
-                        <i className="ri-arrow-left-line text-xl text-gray-700"></i>
+                        <i className="ri-arrow-left-line text-xl text-brand-burgundy/80"></i>
                     </Link>
                     <div>
-                        <h1 className="text-3xl font-bold text-gray-900">
+                        <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">
                             {isEditMode ? 'Edit Product' : 'Add New Product'}
                         </h1>
-                        <p className="text-gray-600 mt-1">
+                        <p className="text-brand-burgundy/60 mt-1">
                             {isEditMode ? 'Update product information and settings' : 'Create a new product for your catalog'}
                         </p>
                     </div>
@@ -407,7 +407,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                         <Link
                             href={`/product/${initialData?.id}`}
                             target="_blank"
-                            className="px-6 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 transition-colors font-semibold whitespace-nowrap cursor-pointer flex items-center"
+                            className="px-6 py-3 border-2 border-brand-burgundy/15 text-brand-burgundy/80 rounded-lg hover:border-brand-burgundy/30 transition-colors font-semibold whitespace-nowrap cursor-pointer flex items-center"
                         >
                             <i className="ri-eye-line mr-2"></i>
                             Preview
@@ -416,7 +416,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                     <button
                         onClick={handleSubmit}
                         disabled={loading}
-                        className={`px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
+                        className={`px-6 py-3 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer flex items-center ${loading ? 'opacity-70 cursor-not-allowed' : ''}`}
                     >
                         {loading ? (
                             <>
@@ -433,16 +433,16 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                 </div>
             </div>
 
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-                <div className="border-b border-gray-200 overflow-x-auto">
+            <div className="bg-brand-ivory border border-brand-burgundy/10 overflow-hidden">
+                <div className="border-b border-brand-burgundy/10 overflow-x-auto">
                     <div className="flex">
                         {tabs.map((tab) => (
                             <button
                                 key={tab.id}
                                 onClick={() => setActiveTab(tab.id)}
                                 className={`flex items-center space-x-2 px-6 py-4 font-semibold whitespace-nowrap transition-colors border-b-2 cursor-pointer ${activeTab === tab.id
-                                    ? 'border-blue-700 text-blue-700 bg-blue-50'
-                                    : 'border-transparent text-gray-600 hover:text-gray-900 hover:bg-gray-50'
+                                    ? 'border-brand-burgundy text-brand-burgundy bg-brand-burgundy/5'
+                                    : 'border-transparent text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/[0.03]'
                                     }`}
                             >
                                 <i className={`${tab.icon} text-xl`}></i>
@@ -456,20 +456,20 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                     {activeTab === 'general' && (
                         <div className="space-y-6 max-w-3xl">
                             <div>
-                                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                     Product Name *
                                 </label>
                                 <input
                                     type="text"
                                     value={productName}
                                     onChange={(e) => setProductName(e.target.value)}
-                                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                     placeholder="Enter product name"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                     Description
                                 </label>
                                 <textarea
@@ -477,21 +477,21 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                     onChange={(e) => setDescription(e.target.value)}
                                     rows={6}
                                     maxLength={500}
-                                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy resize-none"
                                     placeholder="Describe your product..."
                                 />
-                                <p className="text-sm text-gray-500 mt-2">{description.length}/500 characters</p>
+                                <p className="text-sm text-brand-burgundy/45 mt-2">{description.length}/500 characters</p>
                             </div>
 
                             <div className="grid md:grid-cols-2 gap-6">
                                 <div>
-                                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                         Category *
                                     </label>
                                     <select
                                         value={categoryId}
                                         onChange={(e) => setCategoryId(e.target.value)}
-                                        className="w-full px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+                                        className="w-full px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy cursor-pointer"
                                     >
                                         {categories.length === 0 && <option value="">Loading categories...</option>}
                                         {categories.length > 0 && <option value="">Select a category</option>}
@@ -502,13 +502,13 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                         Status
                                     </label>
                                     <select
                                         value={status}
                                         onChange={(e) => setStatus(e.target.value)}
-                                        className="w-full px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 cursor-pointer"
+                                        className="w-full px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy cursor-pointer"
                                     >
                                         <option>Active</option>
                                         <option>Draft</option>
@@ -522,15 +522,15 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                     type="checkbox"
                                     checked={featured}
                                     onChange={(e) => setFeatured(e.target.checked)}
-                                    className="w-5 h-5 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                                    className="w-5 h-5 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                                 />
-                                <label className="text-gray-900 font-medium">
+                                <label className="text-brand-burgundy font-medium">
                                     Feature this product on homepage
                                 </label>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                     Pre-order / Estimated Shipping
                                 </label>
                                 <input
@@ -538,9 +538,9 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                     value={preorderShipping}
                                     onChange={(e) => setPreorderShipping(e.target.value)}
                                     placeholder="e.g., Ships in 14 days, Available March 15"
-                                    className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
+                                    className="w-full px-4 py-3 border border-brand-burgundy/10 rounded-xl focus:outline-none focus:border-brand-burgundy/40 focus:border-transparent transition-all"
                                 />
-                                <p className="text-xs text-gray-500 mt-1">Leave empty if product ships immediately. Otherwise, enter estimated shipping time.</p>
+                                <p className="text-xs text-brand-burgundy/45 mt-1">Leave empty if product ships immediately. Otherwise, enter estimated shipping time.</p>
                             </div>
                         </div>
                     )}
@@ -549,16 +549,16 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                         <div className="space-y-6 max-w-3xl">
                             <div className="grid md:grid-cols-2 gap-6">
                                 <div>
-                                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                         Price (GH₵) *
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 font-semibold">GH₵</span>
+                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-burgundy/60 font-semibold">GH₵</span>
                                         <input
                                             type="number"
                                             value={price}
                                             onChange={(e) => setPrice(e.target.value)}
-                                            className="w-full pl-16 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                            className="w-full pl-16 pr-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                             step="0.01"
                                             placeholder="0.00"
                                         />
@@ -566,44 +566,44 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                 </div>
 
                                 <div>
-                                    <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                         Compare at Price (GH₵)
                                     </label>
                                     <div className="relative">
-                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-600 font-semibold">GH₵</span>
+                                        <span className="absolute left-4 top-1/2 -translate-y-1/2 text-brand-burgundy/60 font-semibold">GH₵</span>
                                         <input
                                             type="number"
                                             value={comparePrice}
                                             onChange={(e) => setComparePrice(e.target.value)}
-                                            className="w-full pl-16 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                            className="w-full pl-16 pr-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                             step="0.01"
                                             placeholder="0.00"
                                         />
                                     </div>
-                                    <p className="text-sm text-gray-500 mt-2">Show original price for comparison</p>
+                                    <p className="text-sm text-brand-burgundy/45 mt-2">Show original price for comparison</p>
                                 </div>
                             </div>
 
-                            <div className="p-4 bg-blue-50 border border-blue-200 rounded-lg">
-                                <p className="text-blue-900 font-semibold mb-1">Discount Calculation</p>
+                            <div className="p-4 bg-brand-burgundy/5 border border-brand-burgundy/15 rounded-lg">
+                                <p className="text-brand-burgundy font-semibold mb-1">Discount Calculation</p>
                                 {price && comparePrice && parseFloat(comparePrice) > parseFloat(price) ? (
-                                    <p className="text-blue-800">
+                                    <p className="text-brand-burgundy">
                                         Savings: GH₵ {(parseFloat(comparePrice) - parseFloat(price)).toFixed(2)}
                                         <span className="ml-2">
                                             ({(((parseFloat(comparePrice) - parseFloat(price)) / parseFloat(comparePrice)) * 100).toFixed(0)}% off)
                                         </span>
                                     </p>
                                 ) : (
-                                    <p className="text-blue-800 text-sm">Enter a valid compare price higher than the price to see discount.</p>
+                                    <p className="text-brand-burgundy text-sm">Enter a valid compare price higher than the price to see discount.</p>
                                 )}
                             </div>
 
-                            <div className="pt-6 border-t border-gray-200">
-                                <h3 className="text-lg font-bold text-gray-900 mb-4">Inventory</h3>
+                            <div className="pt-6 border-t border-brand-burgundy/10">
+                                <h3 className="text-lg font-bold text-brand-burgundy mb-4">Inventory</h3>
 
                                 <div className="grid md:grid-cols-2 gap-6">
                                     <div>
-                                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                        <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                             SKU (Auto-generated)
                                         </label>
                                         <div className="flex gap-2">
@@ -611,24 +611,24 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                 type="text"
                                                 value={sku}
                                                 onChange={(e) => setSku(e.target.value)}
-                                                className="flex-1 px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-mono bg-gray-50"
+                                                className="flex-1 px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-mono bg-brand-cream"
                                                 placeholder="Auto-generated"
                                                 readOnly
                                             />
                                             <button
                                                 type="button"
                                                 onClick={() => setSku(generateSku())}
-                                                className="px-4 py-3 border-2 border-gray-300 rounded-lg hover:border-blue-500 hover:bg-blue-50 transition-colors cursor-pointer"
+                                                className="px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg hover:border-brand-burgundy hover:bg-brand-burgundy/5 transition-colors cursor-pointer"
                                                 title="Generate new SKU"
                                             >
                                                 <i className="ri-refresh-line text-lg"></i>
                                             </button>
                                         </div>
-                                        <p className="text-sm text-gray-500 mt-1">SKU is auto-generated. Click refresh to generate a new one.</p>
+                                        <p className="text-sm text-brand-burgundy/45 mt-1">SKU is auto-generated. Click refresh to generate a new one.</p>
                                     </div>
 
                                     <div>
-                                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                        <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                             Stock Quantity *
                                         </label>
                                         {variants.length > 0 ? (
@@ -637,9 +637,9 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                     type="number"
                                                     value={variants.reduce((sum: number, v: any) => sum + (parseInt(v.stock) || 0), 0)}
                                                     readOnly
-                                                    className="w-full px-4 py-3 border-2 border-gray-200 rounded-lg bg-gray-50 text-gray-500 cursor-not-allowed"
+                                                    className="w-full px-4 py-3 border-2 border-brand-burgundy/10 rounded-lg bg-brand-cream text-brand-burgundy/45 cursor-not-allowed"
                                                 />
-                                                <p className="text-sm text-amber-600 mt-1 flex items-center">
+                                                <p className="text-sm text-brand-gold mt-1 flex items-center">
                                                     <i className="ri-information-line mr-1"></i>
                                                     Stock is managed per variant. Edit stock in the Variants tab.
                                                 </p>
@@ -649,7 +649,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                 type="number"
                                                 value={stock}
                                                 onChange={(e) => setStock(e.target.value)}
-                                                className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                                className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                                 placeholder="0"
                                             />
                                         )}
@@ -658,7 +658,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
 
                                 <div className="grid md:grid-cols-2 gap-6 mt-6">
                                     <div>
-                                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                        <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                             Minimum Order Quantity (MOQ)
                                         </label>
                                         <input
@@ -666,23 +666,23 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                             value={moq}
                                             onChange={(e) => setMoq(e.target.value)}
                                             min="1"
-                                            className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                            className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                             placeholder="1"
                                         />
-                                        <p className="text-sm text-gray-500 mt-1">Minimum quantity customers must order</p>
+                                        <p className="text-sm text-brand-burgundy/45 mt-1">Minimum quantity customers must order</p>
                                     </div>
 
                                     <div>
-                                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                        <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                             Low Stock Threshold
                                         </label>
                                         <input
                                             type="number"
                                             value={lowStockThreshold}
                                             onChange={(e) => setLowStockThreshold(e.target.value)}
-                                            className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                            className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                         />
-                                        <p className="text-sm text-gray-500 mt-1">Get notified when stock falls below this number</p>
+                                        <p className="text-sm text-brand-burgundy/45 mt-1">Get notified when stock falls below this number</p>
                                     </div>
                                 </div>
                             </div>
@@ -692,22 +692,22 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                     {activeTab === 'variants' && (
                         <div className="space-y-8">
                             <div>
-                                <h3 className="text-lg font-bold text-gray-900">Product Variants</h3>
-                                <p className="text-gray-600 mt-1">Select colors and sizes below, variants are generated automatically</p>
+                                <h3 className="text-lg font-bold text-brand-burgundy">Product Variants</h3>
+                                <p className="text-brand-burgundy/60 mt-1">Select colors and sizes below, variants are generated automatically</p>
                             </div>
 
                             {/* STEP 1: Colors */}
-                            <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
-                                <h4 className="text-sm font-bold text-gray-900 mb-1 flex items-center">
-                                    <i className="ri-palette-line mr-2 text-lg text-blue-700"></i>
+                            <div className="bg-brand-cream rounded-xl p-6 border border-brand-burgundy/10">
+                                <h4 className="text-sm font-bold text-brand-burgundy mb-1 flex items-center">
+                                    <i className="ri-palette-line mr-2 text-lg text-brand-burgundy"></i>
                                     Step 1: Select Colors
                                     {selectedColors.length > 0 && (
-                                        <span className="ml-2 bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded-full">
+                                        <span className="ml-2 bg-brand-burgundy/10 text-brand-burgundy text-xs font-semibold px-2 py-0.5 rounded-full">
                                             {selectedColors.length} selected
                                         </span>
                                     )}
                                 </h4>
-                                <p className="text-xs text-gray-500 mb-4">Click colors to add/remove. Skip if product has no color options.</p>
+                                <p className="text-xs text-brand-burgundy/45 mb-4">Click colors to add/remove. Skip if product has no color options.</p>
 
                                 <div className="flex flex-wrap gap-2 mb-4">
                                     {colorPresets.map(color => {
@@ -717,29 +717,29 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                 key={color.name}
                                                 onClick={() => toggleColor(color)}
                                                 className={`flex items-center space-x-2 px-3 py-2 rounded-lg border-2 transition-all text-sm font-medium ${isSelected
-                                                        ? 'border-blue-600 bg-blue-50 ring-1 ring-blue-600'
-                                                        : 'border-gray-200 hover:border-gray-300 bg-white'
+                                                        ? 'border-brand-burgundy bg-brand-burgundy/5 ring-1 ring-brand-burgundy'
+                                                        : 'border-brand-burgundy/10 hover:border-brand-burgundy/15 bg-brand-ivory'
                                                     }`}
                                                 title={color.name}
                                             >
                                                 <span
-                                                    className="w-5 h-5 rounded-full border border-gray-300 flex-shrink-0"
+                                                    className="w-5 h-5 rounded-full border border-brand-burgundy/15 flex-shrink-0"
                                                     style={{ backgroundColor: color.hex }}
                                                 ></span>
-                                                <span className={isSelected ? 'text-blue-800' : 'text-gray-700'}>{color.name}</span>
-                                                {isSelected && <i className="ri-check-line text-blue-700"></i>}
+                                                <span className={isSelected ? 'text-brand-burgundy' : 'text-brand-burgundy/80'}>{color.name}</span>
+                                                {isSelected && <i className="ri-check-line text-brand-burgundy"></i>}
                                             </button>
                                         );
                                     })}
                                 </div>
 
                                 {/* Custom color */}
-                                <div className="flex items-center gap-2 pt-3 border-t border-gray-200">
+                                <div className="flex items-center gap-2 pt-3 border-t border-brand-burgundy/10">
                                     <input
                                         type="color"
                                         value={customColorHex}
                                         onChange={(e) => setCustomColorHex(e.target.value)}
-                                        className="w-10 h-10 rounded-lg border border-gray-300 cursor-pointer p-0.5"
+                                        className="w-10 h-10 rounded-lg border border-brand-burgundy/15 cursor-pointer p-0.5"
                                         title="Pick a custom color"
                                     />
                                     <input
@@ -747,13 +747,13 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                         value={customColorName}
                                         onChange={(e) => setCustomColorName(e.target.value)}
                                         placeholder="Custom color name"
-                                        className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                        className="flex-1 px-3 py-2 border border-brand-burgundy/15 rounded-lg text-sm"
                                         onKeyDown={(e) => e.key === 'Enter' && addCustomColor()}
                                     />
                                     <button
                                         onClick={addCustomColor}
                                         disabled={!customColorName.trim()}
-                                        className="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm font-medium hover:bg-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                                        className="px-4 py-2 bg-brand-burgundy text-brand-cream rounded-lg text-sm font-medium hover:bg-brand-burgundy disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                                     >
                                         Add Color
                                     </button>
@@ -763,10 +763,10 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                 {selectedColors.length > 0 && (
                                     <div className="mt-4 flex flex-wrap gap-2">
                                         {selectedColors.map(color => (
-                                            <span key={color.name} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-full text-sm shadow-sm">
-                                                <span className="w-3.5 h-3.5 rounded-full border border-gray-300" style={{ backgroundColor: color.hex }}></span>
+                                            <span key={color.name} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-ivory border border-brand-burgundy/10 rounded-full text-sm shadow-sm">
+                                                <span className="w-3.5 h-3.5 rounded-full border border-brand-burgundy/15" style={{ backgroundColor: color.hex }}></span>
                                                 {color.name}
-                                                <button onClick={() => toggleColor(color)} className="text-gray-400 hover:text-red-500 ml-1">
+                                                <button onClick={() => toggleColor(color)} className="text-brand-burgundy/35 hover:text-brand-burgundy/60 ml-1">
                                                     <i className="ri-close-line text-sm"></i>
                                                 </button>
                                             </span>
@@ -776,17 +776,17 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                             </div>
 
                             {/* STEP 2: Sizes */}
-                            <div className="bg-gray-50 rounded-xl p-6 border border-gray-200">
-                                <h4 className="text-sm font-bold text-gray-900 mb-1 flex items-center">
-                                    <i className="ri-ruler-line mr-2 text-lg text-blue-600"></i>
+                            <div className="bg-brand-cream rounded-xl p-6 border border-brand-burgundy/10">
+                                <h4 className="text-sm font-bold text-brand-burgundy mb-1 flex items-center">
+                                    <i className="ri-ruler-line mr-2 text-lg text-brand-burgundy"></i>
                                     Step 2: Select Sizes
                                     {selectedSizes.length > 0 && (
-                                        <span className="ml-2 bg-blue-100 text-blue-800 text-xs font-semibold px-2 py-0.5 rounded-full">
+                                        <span className="ml-2 bg-brand-burgundy/10 text-brand-burgundy text-xs font-semibold px-2 py-0.5 rounded-full">
                                             {selectedSizes.length} selected
                                         </span>
                                     )}
                                 </h4>
-                                <p className="text-xs text-gray-500 mb-4">Click sizes to add/remove. Use custom for volumes (100ml), weights, etc.</p>
+                                <p className="text-xs text-brand-burgundy/45 mb-4">Click sizes to add/remove. Use custom for volumes (100ml), weights, etc.</p>
 
                                 <div className="flex flex-wrap gap-2 mb-4">
                                     {sizePresets.map(size => {
@@ -796,31 +796,31 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                 key={size}
                                                 onClick={() => toggleSize(size)}
                                                 className={`px-5 py-2.5 rounded-lg border-2 font-semibold text-sm transition-all ${isSelected
-                                                        ? 'border-blue-600 bg-blue-50 text-blue-800 ring-1 ring-blue-600'
-                                                        : 'border-gray-200 hover:border-gray-300 bg-white text-gray-700'
+                                                        ? 'border-brand-burgundy bg-brand-burgundy/5 text-brand-burgundy ring-1 ring-brand-burgundy'
+                                                        : 'border-brand-burgundy/10 hover:border-brand-burgundy/15 bg-brand-ivory text-brand-burgundy/80'
                                                     }`}
                                             >
                                                 {size}
-                                                {isSelected && <i className="ri-check-line ml-1.5 text-blue-600"></i>}
+                                                {isSelected && <i className="ri-check-line ml-1.5 text-brand-burgundy"></i>}
                                             </button>
                                         );
                                     })}
                                 </div>
 
                                 {/* Custom size */}
-                                <div className="flex items-center gap-2 pt-3 border-t border-gray-200">
+                                <div className="flex items-center gap-2 pt-3 border-t border-brand-burgundy/10">
                                     <input
                                         type="text"
                                         value={customSize}
                                         onChange={(e) => setCustomSize(e.target.value)}
                                         placeholder="Custom size (e.g. 100ml, One Size, 42)"
-                                        className="flex-1 px-3 py-2 border border-gray-300 rounded-lg text-sm"
+                                        className="flex-1 px-3 py-2 border border-brand-burgundy/15 rounded-lg text-sm"
                                         onKeyDown={(e) => e.key === 'Enter' && addCustomSize()}
                                     />
                                     <button
                                         onClick={addCustomSize}
                                         disabled={!customSize.trim()}
-                                        className="px-4 py-2 bg-gray-800 text-white rounded-lg text-sm font-medium hover:bg-gray-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                                        className="px-4 py-2 bg-brand-burgundy text-brand-cream rounded-lg text-sm font-medium hover:bg-brand-burgundy disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
                                     >
                                         Add Size
                                     </button>
@@ -830,9 +830,9 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                 {selectedSizes.length > 0 && (
                                     <div className="mt-4 flex flex-wrap gap-2">
                                         {selectedSizes.map(size => (
-                                            <span key={size} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-gray-200 rounded-full text-sm shadow-sm font-medium">
+                                            <span key={size} className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-brand-ivory border border-brand-burgundy/10 rounded-full text-sm shadow-sm font-medium">
                                                 {size}
-                                                <button onClick={() => toggleSize(size)} className="text-gray-400 hover:text-red-500 ml-1">
+                                                <button onClick={() => toggleSize(size)} className="text-brand-burgundy/35 hover:text-brand-burgundy/60 ml-1">
                                                     <i className="ri-close-line text-sm"></i>
                                                 </button>
                                             </span>
@@ -843,10 +843,10 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
 
                             {/* STEP 3: Variant Grid */}
                             {variantCombinations.length > 0 && (
-                                <div className="bg-white rounded-xl border border-gray-200 overflow-hidden">
-                                    <div className="p-4 bg-gray-50 border-b border-gray-200 flex items-center justify-between">
+                                <div className="bg-brand-ivory border border-brand-burgundy/10 overflow-hidden">
+                                    <div className="p-4 bg-brand-cream border-b border-brand-burgundy/10 flex items-center justify-between">
                                         <div>
-                                            <h4 className="text-sm font-bold text-gray-900 flex items-center">
+                                            <h4 className="text-sm font-bold text-brand-burgundy flex items-center">
                                                 <i className="ri-grid-line mr-2 text-lg text-purple-600"></i>
                                                 Step 3: Set Price & Stock ({variantCombinations.length} variant{variantCombinations.length > 1 ? 's' : ''})
                                             </h4>
@@ -857,7 +857,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                     const val = prompt('Set price for ALL variants:', price?.toString() || '0');
                                                     if (val !== null) bulkSetField('price', val);
                                                 }}
-                                                className="px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium hover:bg-gray-50 transition-colors"
+                                                className="px-3 py-1.5 bg-brand-ivory border border-brand-burgundy/15 rounded-lg text-xs font-medium hover:bg-brand-burgundy/[0.03] transition-colors"
                                             >
                                                 Bulk Set Price
                                             </button>
@@ -866,7 +866,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                     const val = prompt('Set stock for ALL variants:', '0');
                                                     if (val !== null) bulkSetField('stock', val);
                                                 }}
-                                                className="px-3 py-1.5 bg-white border border-gray-300 rounded-lg text-xs font-medium hover:bg-gray-50 transition-colors"
+                                                className="px-3 py-1.5 bg-brand-ivory border border-brand-burgundy/15 rounded-lg text-xs font-medium hover:bg-brand-burgundy/[0.03] transition-colors"
                                             >
                                                 Bulk Set Stock
                                             </button>
@@ -875,37 +875,37 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
 
                                     <div className="overflow-x-auto">
                                         <table className="w-full">
-                                            <thead className="bg-gray-50 border-b border-gray-200">
+                                            <thead className="bg-brand-cream border-b border-brand-burgundy/10">
                                                 <tr>
                                                     {selectedColors.length > 0 && (
-                                                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Color</th>
+                                                        <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Color</th>
                                                     )}
                                                     {selectedSizes.length > 0 && (
-                                                        <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Size</th>
+                                                        <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Size</th>
                                                     )}
-                                                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Price (GH₵)</th>
-                                                    <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Stock</th>
+                                                    <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Price (GH₵)</th>
+                                                    <th className="text-left py-3 px-4 text-sm font-semibold text-brand-burgundy/80">Stock</th>
                                                 </tr>
                                             </thead>
                                             <tbody>
                                                 {variantCombinations.map((combo) => {
                                                     const d = variantData[combo.key] || { price: price, stock: '0', sku: '' };
                                                     return (
-                                                        <tr key={combo.key} className="border-b border-gray-100 hover:bg-gray-50">
+                                                        <tr key={combo.key} className="border-b border-brand-burgundy/10 hover:bg-brand-burgundy/[0.03]">
                                                             {selectedColors.length > 0 && (
                                                                 <td className="py-3 px-4">
                                                                     <div className="flex items-center gap-2">
                                                                         <span
-                                                                            className="w-5 h-5 rounded-full border border-gray-300 flex-shrink-0"
+                                                                            className="w-5 h-5 rounded-full border border-brand-burgundy/15 flex-shrink-0"
                                                                             style={{ backgroundColor: combo.colorHex }}
                                                                         ></span>
-                                                                        <span className="text-sm font-medium text-gray-900">{combo.color}</span>
+                                                                        <span className="text-sm font-medium text-brand-burgundy">{combo.color}</span>
                                                                     </div>
                                                                 </td>
                                                             )}
                                                             {selectedSizes.length > 0 && (
                                                                 <td className="py-3 px-4">
-                                                                    <span className="text-sm font-semibold text-gray-900 bg-gray-100 px-2.5 py-1 rounded">
+                                                                    <span className="text-sm font-semibold text-brand-burgundy bg-brand-burgundy/5 px-2.5 py-1 rounded">
                                                                         {combo.size}
                                                                     </span>
                                                                 </td>
@@ -915,7 +915,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                                     type="number"
                                                                     value={d.price}
                                                                     onChange={(e) => updateVariantField(combo.key, 'price', e.target.value)}
-                                                                    className="w-28 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                                                                    className="w-28 px-3 py-2 border border-brand-burgundy/15 rounded-lg text-sm focus:ring-1 focus:ring-brand-burgundy/30 focus:border-brand-burgundy"
                                                                     step="0.01"
                                                                     placeholder={price?.toString() || '0'}
                                                                 />
@@ -925,7 +925,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                                                     type="number"
                                                                     value={d.stock}
                                                                     onChange={(e) => updateVariantField(combo.key, 'stock', e.target.value)}
-                                                                    className="w-24 px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-1 focus:ring-blue-500 focus:border-blue-500"
+                                                                    className="w-24 px-3 py-2 border border-brand-burgundy/15 rounded-lg text-sm focus:ring-1 focus:ring-brand-burgundy/30 focus:border-brand-burgundy"
                                                                     placeholder="0"
                                                                 />
                                                             </td>
@@ -936,8 +936,8 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                         </table>
                                     </div>
 
-                                    <div className="p-3 bg-blue-50 border-t border-blue-100">
-                                        <p className="text-xs text-blue-800 flex items-center">
+                                    <div className="p-3 bg-brand-burgundy/5 border-t border-brand-burgundy/10">
+                                        <p className="text-xs text-brand-burgundy flex items-center">
                                             <i className="ri-information-line mr-1.5"></i>
                                             Total stock across all variants: <strong className="ml-1">{variants.reduce((sum, v) => sum + (parseInt(v.stock) || 0), 0)}</strong>
                                         </p>
@@ -946,11 +946,11 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                             )}
 
                             {variantCombinations.length === 0 && (
-                                <div className="p-8 text-center text-gray-500 bg-gray-50 rounded-lg border-2 border-dashed border-gray-200">
-                                    <i className="ri-palette-line text-4xl text-gray-300 mb-2 block"></i>
+                                <div className="p-8 text-center text-brand-burgundy/45 bg-brand-cream rounded-lg border-2 border-dashed border-brand-burgundy/10">
+                                    <i className="ri-palette-line text-4xl text-brand-burgundy/20 mb-2 block"></i>
                                     <p className="font-medium">No variants configured</p>
                                     <p className="text-sm mt-1">Select colors and/or sizes above to create variant combinations.</p>
-                                    <p className="text-xs mt-2 text-gray-400">You can add just colors, just sizes, or both for a full grid.</p>
+                                    <p className="text-xs mt-2 text-brand-burgundy/35">You can add just colors, just sizes, or both for a full grid.</p>
                                 </div>
                             )}
                         </div>
@@ -959,28 +959,28 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                     {activeTab === 'images' && (
                         <div className="space-y-6">
                             <div>
-                                <h3 className="text-lg font-bold text-gray-900 mb-1">Product Images</h3>
-                                <p className="text-gray-600">Add up to 10 images. First image will be the primary image.</p>
+                                <h3 className="text-lg font-bold text-brand-burgundy mb-1">Product Images</h3>
+                                <p className="text-brand-burgundy/60">Add up to 10 images. First image will be the primary image.</p>
                             </div>
 
                             <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                                 {images.map((img: any, index: number) => (
                                     <div key={index} className="relative group">
-                                        <div className="aspect-square bg-gray-100 rounded-xl overflow-hidden border-2 border-gray-200">
+                                        <div className="aspect-square bg-brand-burgundy/5 rounded-xl overflow-hidden border-2 border-brand-burgundy/10">
                                             <img src={img.url} alt={`Product ${index + 1}`} className="w-full h-full object-cover" />
                                         </div>
                                         {index === 0 && (
-                                            <span className="absolute top-2 left-2 bg-blue-700 text-white px-2 py-1 rounded text-xs font-semibold whitespace-nowrap">
+                                            <span className="absolute top-2 left-2 bg-brand-burgundy text-brand-cream px-2 py-1 rounded text-xs font-semibold whitespace-nowrap">
                                                 Primary
                                             </span>
                                         )}
                                         <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center space-x-2 rounded-xl">
-                                            <a href={img.url} target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center bg-white text-gray-900 rounded-lg hover:bg-gray-100 transition-colors cursor-pointer">
+                                            <a href={img.url} target="_blank" rel="noreferrer" className="w-9 h-9 flex items-center justify-center bg-brand-ivory text-brand-burgundy rounded-lg hover:bg-brand-burgundy/5 transition-colors cursor-pointer">
                                                 <i className="ri-eye-line"></i>
                                             </a>
                                             <button
                                                 onClick={() => handleRemoveImage(index)}
-                                                className="w-9 h-9 flex items-center justify-center bg-white text-red-600 rounded-lg hover:bg-red-50 transition-colors cursor-pointer"
+                                                className="w-9 h-9 flex items-center justify-center bg-brand-ivory text-brand-burgundy/65 rounded-lg hover:bg-brand-burgundy/5 transition-colors cursor-pointer"
                                             >
                                                 <i className="ri-delete-bin-line"></i>
                                             </button>
@@ -988,7 +988,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                     </div>
                                 ))}
 
-                                <label className={`aspect-square border-2 border-dashed border-gray-300 rounded-xl hover:border-blue-700 hover:bg-blue-50 transition-colors flex flex-col items-center justify-center space-y-2 text-gray-600 hover:text-blue-700 cursor-pointer ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}>
+                                <label className={`aspect-square border-2 border-dashed border-brand-burgundy/15 rounded-xl hover:border-brand-burgundy hover:bg-brand-burgundy/5 transition-colors flex flex-col items-center justify-center space-y-2 text-brand-burgundy/60 hover:text-brand-burgundy cursor-pointer ${uploading ? 'opacity-50 cursor-not-allowed' : ''}`}>
                                     {uploading ? (
                                         <i className="ri-loader-4-line animate-spin text-3xl"></i>
                                     ) : (
@@ -1005,8 +1005,8 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                 </label>
                             </div>
 
-                            <div className="p-4 bg-gray-50 border border-gray-200 rounded-lg">
-                                <p className="text-sm text-gray-700">
+                            <div className="p-4 bg-brand-cream border border-brand-burgundy/10 rounded-lg">
+                                <p className="text-sm text-brand-burgundy/80">
                                     <strong>Image Guidelines:</strong> Use high-quality images (min 1000x1000px), white or neutral backgrounds work best.
                                     Supported formats: JPG, PNG, WebP (max 5MB each).
                                 </p>
@@ -1017,26 +1017,26 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                     {activeTab === 'seo' && (
                         <div className="space-y-6 max-w-3xl">
                             <div>
-                                <h3 className="text-lg font-bold text-gray-900 mb-1">Search Engine Optimization</h3>
-                                <p className="text-gray-600">Optimize how this product appears in search results</p>
+                                <h3 className="text-lg font-bold text-brand-burgundy mb-1">Search Engine Optimization</h3>
+                                <p className="text-brand-burgundy/60">Optimize how this product appears in search results</p>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                     Page Title
                                 </label>
                                 <input
                                     type="text"
                                     value={seoTitle}
                                     onChange={(e) => setSeoTitle(e.target.value)}
-                                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                     placeholder="Seo friendly title"
                                 />
-                                <p className="text-sm text-gray-500 mt-2">60 characters recommended</p>
+                                <p className="text-sm text-brand-burgundy/45 mt-2">60 characters recommended</p>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                     Meta Description
                                 </label>
                                 <textarea
@@ -1044,42 +1044,42 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                     maxLength={500}
                                     value={metaDescription}
                                     onChange={(e) => setMetaDescription(e.target.value)}
-                                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 resize-none"
+                                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy resize-none"
                                     placeholder="Seo friendly description"
                                 />
-                                <p className="text-sm text-gray-500 mt-2">160 characters recommended</p>
+                                <p className="text-sm text-brand-burgundy/45 mt-2">160 characters recommended</p>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                     URL Slug
                                 </label>
                                 <div className="flex items-center">
-                                    <span className="text-gray-600 bg-gray-100 px-4 py-3 border-2 border-r-0 border-gray-300 rounded-l-lg">
+                                    <span className="text-brand-burgundy/60 bg-brand-burgundy/5 px-4 py-3 border-2 border-r-0 border-brand-burgundy/15 rounded-l-lg">
                                         store.com/product/
                                     </span>
                                     <input
                                         type="text"
                                         value={urlSlug}
                                         onChange={(e) => setUrlSlug(e.target.value)}
-                                        className="flex-1 px-4 py-3 border-2 border-gray-300 rounded-r-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                        className="flex-1 px-4 py-3 border-2 border-brand-burgundy/15 rounded-r-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                         placeholder="product-slug"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-sm font-semibold text-gray-900 mb-2">
+                                <label className="block text-sm font-semibold text-brand-burgundy mb-2">
                                     Keywords
                                 </label>
                                 <input
                                     type="text"
                                     value={keywords}
                                     onChange={(e) => setKeywords(e.target.value)}
-                                    className="w-full px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                                    className="w-full px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy"
                                     placeholder="keyword1, keyword2"
                                 />
-                                <p className="text-sm text-gray-500 mt-2">Separate keywords with commas</p>
+                                <p className="text-sm text-brand-burgundy/45 mt-2">Separate keywords with commas</p>
                             </div>
                         </div>
                     )}

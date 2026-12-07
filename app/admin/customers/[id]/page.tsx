@@ -51,8 +51,8 @@ export default function CustomerDetailsPage() {
         }
     }, [customerId, fetchCustomerData]);
 
-    if (loading) return <div className="p-8 text-center text-gray-500">Loading customer details...</div>;
-    if (!customer) return <div className="p-8 text-center text-red-500">Customer not found</div>;
+    if (loading) return <div className="p-8 text-center text-brand-burgundy/45">Loading customer details...</div>;
+    if (!customer) return <div className="p-8 text-center text-brand-burgundy/60">Customer not found</div>;
 
     const totalSpent = orders.reduce((sum, order) => sum + (order.total || 0), 0);
 
@@ -61,23 +61,23 @@ export default function CustomerDetailsPage() {
             {/* Header */}
             <div className="flex items-center justify-between mb-8">
                 <div className="flex items-center space-x-4">
-                    <Link href="/admin/customers" className="p-2 hover:bg-gray-100 rounded-lg text-gray-500 transition-colors">
+                    <Link href="/admin/customers" className="p-2 hover:bg-brand-burgundy/5 rounded-lg text-brand-burgundy/45 transition-colors">
                         <i className="ri-arrow-left-line text-xl"></i>
                     </Link>
-                    <div className="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center text-blue-700 text-2xl font-bold">
+                    <div className="w-16 h-16 bg-brand-burgundy/10 rounded-full flex items-center justify-center text-brand-burgundy text-2xl font-bold">
                         {customer.full_name?.charAt(0) || customer.email.charAt(0).toUpperCase()}
                     </div>
                     <div>
-                        <h1 className="text-3xl font-bold text-gray-900">{customer.full_name || 'No Name'}</h1>
-                        <p className="text-gray-500">{customer.email}</p>
+                        <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">{customer.full_name || 'No Name'}</h1>
+                        <p className="text-brand-burgundy/45">{customer.email}</p>
                     </div>
                 </div>
                 <div className="flex space-x-3">
-                    <button className="px-4 py-2 border border-gray-300 rounded-lg text-gray-700 font-medium hover:bg-gray-50 cursor-pointer">
+                    <button className="px-4 py-2 border border-brand-burgundy/15 rounded-lg text-brand-burgundy/80 font-medium hover:bg-brand-burgundy/[0.03] cursor-pointer">
                         <i className="ri-mail-send-line mr-2"></i>
                         Send Email
                     </button>
-                    <button className="px-4 py-2 bg-blue-600 text-white rounded-lg font-bold hover:bg-blue-700 cursor-pointer">
+                    <button className="px-4 py-2 bg-brand-burgundy text-brand-cream rounded-lg font-bold hover:bg-brand-burgundy cursor-pointer">
                         Edit Customer
                     </button>
                 </div>
@@ -85,37 +85,37 @@ export default function CustomerDetailsPage() {
 
             {/* Stats Grid */}
             <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                    <p className="text-sm font-medium text-gray-500 mb-1">Total Spent</p>
-                    <p className="text-2xl font-bold text-gray-900">GH₵{totalSpent.toFixed(2)}</p>
+                <div className="bg-brand-ivory p-6 rounded-xl shadow-sm border border-brand-burgundy/10">
+                    <p className="text-sm font-medium text-brand-burgundy/45 mb-1">Total Spent</p>
+                    <p className="text-2xl font-bold text-brand-burgundy">GH₵{totalSpent.toFixed(2)}</p>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                    <p className="text-sm font-medium text-gray-500 mb-1">Total Orders</p>
-                    <p className="text-2xl font-bold text-gray-900">{orders.length}</p>
+                <div className="bg-brand-ivory p-6 rounded-xl shadow-sm border border-brand-burgundy/10">
+                    <p className="text-sm font-medium text-brand-burgundy/45 mb-1">Total Orders</p>
+                    <p className="text-2xl font-bold text-brand-burgundy">{orders.length}</p>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                    <p className="text-sm font-medium text-gray-500 mb-1">Last Order</p>
-                    <p className="text-xl font-bold text-gray-900">
+                <div className="bg-brand-ivory p-6 rounded-xl shadow-sm border border-brand-burgundy/10">
+                    <p className="text-sm font-medium text-brand-burgundy/45 mb-1">Last Order</p>
+                    <p className="text-xl font-bold text-brand-burgundy">
                         {orders[0] ? new Date(orders[0].created_at).toLocaleDateString() : 'Never'}
                     </p>
                 </div>
-                <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-                    <p className="text-sm font-medium text-gray-500 mb-1">Phone</p>
-                    <p className="text-lg font-bold text-gray-900">{customer.phone || 'N/A'}</p>
+                <div className="bg-brand-ivory p-6 rounded-xl shadow-sm border border-brand-burgundy/10">
+                    <p className="text-sm font-medium text-brand-burgundy/45 mb-1">Phone</p>
+                    <p className="text-lg font-bold text-brand-burgundy">{customer.phone || 'N/A'}</p>
                 </div>
             </div>
 
             {/* Orders History */}
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-                <div className="px-6 py-4 border-b border-gray-200">
-                    <h2 className="text-lg font-bold text-gray-900">Order History</h2>
+            <div className="bg-brand-ivory border border-brand-burgundy/10 overflow-hidden">
+                <div className="px-6 py-4 border-b border-brand-burgundy/10">
+                    <h2 className="text-lg font-bold text-brand-burgundy">Order History</h2>
                 </div>
 
                 {orders.length === 0 ? (
-                    <div className="p-8 text-center text-gray-500">No orders found.</div>
+                    <div className="p-8 text-center text-brand-burgundy/45">No orders found.</div>
                 ) : (
                     <table className="w-full text-left">
-                        <thead className="bg-gray-50 text-gray-600 text-xs uppercase font-semibold">
+                        <thead className="bg-brand-cream text-brand-burgundy/60 text-xs uppercase font-semibold">
                             <tr>
                                 <th className="px-6 py-4">Order ID</th>
                                 <th className="px-6 py-4">Date</th>
@@ -124,28 +124,28 @@ export default function CustomerDetailsPage() {
                                 <th className="px-6 py-4 text-right">Actions</th>
                             </tr>
                         </thead>
-                        <tbody className="divide-y divide-gray-100">
+                        <tbody className="divide-y divide-brand-burgundy/5">
                             {orders.map(order => (
-                                <tr key={order.id} className="hover:bg-gray-50">
-                                    <td className="px-6 py-4 text-sm font-medium text-blue-600">
+                                <tr key={order.id} className="hover:bg-brand-burgundy/[0.03]">
+                                    <td className="px-6 py-4 text-sm font-medium text-brand-burgundy">
                                         <Link href={`/admin/orders/${order.id}`}>#{order.id.slice(0, 8)}</Link>
                                     </td>
-                                    <td className="px-6 py-4 text-sm text-gray-600">
+                                    <td className="px-6 py-4 text-sm text-brand-burgundy/60">
                                         {new Date(order.created_at).toLocaleDateString()}
                                     </td>
                                     <td className="px-6 py-4">
                                         <span className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium capitalize
-                                            ${order.status === 'completed' || order.status === 'delivered' ? 'bg-blue-100 text-blue-800' :
-                                                order.status === 'pending' ? 'bg-yellow-100 text-yellow-800' :
-                                                    order.status === 'cancelled' ? 'bg-red-100 text-red-800' : 'bg-blue-100 text-blue-800'}`}>
+                                            ${order.status === 'completed' || order.status === 'delivered' ? 'bg-brand-burgundy/10 text-brand-burgundy' :
+                                                order.status === 'pending' ? 'bg-brand-gold/15 text-brand-gold' :
+                                                    order.status === 'cancelled' ? 'bg-brand-burgundy/10 text-brand-burgundy/70' : 'bg-brand-burgundy/10 text-brand-burgundy'}`}>
                                             {order.status.replace('_', ' ')}
                                         </span>
                                     </td>
-                                    <td className="px-6 py-4 text-sm font-bold text-gray-900">
+                                    <td className="px-6 py-4 text-sm font-bold text-brand-burgundy">
                                         GH₵{(order.total || 0).toFixed(2)}
                                     </td>
                                     <td className="px-6 py-4 text-right">
-                                        <Link href={`/admin/orders/${order.id}`} className="text-gray-400 hover:text-blue-600">
+                                        <Link href={`/admin/orders/${order.id}`} className="text-brand-burgundy/35 hover:text-brand-burgundy">
                                             <i className="ri-eye-line text-lg"></i>
                                         </Link>
                                     </td>

@@ -208,10 +208,10 @@ export default function AdminCustomersPage() {
   }
 
   const statusColors: any = {
-    'New': 'bg-blue-100 text-blue-700',
-    'Active': 'bg-blue-100 text-blue-700',
-    'VIP': 'bg-purple-100 text-purple-700',
-    'Inactive': 'bg-gray-100 text-gray-700'
+    'New': 'bg-brand-burgundy/10 text-brand-burgundy',
+    'Active': 'bg-brand-burgundy/10 text-brand-burgundy',
+    'VIP': 'bg-brand-burgundy/10 text-brand-burgundy',
+    'Inactive': 'bg-brand-burgundy/5 text-brand-burgundy/80'
   };
 
   const handleSelectAll = () => {
@@ -277,46 +277,46 @@ export default function AdminCustomersPage() {
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Customers</h1>
-          <p className="text-gray-600 mt-1">Manage your customer base and relationships</p>
+          <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Customers</h1>
+          <p className="text-brand-burgundy/60 mt-1">Manage your customer base and relationships</p>
         </div>
-        <button className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer">
+        <button className="bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer">
           <i className="ri-download-line mr-2"></i>
           Export Customers
         </button>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Total Customers</p>
-          <p className="text-2xl font-bold text-gray-900">{stats.total}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Total Customers</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{stats.total}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">New This Month</p>
-          <p className="text-2xl font-bold text-blue-700">{stats.newThisMonth}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">New This Month</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{stats.newThisMonth}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">VIP Customers</p>
-          <p className="text-2xl font-bold text-purple-700">{stats.vip}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">VIP Customers</p>
+          <p className="text-2xl font-bold text-brand-burgundy">{stats.vip}</p>
         </div>
-        <div className="bg-white rounded-xl border-2 border-gray-200 p-4">
-          <p className="text-sm text-gray-600 mb-1">Avg Lifetime Value</p>
-          <p className="text-2xl font-bold text-gray-900">GH₵ {stats.avgLTV.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-4">
+          <p className="text-sm text-brand-burgundy/60 mb-1">Avg Lifetime Value</p>
+          <p className="text-2xl font-bold text-brand-burgundy">GH₵ {stats.avgLTV.toLocaleString(undefined, { maximumFractionDigits: 0 })}</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200">
-        <div className="p-6 border-b border-gray-200">
+      <div className="bg-brand-ivory border border-brand-burgundy/10">
+        <div className="p-6 border-b border-brand-burgundy/10">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
             <div className="flex-1 max-w-md">
               <div className="relative">
-                <i className="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg flex items-center justify-center"></i>
+                <i className="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-brand-burgundy/35 text-lg flex items-center justify-center"></i>
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by name, email, or phone..."
-                  className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                  className="w-full pl-12 pr-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy text-sm"
                 />
               </div>
             </div>
@@ -325,7 +325,7 @@ export default function AdminCustomersPage() {
               <select
                 value={filterStatus}
                 onChange={(e) => setFilterStatus(e.target.value)}
-                className="px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium cursor-pointer"
+                className="px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-medium cursor-pointer"
               >
                 <option>All Customers</option>
                 <option>New</option>
@@ -336,7 +336,7 @@ export default function AdminCustomersPage() {
               <select
                 value={sortOption}
                 onChange={(e) => setSortOption(e.target.value)}
-                className="px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium cursor-pointer"
+                className="px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-medium cursor-pointer"
               >
                 <option>Sort by Join Date</option>
                 <option>Sort by Name</option>
@@ -348,20 +348,20 @@ export default function AdminCustomersPage() {
         </div>
 
         {selectedCustomers.length > 0 && (
-          <div className="p-4 bg-blue-50 border-b border-blue-200 flex items-center justify-between">
-            <p className="text-blue-800 font-semibold">
+          <div className="p-4 bg-brand-burgundy/5 border-b border-brand-burgundy/15 flex items-center justify-between">
+            <p className="text-brand-burgundy font-semibold">
               {selectedCustomers.length} customer{selectedCustomers.length > 1 ? 's' : ''} selected
             </p>
             <div className="flex items-center space-x-2">
-              <button className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer">
+              <button className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer">
                 <i className="ri-mail-line mr-2"></i>
                 Send Email
               </button>
-              <button className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer">
+              <button className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer">
                 <i className="ri-vip-crown-line mr-2"></i>
                 Mark as VIP
               </button>
-              <button className="px-4 py-2 bg-gray-700 hover:bg-gray-800 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer">
+              <button className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer">
                 <i className="ri-download-line mr-2"></i>
                 Export
               </button>
@@ -371,68 +371,68 @@ export default function AdminCustomersPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-brand-cream border-b border-brand-burgundy/10">
               <tr>
                 <th className="py-4 px-6">
                   <input
                     type="checkbox"
                     checked={selectedCustomers.length === filteredCustomers.length && filteredCustomers.length > 0}
                     onChange={handleSelectAll}
-                    className="w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                   />
                 </th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Customer</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Contact</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Orders</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Total Spent</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Last Order</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Status</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Actions</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Customer</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Contact</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Orders</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Total Spent</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Last Order</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Status</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={8} className="p-10 text-center text-gray-500">Loading customers...</td></tr>
+                <tr><td colSpan={8} className="p-10 text-center text-brand-burgundy/45">Loading customers...</td></tr>
               ) : filteredCustomers.length === 0 ? (
-                <tr><td colSpan={8} className="p-10 text-center text-gray-500">No customers found.</td></tr>
+                <tr><td colSpan={8} className="p-10 text-center text-brand-burgundy/45">No customers found.</td></tr>
               ) : (
                 filteredCustomers.map((customer) => (
-                  <tr key={customer.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                  <tr key={customer.id} className="border-b border-brand-burgundy/10 hover:bg-brand-burgundy/[0.03] transition-colors">
                     <td className="py-4 px-6">
                       <input
                         type="checkbox"
                         checked={selectedCustomers.includes(customer.id)}
                         onChange={() => handleSelectCustomer(customer.id)}
-                        className="w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                        className="w-4 h-4 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                       />
                     </td>
                     <td className="py-4 px-4">
                       <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full font-semibold">
+                        <div className="w-10 h-10 flex items-center justify-center bg-brand-burgundy/10 text-brand-burgundy rounded-full font-semibold">
                           {customer.avatar}
                         </div>
                         <div>
-                          <Link href={`/admin/customers/${customer.id}`} className="font-semibold text-gray-900 hover:text-blue-700 whitespace-nowrap">
+                          <Link href={`/admin/customers/${customer.id}`} className="font-semibold text-brand-burgundy hover:text-brand-burgundy whitespace-nowrap">
                             {customer.name}
                           </Link>
-                          <p className="text-sm text-gray-500">Joined {customer.joined}</p>
+                          <p className="text-sm text-brand-burgundy/45">Joined {customer.joined}</p>
                         </div>
                       </div>
                     </td>
                     <td className="py-4 px-4">
-                      <p className="text-gray-700 text-sm">{customer.email}</p>
-                      <p className="text-gray-600 text-sm">{customer.phone}</p>
+                      <p className="text-brand-burgundy/80 text-sm">{customer.email}</p>
+                      <p className="text-brand-burgundy/60 text-sm">{customer.phone}</p>
                     </td>
-                    <td className="py-4 px-4 font-semibold text-gray-900">{customer.orders}</td>
-                    <td className="py-4 px-4 font-semibold text-blue-700 whitespace-nowrap">GH₵ {customer.totalSpent.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
-                    <td className="py-4 px-4 text-gray-700 text-sm whitespace-nowrap">{customer.lastOrder}</td>
+                    <td className="py-4 px-4 font-semibold text-brand-burgundy">{customer.orders}</td>
+                    <td className="py-4 px-4 font-semibold text-brand-burgundy whitespace-nowrap">GH₵ {customer.totalSpent.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    <td className="py-4 px-4 text-brand-burgundy/80 text-sm whitespace-nowrap">{customer.lastOrder}</td>
                     <td className="py-4 px-4">
                       <div className="flex items-center gap-2">
                         <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${statusColors[customer.status]}`}>
                           {customer.status}
                         </span>
                         {customer.isGuest && (
-                          <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-600">
+                          <span className="px-2 py-0.5 rounded-full text-xs font-medium bg-brand-burgundy/5 text-brand-burgundy/60">
                             Guest
                           </span>
                         )}
@@ -442,14 +442,14 @@ export default function AdminCustomersPage() {
                       <div className="flex items-center space-x-2">
                         <Link
                           href={`/admin/customers/${customer.id}`}
-                          className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors"
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors"
                         >
                           <i className="ri-eye-line text-lg"></i>
                         </Link>
-                        <button className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer">
+                        <button className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer">
                           <i className="ri-mail-line text-lg"></i>
                         </button>
-                        <button className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-red-700 hover:bg-red-50 rounded-lg transition-colors cursor-pointer">
+                        <button className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy/70 hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer">
                           <i className="ri-delete-bin-line text-lg"></i>
                         </button>
                       </div>
@@ -461,8 +461,8 @@ export default function AdminCustomersPage() {
           </table>
         </div>
 
-        <div className="p-6 border-t border-gray-200 flex items-center justify-between">
-          <p className="text-gray-600">Showing {filteredCustomers.length} of {customers.length} customers</p>
+        <div className="p-6 border-t border-brand-burgundy/10 flex items-center justify-between">
+          <p className="text-brand-burgundy/60">Showing {filteredCustomers.length} of {customers.length} customers</p>
           <div className="flex items-center space-x-2">
             {/* Simple pagination place holder logic or hidden if few */}
           </div>

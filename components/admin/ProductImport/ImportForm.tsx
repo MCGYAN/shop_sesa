@@ -168,13 +168,13 @@ export default function ImportForm() {
     <div className="space-y-6">
       <CSVGuide />
 
-      <div className="border border-gray-200 rounded-xl bg-white overflow-hidden">
-        <div className="flex border-b border-gray-200">
+      <div className="border border-brand-burgundy/10 rounded-xl bg-brand-ivory overflow-hidden">
+        <div className="flex border-b border-brand-burgundy/10">
           <button
             type="button"
             onClick={() => setTab('zip')}
             className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
-              tab === 'zip' ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-600' : 'text-gray-600 hover:bg-gray-50'
+              tab === 'zip' ? 'bg-brand-burgundy/5 text-brand-burgundy border-b-2 border-brand-burgundy' : 'text-brand-burgundy/60 hover:bg-brand-burgundy/[0.03]'
             }`}
           >
             ZIP Upload
@@ -183,7 +183,7 @@ export default function ImportForm() {
             type="button"
             onClick={() => setTab('csv')}
             className={`flex-1 px-4 py-3 text-sm font-medium transition-colors ${
-              tab === 'csv' ? 'bg-blue-50 text-blue-700 border-b-2 border-blue-600' : 'text-gray-600 hover:bg-gray-50'
+              tab === 'csv' ? 'bg-brand-burgundy/5 text-brand-burgundy border-b-2 border-brand-burgundy' : 'text-brand-burgundy/60 hover:bg-brand-burgundy/[0.03]'
             }`}
           >
             CSV + Images Upload
@@ -195,7 +195,7 @@ export default function ImportForm() {
             <div
               onDragOver={(e) => e.preventDefault()}
               onDrop={handleZipDrop}
-              className="border-2 border-dashed border-gray-300 rounded-lg p-12 text-center hover:border-blue-400 focus-within:border-blue-500 transition-colors"
+              className="border-2 border-dashed border-brand-burgundy/15 rounded-lg p-12 text-center hover:border-brand-burgundy/20 focus-within:border-brand-burgundy transition-colors"
             >
               <input
                 type="file"
@@ -205,11 +205,11 @@ export default function ImportForm() {
                 onChange={(e) => setZipFile(e.target.files?.[0] ?? null)}
               />
               <label htmlFor="zip-upload" className="cursor-pointer">
-                <i className="ri-upload-cloud-2-line text-4xl text-gray-400 block mb-2" />
-                <p className="text-gray-600">Drop your ZIP file here or click to browse</p>
-                <p className="text-sm text-gray-500 mt-1">Max 500MB. Include products.csv and images/ folder.</p>
+                <i className="ri-upload-cloud-2-line text-4xl text-brand-burgundy/35 block mb-2" />
+                <p className="text-brand-burgundy/60">Drop your ZIP file here or click to browse</p>
+                <p className="text-sm text-brand-burgundy/45 mt-1">Max 500MB. Include products.csv and images/ folder.</p>
                 {zipFile && (
-                  <p className="mt-2 text-sm font-medium text-gray-700">
+                  <p className="mt-2 text-sm font-medium text-brand-burgundy/80">
                     {zipFile.name} ({(zipFile.size / 1024).toFixed(1)} KB)
                   </p>
                 )}
@@ -222,7 +222,7 @@ export default function ImportForm() {
               <div
                 onDragOver={(e) => e.preventDefault()}
                 onDrop={handleCsvDrop}
-                className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center"
+                className="border-2 border-dashed border-brand-burgundy/15 rounded-lg p-6 text-center"
               >
                 <input
                   ref={csvInputRef}
@@ -233,13 +233,13 @@ export default function ImportForm() {
                   onChange={(e) => setCsvFile(e.target.files?.[0] ?? null)}
                 />
                 <label htmlFor="csv-upload" className="cursor-pointer">
-                  <p className="text-gray-600">CSV file</p>
+                  <p className="text-brand-burgundy/60">CSV file</p>
                   {csvFile && (
-                    <p className="mt-1 text-sm font-medium text-gray-700">{csvFile.name}</p>
+                    <p className="mt-1 text-sm font-medium text-brand-burgundy/80">{csvFile.name}</p>
                   )}
                 </label>
               </div>
-              <div className="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+              <div className="border-2 border-dashed border-brand-burgundy/15 rounded-lg p-6 text-center">
                 <input
                   ref={imagesInputRef}
                   type="file"
@@ -250,9 +250,9 @@ export default function ImportForm() {
                   onChange={handleImagesChange}
                 />
                 <label htmlFor="images-upload" className="cursor-pointer">
-                  <p className="text-gray-600">Images (optional, multiple)</p>
+                  <p className="text-brand-burgundy/60">Images (optional, multiple)</p>
                   {imageFiles.length > 0 && (
-                    <p className="mt-1 text-sm font-medium text-gray-700">
+                    <p className="mt-1 text-sm font-medium text-brand-burgundy/80">
                       {imageFiles.length} image(s) selected
                     </p>
                   )}
@@ -267,9 +267,9 @@ export default function ImportForm() {
               id="update-existing"
               checked={updateExisting}
               onChange={(e) => setUpdateExisting(e.target.checked)}
-              className="rounded border-gray-300"
+              className="rounded border-brand-burgundy/15"
             />
-            <label htmlFor="update-existing" className="text-sm text-gray-700">
+            <label htmlFor="update-existing" className="text-sm text-brand-burgundy/80">
               Update existing products if name matches
             </label>
           </div>
@@ -278,7 +278,7 @@ export default function ImportForm() {
             <a
               href="/api/admin/products/import-template"
               download="products-import-template.csv"
-              className="inline-flex items-center gap-2 px-4 py-2 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50"
+              className="inline-flex items-center gap-2 px-4 py-2 border border-brand-burgundy/15 text-brand-burgundy/80 rounded-lg hover:bg-brand-burgundy/[0.03]"
             >
               <i className="ri-download-line" />
               Download sample CSV
@@ -288,7 +288,7 @@ export default function ImportForm() {
                 type="button"
                 onClick={() => setConfirmOpen(true)}
                 disabled={!canSubmit || loading}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-brand-burgundy text-brand-cream rounded-lg hover:bg-brand-burgundy disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {loading ? 'Processing...' : 'Upload & Process'}
               </button>
@@ -299,15 +299,15 @@ export default function ImportForm() {
 
       {confirmOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
-          <div className="bg-white rounded-xl shadow-lg max-w-md w-full p-6">
-            <p className="text-gray-700">
+          <div className="bg-brand-ivory border border-brand-burgundy/10 shadow-lg max-w-md w-full p-6">
+            <p className="text-brand-burgundy/80">
               You are about to import products. This action cannot be undone. Continue?
             </p>
             <div className="mt-6 flex gap-3 justify-end">
               <button
                 type="button"
                 onClick={() => setConfirmOpen(false)}
-                className="px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
+                className="px-4 py-2 border border-brand-burgundy/15 rounded-lg hover:bg-brand-burgundy/[0.03]"
               >
                 Cancel
               </button>
@@ -317,7 +317,7 @@ export default function ImportForm() {
                   setConfirmOpen(false);
                   startImport();
                 }}
-                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700"
+                className="px-4 py-2 bg-brand-burgundy text-brand-cream rounded-lg hover:bg-brand-burgundy"
               >
                 Continue
               </button>
@@ -327,14 +327,14 @@ export default function ImportForm() {
       )}
 
       {streamError && (
-        <div className="p-4 bg-red-50 border border-red-200 rounded-lg text-red-700">
+        <div className="p-4 bg-brand-burgundy/5 border border-brand-burgundy/20 rounded-lg text-brand-burgundy/70">
           {streamError}
         </div>
       )}
 
       {(progress || productLog.length > 0) && (
-        <div className="border border-gray-200 rounded-xl bg-white p-6">
-          <h3 className="font-semibold text-gray-900 mb-4">Processing</h3>
+        <div className="border border-brand-burgundy/10 rounded-xl bg-brand-ivory p-6">
+          <h3 className="font-semibold text-brand-burgundy mb-4">Processing</h3>
           <ProgressTracker progress={progress} productLog={productLog} summary={summary} />
         </div>
       )}

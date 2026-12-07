@@ -128,12 +128,12 @@ export default function AdminOrdersPage() {
   };
 
   const statusColors: Record<string, string> = {
-    'pending': 'bg-amber-100 text-amber-700 border-amber-200',
-    'processing': 'bg-blue-100 text-blue-700 border-blue-200',
-    'shipped': 'bg-purple-100 text-purple-700 border-purple-200',
-    'delivered': 'bg-blue-100 text-blue-700 border-blue-200',
-    'cancelled': 'bg-red-100 text-red-700 border-red-200',
-    'awaiting_payment': 'bg-gray-100 text-gray-700 border-gray-200'
+    'pending': 'bg-brand-gold/15 text-brand-gold border-brand-gold/25',
+    'processing': 'bg-brand-burgundy/10 text-brand-burgundy border-brand-burgundy/15',
+    'shipped': 'bg-brand-burgundy/10 text-brand-burgundy border-brand-burgundy/15',
+    'delivered': 'bg-brand-burgundy/10 text-brand-burgundy border-brand-burgundy/15',
+    'cancelled': 'bg-brand-burgundy/10 text-brand-burgundy/70 border-brand-burgundy/20',
+    'awaiting_payment': 'bg-brand-burgundy/5 text-brand-burgundy/80 border-brand-burgundy/10'
   };
 
   const formatStatus = (status: string) => {
@@ -328,20 +328,20 @@ export default function AdminOrdersPage() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-gray-900">Orders</h1>
-          <p className="text-gray-600 mt-1">Manage and track all customer orders</p>
+          <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Orders</h1>
+          <p className="text-brand-burgundy/60 mt-1">Manage and track all customer orders</p>
         </div>
         <div className="flex items-center gap-3 w-full md:w-auto">
           <button
             onClick={() => setShowProductStats(true)}
-            className="flex-1 md:flex-none bg-white border border-gray-300 hover:bg-gray-50 text-gray-700 px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer shadow-sm flex items-center justify-center"
+            className="flex-1 md:flex-none bg-brand-ivory border border-brand-burgundy/15 hover:bg-brand-burgundy/[0.03] text-brand-burgundy/80 px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer shadow-sm flex items-center justify-center"
           >
             <i className="ri-bar-chart-groupped-line mr-2"></i>
             Stats
           </button>
           <button
             onClick={handleExportAll}
-            className="flex-1 md:flex-none bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer shadow-sm flex items-center justify-center"
+            className="flex-1 md:flex-none bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer shadow-sm flex items-center justify-center"
           >
             <i className="ri-download-line mr-2"></i>
             Export
@@ -350,13 +350,13 @@ export default function AdminOrdersPage() {
       </div>
 
       {/* View Tabs: Confirmed Orders vs Abandoned Carts */}
-      <div className="flex border-b border-gray-200">
+      <div className="flex border-b border-brand-burgundy/10">
         <button
           onClick={() => { setOrderViewTab('confirmed'); setStatusFilter('all'); }}
           className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors cursor-pointer ${
             orderViewTab === 'confirmed'
-              ? 'border-blue-700 text-blue-700'
-              : 'border-transparent text-gray-500 hover:text-gray-700'
+              ? 'border-brand-burgundy text-brand-burgundy'
+              : 'border-transparent text-brand-burgundy/45 hover:text-brand-burgundy/80'
           }`}
         >
           <i className="ri-check-double-line mr-2"></i>
@@ -366,8 +366,8 @@ export default function AdminOrdersPage() {
           onClick={() => { setOrderViewTab('abandoned'); setStatusFilter('all'); }}
           className={`px-6 py-3 font-semibold text-sm border-b-2 transition-colors cursor-pointer ${
             orderViewTab === 'abandoned'
-              ? 'border-amber-600 text-amber-600'
-              : 'border-transparent text-gray-500 hover:text-gray-700'
+              ? 'border-brand-gold text-brand-gold'
+              : 'border-transparent text-brand-burgundy/45 hover:text-brand-burgundy/80'
           }`}
         >
           <i className="ri-shopping-cart-2-line mr-2"></i>
@@ -382,12 +382,12 @@ export default function AdminOrdersPage() {
             key={stat.status}
             onClick={() => setStatusFilter(stat.status)}
             className={`p-4 rounded-xl border-2 transition-all text-left cursor-pointer ${statusFilter === stat.status
-              ? 'border-blue-700 bg-blue-50'
-              : 'border-gray-200 bg-white hover:border-gray-300'
+              ? 'border-brand-burgundy bg-brand-burgundy/5'
+              : 'border-brand-burgundy/10 bg-brand-ivory hover:border-brand-burgundy/15'
               }`}
           >
-            <p className="text-2xl font-bold text-gray-900">{stat.count}</p>
-            <p className="text-sm text-gray-600 mt-1">{stat.label}</p>
+            <p className="text-2xl font-bold text-brand-burgundy">{stat.count}</p>
+            <p className="text-sm text-brand-burgundy/60 mt-1">{stat.label}</p>
           </button>
         ))}
       </div>
@@ -395,12 +395,12 @@ export default function AdminOrdersPage() {
 
       {/* Abandoned carts info banner */}
       {orderViewTab === 'abandoned' && abandonedCount > 0 && (
-        <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
+        <div className="bg-brand-gold/10 border border-brand-gold/25 rounded-lg p-4">
           <div className="flex items-start space-x-3">
-            <i className="ri-information-line text-xl text-amber-600 mt-0.5"></i>
+            <i className="ri-information-line text-xl text-brand-gold mt-0.5"></i>
             <div>
-              <p className="text-sm font-semibold text-amber-800">Abandoned Carts</p>
-              <p className="text-sm text-amber-700 mt-1">
+              <p className="text-sm font-semibold text-brand-burgundy">Abandoned Carts</p>
+              <p className="text-sm text-brand-gold mt-1">
                 These orders were created but payment was not completed. You can resend payment links to customers.
               </p>
             </div>
@@ -408,18 +408,18 @@ export default function AdminOrdersPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div className="p-6 border-b border-gray-200">
+      <div className="bg-brand-ivory border border-brand-burgundy/10 overflow-hidden">
+        <div className="p-6 border-b border-brand-burgundy/10">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between space-y-4 md:space-y-0">
             <div className="flex-1 max-w-md">
               <div className="relative">
-                <i className="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg w-5 h-5 flex items-center justify-center"></i>
+                <i className="ri-search-line absolute left-4 top-1/2 -translate-y-1/2 text-brand-burgundy/35 text-lg w-5 h-5 flex items-center justify-center"></i>
                 <input
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search by order ID, customer name, or email..."
-                  className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-sm"
+                  className="w-full pl-12 pr-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy text-sm"
                 />
               </div>
             </div>
@@ -427,7 +427,7 @@ export default function AdminOrdersPage() {
             <div className="flex items-center space-x-3">
               <button
                 onClick={() => setShowFilters(!showFilters)}
-                className="px-4 py-3 border-2 border-gray-300 text-gray-700 rounded-lg hover:border-gray-400 transition-colors font-medium whitespace-nowrap cursor-pointer"
+                className="px-4 py-3 border-2 border-brand-burgundy/15 text-brand-burgundy/80 rounded-lg hover:border-brand-burgundy/30 transition-colors font-medium whitespace-nowrap cursor-pointer"
               >
                 <i className="ri-filter-line mr-2"></i>
                 Filters
@@ -435,7 +435,7 @@ export default function AdminOrdersPage() {
               <select
                 value={productFilter}
                 onChange={(e) => setProductFilter(e.target.value)}
-                className="px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium cursor-pointer"
+                className="px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-medium cursor-pointer"
               >
                 <option value="all">All Products</option>
                 {availableProducts.map((name) => (
@@ -445,7 +445,7 @@ export default function AdminOrdersPage() {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-4 py-3 pr-8 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium cursor-pointer"
+                className="px-4 py-3 pr-8 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-medium cursor-pointer"
               >
                 <option value="date">Sort by Date</option>
                 <option value="total">Sort by Total</option>
@@ -456,14 +456,14 @@ export default function AdminOrdersPage() {
           </div>
 
           {showFilters && (
-            <div className="mt-4 p-4 bg-gray-50 rounded-lg grid md:grid-cols-3 gap-4">
+            <div className="mt-4 p-4 bg-brand-cream rounded-lg grid md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Date Range</label>
-                <input type="date" className="w-full px-3 py-2 border-2 border-gray-300 rounded-lg text-sm" />
+                <label className="block text-sm font-semibold text-brand-burgundy/80 mb-2">Date Range</label>
+                <input type="date" className="w-full px-3 py-2 border-2 border-brand-burgundy/15 rounded-lg text-sm" />
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Payment Method</label>
-                <select className="w-full px-3 py-2 pr-8 border-2 border-gray-300 rounded-lg text-sm cursor-pointer">
+                <label className="block text-sm font-semibold text-brand-burgundy/80 mb-2">Payment Method</label>
+                <select className="w-full px-3 py-2 pr-8 border-2 border-brand-burgundy/15 rounded-lg text-sm cursor-pointer">
                   <option>All Methods</option>
                   <option>Moolre</option>
                   <option>Mobile Money</option>
@@ -471,8 +471,8 @@ export default function AdminOrdersPage() {
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-semibold text-gray-700 mb-2">Shipping Method</label>
-                <select className="w-full px-3 py-2 pr-8 border-2 border-gray-300 rounded-lg text-sm cursor-pointer">
+                <label className="block text-sm font-semibold text-brand-burgundy/80 mb-2">Shipping Method</label>
+                <select className="w-full px-3 py-2 pr-8 border-2 border-brand-burgundy/15 rounded-lg text-sm cursor-pointer">
                   <option>All Methods</option>
                   <option>Standard</option>
                   <option>Express</option>
@@ -484,26 +484,26 @@ export default function AdminOrdersPage() {
         </div>
 
         {selectedOrders.length > 0 && (
-          <div className="p-4 bg-blue-50 border-b border-blue-200 flex items-center justify-between">
-            <p className="text-blue-800 font-semibold">
+          <div className="p-4 bg-brand-burgundy/5 border-b border-brand-burgundy/15 flex items-center justify-between">
+            <p className="text-brand-burgundy font-semibold">
               {selectedOrders.length} order{selectedOrders.length > 1 ? 's' : ''} selected
             </p>
             <div className="flex items-center space-x-2">
               <button
                 onClick={() => handleBulkAction('Mark as Processing', 'processing')}
-                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
               >
                 Mark Processing
               </button>
               <button
                 onClick={() => handleBulkAction('Mark as Packaged', 'shipped')}
-                className="px-4 py-2 bg-purple-600 hover:bg-purple-700 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
               >
                 Mark Packaged
               </button>
               <button
                 onClick={() => handleBulkAction('Export')}
-                className="px-4 py-2 bg-gray-700 hover:bg-gray-800 text-white rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
+                className="px-4 py-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream rounded-lg text-sm font-medium transition-colors whitespace-nowrap cursor-pointer"
               >
                 <i className="ri-download-line mr-2"></i>
                 Export
@@ -514,84 +514,84 @@ export default function AdminOrdersPage() {
 
         <div className="overflow-x-auto">
           <table className="w-full">
-            <thead className="bg-gray-50 border-b border-gray-200">
+            <thead className="bg-brand-cream border-b border-brand-burgundy/10">
               <tr>
                 <th className="py-4 px-6">
                   <input
                     type="checkbox"
                     checked={selectedOrders.length === filteredOrders.length && filteredOrders.length > 0}
                     onChange={handleSelectAll}
-                    className="w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                    className="w-4 h-4 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                   />
                 </th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Order ID</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Customer</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Date</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Items</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Total</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Payment</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Status</th>
-                <th className="text-left py-4 px-4 text-sm font-semibold text-gray-700">Actions</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Order ID</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Customer</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Date</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Items</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Total</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Payment</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Status</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Actions</th>
               </tr>
             </thead>
             <tbody>
               {loading ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-gray-500">
-                    <i className="ri-loader-4-line animate-spin text-3xl text-blue-700"></i>
+                  <td colSpan={9} className="py-12 text-center text-brand-burgundy/45">
+                    <i className="ri-loader-4-line animate-spin text-3xl text-brand-burgundy"></i>
                     <p className="mt-2">Loading orders...</p>
                   </td>
                 </tr>
               ) : filteredOrders.length === 0 ? (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-gray-500">
-                    <i className="ri-inbox-line text-4xl text-gray-300"></i>
+                  <td colSpan={9} className="py-12 text-center text-brand-burgundy/45">
+                    <i className="ri-inbox-line text-4xl text-brand-burgundy/20"></i>
                     <p className="mt-2">No orders found</p>
                     <p className="text-sm">Orders will appear here when customers place them</p>
                   </td>
                 </tr>
               ) : (
                 filteredOrders.map((order) => (
-                  <tr key={order.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
+                  <tr key={order.id} className="border-b border-brand-burgundy/10 hover:bg-brand-burgundy/[0.03] transition-colors">
                     <td className="py-4 px-6">
                       <input
                         type="checkbox"
                         checked={selectedOrders.includes(order.id)}
                         onChange={() => handleSelectOrder(order.id)}
-                        className="w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-500 cursor-pointer"
+                        className="w-4 h-4 text-brand-burgundy border-brand-burgundy/15 rounded focus:ring-brand-burgundy/30 cursor-pointer"
                       />
                     </td>
                     <td className="py-4 px-4">
-                      <Link href={`/admin/orders/${order.id}`} className="text-blue-700 hover:text-blue-800 font-semibold whitespace-nowrap cursor-pointer">
+                      <Link href={`/admin/orders/${order.id}`} className="text-brand-burgundy hover:text-brand-burgundy font-semibold whitespace-nowrap cursor-pointer">
                         {order.order_number || order.id.substring(0, 8)}
                       </Link>
                     </td>
                     <td className="py-4 px-4">
                       <div className="flex items-center space-x-3">
-                        <div className="w-10 h-10 flex items-center justify-center bg-gray-200 text-gray-700 rounded-full font-semibold text-sm">
+                        <div className="w-10 h-10 flex items-center justify-center bg-brand-burgundy/10 text-brand-burgundy/80 rounded-full font-semibold text-sm">
                           {getCustomerAvatar(order)}
                         </div>
                         <div>
-                          <p className="font-medium text-gray-900 whitespace-nowrap">{getCustomerName(order)}</p>
-                          <p className="text-sm text-gray-500">{getCustomerEmail(order)}</p>
+                          <p className="font-medium text-brand-burgundy whitespace-nowrap">{getCustomerName(order)}</p>
+                          <p className="text-sm text-brand-burgundy/45">{getCustomerEmail(order)}</p>
                         </div>
                       </div>
                     </td>
-                    <td className="py-4 px-4 text-gray-700 text-sm whitespace-nowrap">{formatDate(order.created_at)}</td>
-                    <td className="py-4 px-4 text-gray-700">{getItemCount(order)}</td>
-                    <td className="py-4 px-4 font-semibold text-gray-900 whitespace-nowrap">GH₵ {order.total?.toFixed(2) || '0.00'}</td>
+                    <td className="py-4 px-4 text-brand-burgundy/80 text-sm whitespace-nowrap">{formatDate(order.created_at)}</td>
+                    <td className="py-4 px-4 text-brand-burgundy/80">{getItemCount(order)}</td>
+                    <td className="py-4 px-4 font-semibold text-brand-burgundy whitespace-nowrap">GH₵ {order.total?.toFixed(2) || '0.00'}</td>
                     <td className="py-4 px-4 text-sm whitespace-nowrap">
                       <div className="flex flex-col">
-                        <span className="text-gray-700">{order.payment_method || 'N/A'}</span>
+                        <span className="text-brand-burgundy/80">{order.payment_method || 'N/A'}</span>
                         {orderViewTab === 'abandoned' && (
-                          <span className={`text-xs mt-1 ${order.payment_status === 'failed' ? 'text-red-600' : 'text-amber-600'}`}>
+                          <span className={`text-xs mt-1 ${order.payment_status === 'failed' ? 'text-brand-burgundy/65' : 'text-brand-gold'}`}>
                             {order.payment_status === 'failed' ? 'Failed' : 'Pending'}
                           </span>
                         )}
                       </div>
                     </td>
                     <td className="py-4 px-4">
-                      <span className={`px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap ${statusColors[order.status] || 'bg-gray-100 text-gray-700 border-gray-200'}`}>
+                      <span className={`px-3 py-1 rounded-full text-xs font-semibold border whitespace-nowrap ${statusColors[order.status] || 'bg-brand-burgundy/5 text-brand-burgundy/80 border-brand-burgundy/10'}`}>
                         {formatStatus(order.status)}
                       </span>
                     </td>
@@ -599,7 +599,7 @@ export default function AdminOrdersPage() {
                       <div className="flex items-center space-x-2">
                         <Link
                           href={`/admin/orders/${order.id}`}
-                          className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer"
                           title="View Order"
                         >
                           <i className="ri-eye-line text-lg w-4 h-4 flex items-center justify-center"></i>
@@ -608,7 +608,7 @@ export default function AdminOrdersPage() {
                           <button
                             onClick={() => handleResendPaymentLink(order)}
                             disabled={sendingPaymentLink === order.id}
-                            className="w-8 h-8 flex items-center justify-center text-amber-600 hover:text-amber-800 hover:bg-amber-50 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
+                            className="w-8 h-8 flex items-center justify-center text-brand-gold hover:text-brand-burgundy hover:bg-brand-gold/10 rounded-lg transition-colors cursor-pointer disabled:opacity-50"
                             title="Resend Payment Link"
                           >
                             {sendingPaymentLink === order.id ? (
@@ -620,7 +620,7 @@ export default function AdminOrdersPage() {
                         )}
                         <button
                           onClick={() => handlePrintInvoice(order.id)}
-                          className="w-8 h-8 flex items-center justify-center text-gray-600 hover:text-blue-700 hover:bg-blue-50 rounded-lg transition-colors cursor-pointer"
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer"
                           title="Print Invoice"
                         >
                           <i className="ri-printer-line text-lg w-4 h-4 flex items-center justify-center"></i>
@@ -635,8 +635,8 @@ export default function AdminOrdersPage() {
         </div>
 
         {filteredOrders.length > 0 && (
-          <div className="p-6 border-t border-gray-200 flex items-center justify-between">
-            <p className="text-gray-600">Showing {filteredOrders.length} of {orders.length} orders</p>
+          <div className="p-6 border-t border-brand-burgundy/10 flex items-center justify-between">
+            <p className="text-brand-burgundy/60">Showing {filteredOrders.length} of {orders.length} orders</p>
           </div>
         )}
       </div>

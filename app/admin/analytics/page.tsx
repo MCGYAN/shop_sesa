@@ -165,31 +165,31 @@ export default function AnalyticsPage() {
   const COLORS = ['#10b981', '#3b82f6', '#f59e0b', '#ef4444', '#8b5cf6'];
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-8">
           <div>
-            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">Advanced Analytics</h1>
-            <p className="text-gray-600 mt-1 md:mt-2 text-sm md:text-base">Detailed insights and performance metrics</p>
+            <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Advanced Analytics</h1>
+            <p className="text-brand-burgundy/60 mt-1 md:mt-2 text-sm md:text-base">Detailed insights and performance metrics</p>
           </div>
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
             <select
               value={timeRange}
               onChange={(e) => setTimeRange(e.target.value)}
-              className="px-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 font-medium pr-8 cursor-pointer bg-white"
+              className="px-4 py-3 border-2 border-brand-burgundy/15 rounded-lg focus:outline-none focus:border-brand-burgundy/40 focus:border-brand-burgundy font-medium pr-8 cursor-pointer bg-brand-ivory"
             >
               <option value="7days">Last 7 Days</option>
               <option value="30days">Last 30 Days</option>
               <option value="90days">Last 90 Days</option>
               <option value="year">This Year</option>
             </select>
-            <button className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center">
+            <button className="bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer flex items-center justify-center">
               <i className="ri-download-line mr-2"></i>
               Export
             </button>
             <Link
               href="/admin"
-              className="border-2 border-gray-300 hover:border-gray-400 text-gray-700 px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap text-center"
+              className="border-2 border-brand-burgundy/15 hover:border-brand-burgundy/30 text-brand-burgundy/80 px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap text-center"
             >
               Back
             </Link>
@@ -198,53 +198,53 @@ export default function AnalyticsPage() {
 
         {/* Metrics Cards */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="bg-white rounded-xl shadow-sm p-6">
+          <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-lg">
-                <i className="ri-money-dollar-circle-line text-2xl text-blue-700"></i>
+              <div className="w-12 h-12 flex items-center justify-center bg-brand-burgundy/10 rounded-lg">
+                <i className="ri-money-dollar-circle-line text-2xl text-brand-burgundy"></i>
               </div>
-              <span className="text-blue-700 font-semibold text-sm">Live</span>
+              <span className="text-brand-burgundy font-semibold text-sm">Live</span>
             </div>
-            <p className="text-sm text-gray-600 mb-1">Total Revenue</p>
-            <p className="text-3xl font-bold text-gray-900">GH₵{metrics.revenue.toLocaleString()}</p>
+            <p className="text-sm text-brand-burgundy/60 mb-1">Total Revenue</p>
+            <p className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">GH₵{metrics.revenue.toLocaleString()}</p>
           </div>
 
-          <div className="bg-white rounded-xl shadow-sm p-6">
+          <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-lg">
-                <i className="ri-shopping-cart-line text-2xl text-blue-700"></i>
+              <div className="w-12 h-12 flex items-center justify-center bg-brand-burgundy/10 rounded-lg">
+                <i className="ri-shopping-cart-line text-2xl text-brand-burgundy"></i>
               </div>
             </div>
-            <p className="text-sm text-gray-600 mb-1">Total Orders</p>
-            <p className="text-3xl font-bold text-gray-900">{metrics.orders}</p>
+            <p className="text-sm text-brand-burgundy/60 mb-1">Total Orders</p>
+            <p className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">{metrics.orders}</p>
           </div>
 
-          <div className="bg-white rounded-xl shadow-sm p-6">
+          <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 flex items-center justify-center bg-purple-100 rounded-lg">
-                <i className="ri-bar-chart-box-line text-2xl text-purple-700"></i>
+              <div className="w-12 h-12 flex items-center justify-center bg-brand-burgundy/10 rounded-lg">
+                <i className="ri-bar-chart-box-line text-2xl text-brand-burgundy"></i>
               </div>
             </div>
-            <p className="text-sm text-gray-600 mb-1">Avg. Order Value</p>
-            <p className="text-3xl font-bold text-gray-900">GH₵{metrics.aov.toFixed(2)}</p>
+            <p className="text-sm text-brand-burgundy/60 mb-1">Avg. Order Value</p>
+            <p className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">GH₵{metrics.aov.toFixed(2)}</p>
           </div>
 
-          <div className="bg-white rounded-xl shadow-sm p-6">
+          <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
             <div className="flex items-center justify-between mb-4">
-              <div className="w-12 h-12 flex items-center justify-center bg-amber-100 rounded-lg">
-                <i className="ri-percent-line text-2xl text-amber-700"></i>
+              <div className="w-12 h-12 flex items-center justify-center bg-brand-gold/15 rounded-lg">
+                <i className="ri-percent-line text-2xl text-brand-gold"></i>
               </div>
             </div>
-            <p className="text-sm text-gray-600 mb-1">Conversion Rate</p>
-            <p className="text-3xl font-bold text-gray-900">--</p>
-            <p className="text-xs text-gray-400 mt-1">Setup Tracking</p>
+            <p className="text-sm text-brand-burgundy/60 mb-1">Conversion Rate</p>
+            <p className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">--</p>
+            <p className="text-xs text-brand-burgundy/35 mt-1">Setup Tracking</p>
           </div>
         </div>
 
         {/* Charts */}
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-6 mb-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900">Revenue & Performance Trends</h2>
+            <h2 className="text-xl font-bold text-brand-burgundy">Revenue & Performance Trends</h2>
             {/* Report Type Toggles omitted for brevity, hardcoded to Sales for now */}
           </div>
           <div style={{ width: '100%', height: 350 }}>
@@ -269,8 +269,8 @@ export default function AnalyticsPage() {
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-6">
           {/* Pie Chart */}
-          <div className="bg-white rounded-xl shadow-sm p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Revenue by Category</h2>
+          <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+            <h2 className="text-xl font-bold text-brand-burgundy mb-6">Revenue by Category</h2>
             <div className="flex items-center justify-center mb-6">
               <div style={{ width: '100%', height: 250 }}>
                 <ResponsiveContainer>
@@ -297,26 +297,26 @@ export default function AnalyticsPage() {
           </div>
 
           {/* Top Products */}
-          <div className="bg-white rounded-xl shadow-sm p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Top Performing Products</h2>
+          <div className="bg-brand-ivory border border-brand-burgundy/10 p-6">
+            <h2 className="text-xl font-bold text-brand-burgundy mb-4">Top Performing Products</h2>
             <div className="overflow-x-auto">
               <table className="w-full">
-                <thead className="border-b border-gray-100">
+                <thead className="border-b border-brand-burgundy/10">
                   <tr>
-                    <th className="text-left pb-3 text-sm font-semibold text-gray-600">Product</th>
-                    <th className="text-right pb-3 text-sm font-semibold text-gray-600">Units</th>
-                    <th className="text-right pb-3 text-sm font-semibold text-gray-600">Revenue</th>
+                    <th className="text-left pb-3 text-sm font-semibold text-brand-burgundy/60">Product</th>
+                    <th className="text-right pb-3 text-sm font-semibold text-brand-burgundy/60">Units</th>
+                    <th className="text-right pb-3 text-sm font-semibold text-brand-burgundy/60">Revenue</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-brand-burgundy/5">
                   {topProducts.map((product, index) => (
                     <tr key={index}>
-                      <td className="py-3 text-sm font-medium text-gray-900">{product.name}</td>
-                      <td className="py-3 text-right text-sm text-gray-600">{product.units}</td>
-                      <td className="py-3 text-right text-sm font-semibold text-blue-600">GH₵{product.revenue.toLocaleString()}</td>
+                      <td className="py-3 text-sm font-medium text-brand-burgundy">{product.name}</td>
+                      <td className="py-3 text-right text-sm text-brand-burgundy/60">{product.units}</td>
+                      <td className="py-3 text-right text-sm font-semibold text-brand-burgundy">GH₵{product.revenue.toLocaleString()}</td>
                     </tr>
                   ))}
-                  {topProducts.length === 0 && <tr><td colSpan={3} className="text-center py-4 text-gray-500">No sales data yet.</td></tr>}
+                  {topProducts.length === 0 && <tr><td colSpan={3} className="text-center py-4 text-brand-burgundy/45">No sales data yet.</td></tr>}
                 </tbody>
               </table>
             </div>
