@@ -43,7 +43,7 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 }
 
 export const OG_IMAGE_PATH = '/og-image.png';
-export const HERO_IMAGE_VERSION = '16';
+export const HERO_IMAGE_VERSION = '17';
 export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`;
 
 /** Desktop 16:9; mobile true 9:16 with light open space for on-image type. */
@@ -51,7 +51,7 @@ export const HERO_SLIDES = [
   {
     desktop: `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
     mobile: `/hero-slide-1-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
-    alt: 'SESA campaign — women in chocolate activewear',
+    alt: 'SESA campaign — friends in coordinated beige athleisure',
   },
 ] as const;
 

@@ -29,22 +29,24 @@ export default function Home() {
         <div className="absolute inset-0 hidden md:block">
           <HeroSlider desktopOnly />
         </div>
+        {/* Burgundy overlay — 30% */}
+        <div className="absolute inset-0 z-[1] bg-brand-burgundy/30 pointer-events-none" aria-hidden />
         <div className="relative z-10 flex min-h-[100svh] flex-col items-start px-6 pt-[max(5rem,10svh)] pb-[max(6.5rem,env(safe-area-inset-bottom))] text-left sm:px-8 md:justify-center md:px-12 md:pt-24 md:pb-16 lg:px-16 xl:px-24">
           <AnimatedSection className="max-w-[16.5rem] sm:max-w-md md:max-w-lg lg:max-w-xl">
-            <p className="font-serif text-[clamp(2.85rem,12vw,6.5rem)] text-brand-burgundy leading-[0.88] tracking-[0.06em] mb-2.5 md:mb-3">
+            <p className="font-serif text-[clamp(2.85rem,12vw,6.5rem)] text-brand-cream leading-[0.88] tracking-[0.06em] mb-2.5 md:mb-3">
               {SITE_NAME}
             </p>
             <div className="flex items-center justify-start gap-3 mb-3.5 md:mb-6">
               <span className="h-px w-8 bg-brand-gold" />
-              <p className="text-[10px] md:text-[11px] uppercase tracking-[0.32em] text-brand-burgundy font-medium">
+              <p className="text-[10px] md:text-[11px] uppercase tracking-[0.32em] text-brand-gold font-medium">
                 {SITE_TAGLINE}
               </p>
               <span className="h-px w-8 bg-brand-gold" />
             </div>
-            <h1 className="font-serif text-[1.25rem] md:text-3xl text-brand-burgundy italic font-light leading-snug mb-0 md:mb-4">
+            <h1 className="font-serif text-[1.25rem] md:text-3xl text-brand-cream italic font-light leading-snug mb-0 md:mb-4">
               {HERO_HEADLINE}
             </h1>
-            <p className="hidden md:block text-brand-mocha/85 text-base leading-relaxed font-light mb-10 max-w-md">
+            <p className="hidden md:block text-brand-cream/85 text-base leading-relaxed font-light mb-10 max-w-md">
               {HERO_SUBHEADLINE}
             </p>
             {/* Desktop CTA stays with copy */}
