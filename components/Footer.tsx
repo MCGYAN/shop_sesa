@@ -15,6 +15,7 @@ import {
 } from '@/lib/site-brand';
 import Link from 'next/link';
 import { useCMS } from '@/context/CMSContext';
+import FooterInstallButton from '@/components/FooterInstallButton';
 
 export default function Footer() {
   const { getSetting } = useCMS();
@@ -49,7 +50,7 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="relative mt-6 md:mt-12 bg-white text-brand-plum border-t border-brand-burgundy/15 md:rounded-t-[2.5rem]">
+    <footer className="relative mt-6 md:mt-12 bg-brand-ivory text-brand-plum border-t border-brand-burgundy/15 md:rounded-t-[2.5rem]">
       <div className="max-w-7xl mx-auto px-5 sm:px-6">
         {/* Mobile layout — compact */}
         <div className="md:hidden pt-6 pb-4">
@@ -162,8 +163,13 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="border-t border-brand-burgundy/10 py-3 md:mt-4 md:py-6 md:pt-8 text-center text-[10px] md:text-xs text-brand-plum/45">
-          <p>&copy; {new Date().getFullYear()} {siteName}. All rights reserved.</p>
+        <div className="border-t border-brand-burgundy/10 py-3 md:mt-4 md:py-6 md:pt-8 text-center space-y-2.5">
+          <div className="flex justify-center">
+            <FooterInstallButton />
+          </div>
+          <p className="text-[10px] md:text-xs text-brand-plum/45">
+            &copy; {new Date().getFullYear()} {siteName}. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>
