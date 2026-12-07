@@ -1,6 +1,6 @@
 'use client';
 
-import { SITE_NAME, SITE_TAGLINE, LOGO_PATH, CONTACT_EMAIL, CONTACT_PHONE, BUSINESS_ADDRESS, SOCIAL_INSTAGRAM, SOCIAL_TIKTOK, CATALOG_PDF_PREFIX, OG_IMAGE_PATH, HERO_IMAGE_PATH, DEFAULT_PRODUCT_BRAND } from '@/lib/site-brand';
+import { SITE_NAME, SITE_TAGLINE, SITE_URL, LOGO_PATH } from '@/lib/site-brand';
 import { useState, useEffect } from 'react';
 import { usePWAInstall } from './PWAInstaller';
 
@@ -35,75 +35,75 @@ export default function PWAPrompt() {
 
   if (!showPrompt || isInstalled) return null;
 
+  const host = SITE_URL.replace(/^https?:\/\//, '');
+
   return (
     <>
-      {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-[9998] pwa-prompt-backdrop"
+        className="fixed inset-0 z-[9998] bg-brand-burgundy/25 backdrop-blur-sm"
         onClick={handleDismiss}
+        aria-hidden
       />
 
-      {/* Install Sheet */}
-      <div className="fixed bottom-0 left-0 right-0 z-[9999] pwa-prompt-sheet">
-        <div className="bg-white rounded-t-3xl shadow-[0_-8px_40px_rgba(0,0,0,0.15)] overflow-hidden max-w-lg mx-auto">
-          {/* Drag handle */}
-          <div className="flex justify-center pt-3 pb-2">
-            <div className="w-10 h-1 bg-gray-300 rounded-full" />
-          </div>
-
-          <div className="px-6 pb-8">
-            {/* App icon and info */}
-            <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 rounded-2xl overflow-hidden shadow-lg flex-shrink-0 bg-blue-50 flex items-center justify-center">
-                <img
-                  src={LOGO_PATH}
-                  alt={SITE_NAME}
-                  className="w-14 h-14 object-contain"
-                />
+      <div className="fixed inset-0 z-[9999] flex items-center justify-center p-5 pointer-events-none">
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="pwa-install-title"
+          className="pointer-events-auto w-full max-w-sm bg-brand-ivory border border-brand-burgundy/10 shadow-[0_24px_80px_rgba(44,31,36,0.18)] overflow-hidden"
+        >
+          <div className="px-6 pt-6 pb-7">
+            <div className="flex items-start gap-4 mb-7">
+              <div className="w-14 h-14 overflow-hidden flex-shrink-0 bg-brand-cream border border-brand-burgundy/10 flex items-center justify-center">
+                <img src={LOGO_PATH} alt={SITE_NAME} className="w-12 h-12 object-contain" />
               </div>
-              <div className="flex-1 min-w-0">
-                <h3 className="font-bold text-gray-900 text-lg truncate">{SITE_NAME}</h3>
-                <p className="text-sm text-gray-500">example.com</p>
-                <div className="flex items-center gap-1 mt-1">
-                  {[1, 2, 3, 4, 5].map((star) => (
-                    <i key={star} className="ri-star-fill text-amber-400 text-xs" />
-                  ))}
-                  <span className="text-xs text-gray-400 ml-1">Shopping</span>
-                </div>
+              <div className="min-w-0 pt-0.5">
+                <p className="text-[10px] uppercase tracking-[0.28em] text-brand-gold font-medium mb-1.5">
+                  {SITE_TAGLINE}
+                </p>
+                <h3
+                  id="pwa-install-title"
+                  className="font-serif text-2xl text-brand-burgundy italic font-light leading-none"
+                >
+                  {SITE_NAME}
+                </h3>
+                <p className="text-[11px] text-brand-mocha/60 mt-2 tracking-wide">{host}</p>
               </div>
             </div>
 
-            {/* Features */}
-            <div className="grid grid-cols-3 gap-3 mb-6">
+            <p className="text-sm text-brand-mocha/75 font-light leading-relaxed mb-6">
+              Keep SESA close — shop faster, browse offline, and stay ready for what’s next.
+            </p>
+
+            <div className="grid grid-cols-3 gap-2.5 mb-7">
               {[
-                { icon: 'ri-flashlight-line', label: 'Lightning Fast' },
-                { icon: 'ri-wifi-off-line', label: 'Works Offline' },
-                { icon: 'ri-notification-3-line', label: 'Get Notified' },
+                { icon: 'ri-flashlight-line', label: 'Fast' },
+                { icon: 'ri-wifi-off-line', label: 'Offline' },
+                { icon: 'ri-notification-3-line', label: 'Alerts' },
               ].map((feature) => (
                 <div
                   key={feature.label}
-                  className="bg-gray-50 rounded-xl p-3 text-center"
+                  className="bg-brand-cream border border-brand-burgundy/8 px-2 py-3 text-center"
                 >
-                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
-                    <i className={`${feature.icon} text-blue-700 text-lg`} />
-                  </div>
-                  <span className="text-xs font-medium text-gray-600">{feature.label}</span>
+                  <i className={`${feature.icon} text-brand-burgundy text-lg mb-1.5 block`} />
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-brand-mocha/70 font-medium">
+                    {feature.label}
+                  </span>
                 </div>
               ))}
             </div>
 
-            {/* CTA */}
             <button
               onClick={handleInstall}
-              className="w-full bg-brand-burgundy hover:bg-[#4a1828] text-brand-cream py-4 px-6 rounded-2xl font-semibold text-base transition-all active:scale-[0.98] shadow-lg shadow-brand-burgundy/20 flex items-center justify-center gap-2"
+              className="w-full bg-brand-burgundy hover:bg-[#4a1828] text-brand-cream py-3.5 px-6 text-[11px] font-medium uppercase tracking-[0.2em] transition-colors flex items-center justify-center gap-2"
             >
-              <i className="ri-download-2-line text-xl" />
+              <i className="ri-download-2-line text-base" />
               Add to Home Screen
             </button>
 
             <button
               onClick={handleDismiss}
-              className="w-full mt-3 py-3 text-gray-500 font-medium text-sm hover:text-gray-700 transition-colors"
+              className="w-full mt-3 py-2.5 text-[11px] uppercase tracking-[0.18em] text-brand-mocha/55 hover:text-brand-burgundy font-medium transition-colors"
             >
               Maybe Later
             </button>
