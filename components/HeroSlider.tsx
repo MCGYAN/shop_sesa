@@ -24,7 +24,7 @@ export default function HeroSlider({ mobileOnly = false, desktopOnly = false }: 
   return (
     <div className="absolute inset-0 overflow-hidden bg-brand-cream" aria-hidden>
       {HERO_SLIDES.map((slide, i) => {
-        // Always use the full landscape frame so nothing important is cropped.
+        // Always use the full landscape frame (object-contain) so nothing is cropped.
         const src = slide.desktop;
         return (
           // eslint-disable-next-line @next/next/no-img-element
