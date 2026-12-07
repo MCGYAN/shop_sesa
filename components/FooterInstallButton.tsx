@@ -22,7 +22,7 @@ export default function FooterInstallButton() {
         Save SESA on your phone
       </span>
       <span className="text-[11px] leading-snug text-brand-mocha/70 font-light normal-case tracking-normal">
-        Tap once — it stays on your phone and opens like an app.
+        Tap once. It stays on your phone and opens like an app.
       </span>
     </button>
   );
