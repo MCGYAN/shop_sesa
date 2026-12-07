@@ -4,21 +4,21 @@
 @tailwind utilities;
 
 :root {
-  /* SESA — Warm luxury: Burgundy + Champagne Gold + Soft Ivory + Cocoa */
+  /* SESA — Burgundy + Gold anchors; lavender-mist supporting palette */
   --brand-plum: #2c1f24;
   --brand-burgundy: #642238;
   --brand-rose-gold: #642238;
-  --brand-sage: #a5ac93;
-  --brand-cream: #f5f0e8;
-  --brand-mocha: #684d40;
-  --brand-latte: #ede6db;
-  --brand-ivory: #faf7f2;
+  --brand-sage: #c9c5d8; /* dusty lavender */
+  --brand-cream: #e5e6ef; /* lavender mist */
+  --brand-mocha: #827a88; /* soft charcoal-mauve (main text) */
+  --brand-latte: #dadbe6;
+  --brand-ivory: #f2f2f7;
   --brand-gold: #c8a45d;
-  --brand-nude: #d9b6b8;
+  --brand-nude: #e8ccd6; /* soft rose */
   --brand-warm-dark: #642238;
   --brand-royal-gold: #c8a45d;
   --brand-deep-black: #2c1f24;
-  --brand-champagne: #e8d9b8;
+  --brand-champagne: #d8d4e6;
 }
 
 /* ========================================
@@ -751,7 +751,7 @@ img {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(135deg, #f5f0e8 0%, #642238 55%, #2c1f24 100%);
+  background: linear-gradient(135deg, #e5e6ef 0%, #642238 55%, #2c1f24 100%);
   animation: splashFadeOut 0.5s ease-out 1.5s forwards;
 }
 

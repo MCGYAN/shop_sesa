@@ -153,15 +153,15 @@ export const DELIVERY_NOTES = [
 
 /** PWA / browser theme. Keep in sync with brand.DEFAULT in tailwind.config.js. */
 export const THEME_COLOR = '#642238';
-export const THEME_SURFACE = '#F5F0E8';
+export const THEME_SURFACE = '#E5E6EF';
 
 export const BRAND_COLORS = {
   burgundy: '#642238',
   gold: '#C8A45D',
-  ivory: '#F5F0E8',
-  cocoa: '#684D40',
-  sage: '#A5AC93',
-  blush: '#D9B6B8',
+  ivory: '#E5E6EF', // lavender mist
+  cocoa: '#827A88', // soft charcoal-mauve
+  sage: '#C9C5D8', // dusty lavender
+  blush: '#E8CCD6', // soft rose
   ink: '#2C1F24',
   white: '#FFFFFF',
 } as const;

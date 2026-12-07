@@ -283,11 +283,11 @@ export default function AdminDashboard() {
                     <stop offset="95%" stopColor="#642238" stopOpacity={0} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EDE6DB" />
-                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#684D40' }} dy={10} />
-                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#684D40' }} tickFormatter={(value) => `GH₵${value}`} />
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#DADBE6" />
+                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#827A88' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#827A88' }} tickFormatter={(value) => `GH₵${value}`} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#FAF7F2', border: '1px solid rgba(100,34,56,0.12)', borderRadius: 0 }}
+                  contentStyle={{ backgroundColor: '#F2F2F7', border: '1px solid rgba(100,34,56,0.12)', borderRadius: 0 }}
                   formatter={(value) => [`GH₵${(value as number)?.toFixed(2) ?? '0.00'}`, 'Revenue']}
                 />
                 <Area type="monotone" dataKey="revenue" stroke="#642238" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
