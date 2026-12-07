@@ -56,7 +56,7 @@ export async function verifyAuth(
                 return { authenticated: false, error: 'Could not verify user role' };
             }
 
-            if (profile.role !== 'admin' && profile.role !== 'staff') {
+            if (profile.role !== 'admin') {
                 return { authenticated: false, error: 'Admin access required' };
             }
 
@@ -95,7 +95,7 @@ export async function verifyAdminToken(token: string): Promise<AuthResult> {
             return { authenticated: false, error: 'Could not verify role' };
         }
 
-        if (profile.role !== 'admin' && profile.role !== 'staff') {
+        if (profile.role !== 'admin') {
             return { authenticated: false, error: 'Admin access required' };
         }
 

@@ -94,7 +94,8 @@ export async function middleware(request: NextRequest) {
                     .eq('id', user.id)
                     .single();
 
-                if (!profile || (profile.role !== 'admin' && profile.role !== 'staff')) {
+                // Admin dashboard: admin role only
+                if (!profile || profile.role !== 'admin') {
                     const loginUrl = new URL('/admin/login', request.url);
                     loginUrl.searchParams.set('error', 'unauthorized');
                     return NextResponse.redirect(loginUrl);

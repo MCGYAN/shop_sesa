@@ -204,11 +204,11 @@ export default function AdminDashboard() {
   }, []);
 
   const statusColors: any = {
-    'pending': 'bg-amber-100 text-amber-700',
-    'processing': 'bg-blue-100 text-blue-700',
-    'shipped': 'bg-purple-100 text-purple-700',
-    'delivered': 'bg-blue-100 text-blue-700',
-    'cancelled': 'bg-red-100 text-red-700'
+    pending: 'bg-brand-gold/15 text-brand-burgundy',
+    processing: 'bg-brand-burgundy/10 text-brand-burgundy',
+    shipped: 'bg-brand-mocha/10 text-brand-mocha',
+    delivered: 'bg-brand-burgundy/15 text-brand-burgundy',
+    cancelled: 'bg-brand-burgundy/5 text-brand-burgundy/60',
   };
 
   const quickActions = [
@@ -231,208 +231,193 @@ export default function AdminDashboard() {
   ];
 
   if (loading) {
-    return <div className="p-8 text-center text-gray-500">Loading Dashboard...</div>;
+    return (
+      <div className="py-16 text-center text-[11px] uppercase tracking-[0.28em] text-brand-burgundy/40">
+        Loading
+      </div>
+    );
   }
 
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <h1 className="text-3xl font-bold text-gray-900">Dashboard</h1>
-            <p className="text-gray-600 mt-1">Welcome back! Here's what's happening with your store.</p>
-          </div>
-        </div>
+    <div className="max-w-7xl mx-auto">
+      <div className="mb-10">
+        <p className="text-[10px] uppercase tracking-[0.3em] text-brand-gold font-medium mb-2">Overview</p>
+        <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Dashboard</h1>
+        <div className="sesa-burgundy-rule mt-4 ml-0" />
+      </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-          {stats.map((stat) => (
-            <div key={stat.title} className="bg-white rounded-xl shadow-sm border border-gray-200 p-6 hover:shadow-md transition-shadow">
-              <div className="flex items-center justify-between mb-4">
-                <div className={`w-12 h-12 flex items-center justify-center bg-${stat.color}-100 text-${stat.color}-700 rounded-lg`}>
-                  <i className={`${stat.icon} text-2xl`}></i>
-                </div>
-                <span className={`text-sm font-semibold text-blue-700`}>
-                  {stat.change}
-                </span>
-              </div>
-              <h3 className="text-2xl font-bold text-gray-900 mb-1">{stat.value}</h3>
-              <p className="text-gray-600 text-sm">{stat.title}</p>
-            </div>
-          ))}
-        </div>
-
-        {/* Revenue Chart & Quick Actions */}
-        <div className="grid lg:grid-cols-3 gap-6 mb-8">
-          <div className="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        {stats.map((stat) => (
+          <div key={stat.title} className="bg-brand-ivory border border-brand-burgundy/10 p-5">
             <div className="flex items-center justify-between mb-4">
-              <h2 className="text-xl font-bold text-gray-900">Revenue Trend</h2>
-              <select
-                className="bg-gray-50 border border-gray-200 text-gray-700 text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block p-2"
-                value={dateRange}
-                onChange={(e) => setDateRange(e.target.value)}
-              >
-                <option value="7days">Last 7 Days</option>
-                <option value="30days">Last 30 Days</option>
-              </select>
-            </div>
-            <div className="h-80 w-full">
-              <ResponsiveContainer width="100%" height="100%">
-                <AreaChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
-                  <defs>
-                    <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="5%" stopColor="#10b981" stopOpacity={0.1} />
-                      <stop offset="95%" stopColor="#10b981" stopOpacity={0} />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
-                  <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} dy={10} />
-                  <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#64748b' }} tickFormatter={(value) => `GH₵${value}`} />
-                  <Tooltip
-                    contentStyle={{ backgroundColor: '#fff', borderRadius: '8px', border: '1px solid #e2e8f0', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
-                    formatter={(value) => [`GH₵${(value as number)?.toFixed(2) ?? '0.00'}`, 'Revenue']}
-                  />
-                  <Area type="monotone" dataKey="revenue" stroke="#10b981" strokeWidth={3} fillOpacity={1} fill="url(#colorRevenue)" />
-                </AreaChart>
-              </ResponsiveContainer>
-            </div>
-          </div>
-
-          <div className="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
-            <h2 className="text-xl font-bold text-gray-900 mb-4">Quick Actions</h2>
-            <div className="space-y-3">
-              <Link href="/admin/products/new" className="flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 text-gray-700 hover:text-blue-700 rounded-lg transition-colors group">
-                <div className="flex items-center font-medium">
-                  <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center mr-3 group-hover:bg-blue-100 transition-colors shadow-sm">
-                    <i className="ri-add-line"></i>
-                  </span>
-                  Add Product
-                </div>
-                <i className="ri-arrow-right-line"></i>
-              </Link>
-              <Link href="/admin/pos" className="flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 text-gray-700 hover:text-blue-700 rounded-lg transition-colors group">
-                <div className="flex items-center font-medium">
-                  <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center mr-3 group-hover:bg-blue-100 transition-colors shadow-sm">
-                    <i className="ri-computer-line"></i>
-                  </span>
-                  Open POS
-                </div>
-                <i className="ri-arrow-right-line"></i>
-              </Link>
-              <Link href="/admin/orders" className="flex items-center justify-between p-4 bg-gray-50 hover:bg-blue-50 text-gray-700 hover:text-blue-700 rounded-lg transition-colors group">
-                <div className="flex items-center font-medium">
-                  <span className="w-8 h-8 rounded-full bg-white flex items-center justify-center mr-3 group-hover:bg-blue-100 transition-colors shadow-sm">
-                    <i className="ri-file-list-line"></i>
-                  </span>
-                  Manage Orders
-                </div>
-                <i className="ri-arrow-right-line"></i>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="grid lg:grid-cols-3 gap-6 mb-8">
-          <div className="lg:col-span-2 bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6 overflow-hidden">
-            <div className="flex items-center justify-between mb-6">
-              <h2 className="text-xl font-bold text-gray-900">Recent Orders</h2>
-              <Link href="/admin/orders" className="text-blue-700 hover:text-blue-800 font-medium text-sm whitespace-nowrap cursor-pointer">
-                View All <i className="ri-arrow-right-line ml-1"></i>
-              </Link>
-            </div>
-
-            <div className="overflow-x-auto -mx-4 sm:mx-0 px-4 sm:px-0">
-              {recentOrders.length === 0 ? (
-                <p className="text-gray-500 text-center py-4">No recent orders.</p>
-              ) : (
-                <table className="w-full">
-                  <thead className="bg-gray-50 border-b border-gray-200">
-                    <tr>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Order ID</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Customer</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Date</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Total</th>
-                      <th className="text-left py-3 px-4 text-sm font-semibold text-gray-700">Status</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {recentOrders.map((order) => (
-                      <tr key={order.id} className="border-b border-gray-100 hover:bg-gray-50 transition-colors">
-                        <td className="py-4 px-4">
-                          <Link href={`/admin/orders/${order.id}`} className="text-blue-700 hover:text-blue-800 font-medium whitespace-nowrap cursor-pointer">
-                            {order.displayId}
-                          </Link>
-                        </td>
-                        <td className="py-4 px-4">
-                          <p className="font-medium text-gray-900 whitespace-nowrap">{order.customer}</p>
-                          <p className="text-sm text-gray-500">{order.email}</p>
-                        </td>
-                        <td className="py-4 px-4 text-gray-700 whitespace-nowrap">{order.date}</td>
-                        <td className="py-4 px-4 font-semibold text-gray-900 whitespace-nowrap">GH₵ {order.total.toFixed(2)}</td>
-                        <td className="py-4 px-4">
-                          <span className={`px-3 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${statusColors[order.status] || 'bg-gray-100'}`}>
-                            {order.status === 'shipped' ? 'Packaged' : order.status.charAt(0).toUpperCase() + order.status.slice(1)}
-                          </span>
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              )}
-            </div>
-          </div>
-
-          <div className="space-y-6">
-            <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-6">
-              <h2 className="text-xl font-bold text-gray-900 mb-4">Low Stock Alert</h2>
-              {lowStockProducts.length === 0 ? (
-                <p className="text-gray-500">Inventory looks good!</p>
-              ) : (
-                <div className="space-y-3">
-                  {lowStockProducts.map((product, index) => (
-                    <div key={index} className="flex items-center justify-between p-3 bg-gray-50 rounded-lg">
-                      <div className="flex-1">
-                        <p className="font-medium text-gray-900 text-sm truncate pr-2">{product.name}</p>
-                        <p className="text-xs text-gray-600 mt-1">Stock: {product.stock} units</p>
-                      </div>
-                      <span className={`px-2 py-1 rounded-full text-xs font-semibold whitespace-nowrap ${product.status === 'critical' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700'
-                        }`}>
-                        {product.status === 'critical' ? 'Critical' : 'Low'}
-                      </span>
-                    </div>
-                  ))}
-                </div>
-              )}
-              <Link href="/admin/products?filter=low-stock" className="block text-center mt-4 text-blue-700 hover:text-blue-800 font-medium text-sm whitespace-nowrap cursor-pointer">
-                View All Products <i className="ri-arrow-right-line ml-1"></i>
-              </Link>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-white rounded-xl shadow-sm border border-gray-200 p-4 sm:p-6 overflow-hidden">
-          <div className="flex items-center justify-between mb-6">
-            <h2 className="text-xl font-bold text-gray-900">Products</h2>
-            <Link href="/admin/products" className="text-blue-700 hover:text-blue-800 font-medium text-sm whitespace-nowrap cursor-pointer">
-              View All <i className="ri-arrow-right-line ml-1"></i>
-            </Link>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
-            {topProducts.map((product) => (
-              <div key={product.id} className="border border-gray-200 rounded-xl p-4 hover:shadow-md transition-shadow">
-                <div className="aspect-square bg-gray-100 rounded-lg overflow-hidden mb-3">
-                  <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                </div>
-                <h3 className="font-semibold text-gray-900 mb-2 line-clamp-2">{product.name}</h3>
-                <div className="mt-3 pt-3 border-t border-gray-200 flex items-center justify-between">
-                  <span className="text-sm text-gray-600">Stock: {product.stock}</span>
-                  <Link href={`/admin/products/${product.id}`} className="text-blue-700 hover:text-blue-800 text-sm font-medium whitespace-nowrap cursor-pointer">
-                    Edit <i className="ri-arrow-right-line ml-1"></i>
-                  </Link>
-                </div>
+              <div className="w-10 h-10 flex items-center justify-center bg-brand-burgundy/5 text-brand-burgundy">
+                <i className={`${stat.icon} text-xl`} />
               </div>
+              <span className="text-[11px] text-brand-gold font-medium tracking-wide">{stat.change}</span>
+            </div>
+            <h3 className="font-serif text-2xl text-brand-burgundy mb-1">{stat.value}</h3>
+            <p className="text-[10px] uppercase tracking-[0.18em] text-brand-mocha/55">{stat.title}</p>
+          </div>
+        ))}
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-6 mb-8">
+        <div className="lg:col-span-2 bg-brand-ivory border border-brand-burgundy/10 p-5 md:p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h2 className="font-serif text-xl text-brand-burgundy italic font-light">Revenue</h2>
+            <select
+              className="bg-transparent border-b border-brand-burgundy/20 text-brand-burgundy text-[11px] uppercase tracking-[0.14em] py-1 focus:outline-none"
+              value={dateRange}
+              onChange={(e) => setDateRange(e.target.value)}
+            >
+              <option value="7days">Last 7 days</option>
+              <option value="30days">Last 30 days</option>
+            </select>
+          </div>
+          <div className="h-80 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#642238" stopOpacity={0.18} />
+                    <stop offset="95%" stopColor="#642238" stopOpacity={0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#EDE6DB" />
+                <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#684D40' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#684D40' }} tickFormatter={(value) => `GH₵${value}`} />
+                <Tooltip
+                  contentStyle={{ backgroundColor: '#FAF7F2', border: '1px solid rgba(100,34,56,0.12)', borderRadius: 0 }}
+                  formatter={(value) => [`GH₵${(value as number)?.toFixed(2) ?? '0.00'}`, 'Revenue']}
+                />
+                <Area type="monotone" dataKey="revenue" stroke="#642238" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-5 md:p-6">
+          <h2 className="font-serif text-xl text-brand-burgundy italic font-light mb-4">Quick actions</h2>
+          <div className="space-y-2">
+            {[
+              { href: '/admin/products/new', icon: 'ri-add-line', label: 'Add product' },
+              { href: '/admin/pos', icon: 'ri-computer-line', label: 'Open POS' },
+              { href: '/admin/orders', icon: 'ri-file-list-line', label: 'Manage orders' },
+            ].map((action) => (
+              <Link
+                key={action.href}
+                href={action.href}
+                className="flex items-center justify-between px-3 py-3.5 border border-brand-burgundy/10 text-brand-burgundy hover:bg-brand-burgundy hover:text-brand-cream transition-colors group"
+              >
+                <div className="flex items-center gap-3 text-[11px] uppercase tracking-[0.16em] font-medium">
+                  <i className={`${action.icon} text-lg`} />
+                  {action.label}
+                </div>
+                <i className="ri-arrow-right-line opacity-50 group-hover:opacity-100" />
+              </Link>
             ))}
           </div>
+        </div>
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-6 mb-8">
+        <div className="lg:col-span-2 bg-brand-ivory border border-brand-burgundy/10 p-5 md:p-6 overflow-hidden">
+          <div className="flex items-center justify-between mb-6">
+            <h2 className="font-serif text-xl text-brand-burgundy italic font-light">Recent orders</h2>
+            <Link href="/admin/orders" className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy/60 hover:text-brand-burgundy">
+              View all
+            </Link>
+          </div>
+          <div className="overflow-x-auto">
+            {recentOrders.length === 0 ? (
+              <p className="text-brand-mocha/50 text-sm font-light text-center py-8">No recent orders.</p>
+            ) : (
+              <table className="w-full">
+                <thead className="border-b border-brand-burgundy/10">
+                  <tr>
+                    {['Order', 'Customer', 'Date', 'Total', 'Status'].map((h) => (
+                      <th key={h} className="text-left py-3 px-3 text-[10px] uppercase tracking-[0.18em] text-brand-burgundy/50 font-medium">
+                        {h}
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {recentOrders.map((order) => (
+                    <tr key={order.id} className="border-b border-brand-burgundy/5">
+                      <td className="py-3.5 px-3">
+                        <Link href={`/admin/orders/${order.id}`} className="text-brand-burgundy text-sm font-medium hover:underline">
+                          {order.displayId}
+                        </Link>
+                      </td>
+                      <td className="py-3.5 px-3">
+                        <p className="text-sm text-brand-burgundy">{order.customer}</p>
+                        <p className="text-[11px] text-brand-mocha/50">{order.email}</p>
+                      </td>
+                      <td className="py-3.5 px-3 text-sm text-brand-mocha/70 whitespace-nowrap">{order.date}</td>
+                      <td className="py-3.5 px-3 text-sm text-brand-burgundy font-medium whitespace-nowrap">
+                        GH₵ {order.total.toFixed(2)}
+                      </td>
+                      <td className="py-3.5 px-3">
+                        <span className={`px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] font-medium ${statusColors[order.status] || 'bg-brand-latte text-brand-mocha'}`}>
+                          {order.status === 'shipped' ? 'Packaged' : order.status.charAt(0).toUpperCase() + order.status.slice(1)}
+                        </span>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+          </div>
+        </div>
+
+        <div className="bg-brand-ivory border border-brand-burgundy/10 p-5 md:p-6">
+          <h2 className="font-serif text-xl text-brand-burgundy italic font-light mb-4">Low stock</h2>
+          {lowStockProducts.length === 0 ? (
+            <p className="text-brand-mocha/50 text-sm font-light">Inventory looks good.</p>
+          ) : (
+            <div className="space-y-3">
+              {lowStockProducts.map((product, index) => (
+                <div key={index} className="flex items-center justify-between py-3 border-b border-brand-burgundy/5">
+                  <div className="flex-1 min-w-0 pr-3">
+                    <p className="text-sm text-brand-burgundy truncate">{product.name}</p>
+                    <p className="text-[11px] text-brand-mocha/50 mt-0.5">Stock: {product.stock}</p>
+                  </div>
+                  <span className="text-[10px] uppercase tracking-[0.14em] text-brand-burgundy/70">
+                    {product.status === 'critical' ? 'Critical' : 'Low'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          )}
+          <Link href="/admin/products?filter=low-stock" className="inline-block mt-5 text-[11px] uppercase tracking-[0.18em] text-brand-burgundy/60 hover:text-brand-burgundy">
+            View products
+          </Link>
+        </div>
+      </div>
+
+      <div className="bg-brand-ivory border border-brand-burgundy/10 p-5 md:p-6">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="font-serif text-xl text-brand-burgundy italic font-light">Products</h2>
+          <Link href="/admin/products" className="text-[11px] uppercase tracking-[0.18em] text-brand-burgundy/60 hover:text-brand-burgundy">
+            View all
+          </Link>
+        </div>
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+          {topProducts.map((product) => (
+            <div key={product.id} className="border border-brand-burgundy/10 p-3">
+              <div className="aspect-[3/4] bg-brand-latte overflow-hidden mb-3">
+                <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+              </div>
+              <h3 className="font-serif text-brand-burgundy text-sm mb-2 line-clamp-2">{product.name}</h3>
+              <div className="pt-2 border-t border-brand-burgundy/10 flex items-center justify-between">
+                <span className="text-[11px] text-brand-mocha/55">Stock: {product.stock}</span>
+                <Link href={`/admin/products/${product.id}`} className="text-[11px] uppercase tracking-[0.14em] text-brand-burgundy hover:underline">
+                  Edit
+                </Link>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </div>

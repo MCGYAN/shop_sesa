@@ -1,6 +1,6 @@
 'use client';
 
-import { SITE_NAME, SITE_TAGLINE, LOGO_PATH, CONTACT_EMAIL, CONTACT_PHONE, BUSINESS_ADDRESS, SOCIAL_INSTAGRAM, SOCIAL_TIKTOK, CATALOG_PDF_PREFIX, OG_IMAGE_PATH, HERO_IMAGE_PATH, DEFAULT_PRODUCT_BRAND } from '@/lib/site-brand';
+import { SITE_NAME, LOGO_PATH, SITE_TAGLINE } from '@/lib/site-brand';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -21,7 +21,6 @@ export default function AdminLoginPage() {
     setError('');
     setIsLoading(true);
 
-    // reCAPTCHA verification
     const isHuman = await getToken('admin_login');
     if (!isHuman) {
       setError('Security verification failed. Please try again.');
@@ -30,16 +29,26 @@ export default function AdminLoginPage() {
     }
 
     try {
-      const { data, error } = await supabase.auth.signInWithPassword({
+      const { data, error: authError } = await supabase.auth.signInWithPassword({
         email,
-        password
+        password,
       });
 
-      if (error) throw error;
+      if (authError) throw authError;
 
       if (data.session) {
+        const { data: profile } = await supabase
+          .from('profiles')
+          .select('role')
+          .eq('id', data.session.user.id)
+          .single();
+
+        if (!profile || profile.role !== 'admin') {
+          await supabase.auth.signOut();
+          throw new Error('This account does not have admin access.');
+        }
+
         const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
-        // Set auth cookie so middleware can verify the session server-side
         document.cookie = `sb-access-token=${data.session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax${secureAttr}`;
         document.cookie = `sb-refresh-token=${data.session.refresh_token}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax${secureAttr}`;
 
@@ -54,65 +63,72 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-gray-50 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-brand-cream flex items-center justify-center px-5 py-12">
       <div className="w-full max-w-md">
-        <div className="text-center mb-8">
+        <div className="text-center mb-10">
           <Link href="/" className="inline-block">
-            <img src={LOGO_PATH} alt={SITE_NAME} className="h-20 w-auto mx-auto object-contain drop-shadow-md" />
+            <img
+              src={LOGO_PATH}
+              alt={SITE_NAME}
+              className="h-16 w-auto mx-auto object-contain"
+            />
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900 mt-6 mb-2">Admin Login</h1>
-          <p className="text-gray-600">Sign in to access the admin dashboard</p>
+          <p className="mt-5 text-[10px] uppercase tracking-[0.32em] text-brand-gold font-medium">
+            {SITE_TAGLINE}
+          </p>
+          <h1 className="mt-4 font-serif text-3xl text-brand-burgundy italic font-light">
+            Admin
+          </h1>
+          <div className="sesa-burgundy-rule mt-5" />
         </div>
 
-        <div className="bg-white rounded-2xl shadow-xl p-8 border border-gray-100">
+        <div className="bg-brand-ivory border border-brand-burgundy/10 px-6 py-8 md:px-8">
           {error && (
-            <div className="mb-6 p-4 bg-red-50 border border-red-200 rounded-lg flex items-start space-x-3">
-              <i className="ri-error-warning-line text-red-600 text-xl mt-0.5"></i>
-              <div>
-                <p className="text-red-800 font-semibold">Login Failed</p>
-                <p className="text-red-700 text-sm mt-1">{error}</p>
-              </div>
+            <div className="mb-6 border border-brand-burgundy/20 bg-brand-burgundy/[0.04] px-4 py-3">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-brand-burgundy font-medium">
+                Login failed
+              </p>
+              <p className="text-sm text-brand-mocha/80 mt-1 font-light">{error}</p>
             </div>
           )}
 
           <form onSubmit={handleLogin} className="space-y-5">
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">
-                Email Address
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-brand-burgundy/60 mb-2 font-medium">
+                Email
               </label>
-              <div className="relative">
-                <i className="ri-mail-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  className="w-full pl-12 pr-4 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="admin@example.com"
-                  required
-                />
-              </div>
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                required
+                autoComplete="email"
+                className="w-full bg-transparent border-b border-brand-burgundy/20 py-3 text-brand-burgundy placeholder:text-brand-burgundy/30 focus:outline-none focus:border-brand-burgundy transition-colors"
+                placeholder="admin@sesa.store"
+              />
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">
+              <label className="block text-[10px] uppercase tracking-[0.22em] text-brand-burgundy/60 mb-2 font-medium">
                 Password
               </label>
               <div className="relative">
-                <i className="ri-lock-line absolute left-4 top-1/2 -translate-y-1/2 text-gray-400 text-lg"></i>
                 <input
                   type={showPassword ? 'text' : 'password'}
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
-                  className="w-full pl-12 pr-12 py-3 border-2 border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
-                  placeholder="Enter your password"
                   required
+                  autoComplete="current-password"
+                  className="w-full bg-transparent border-b border-brand-burgundy/20 py-3 pr-10 text-brand-burgundy placeholder:text-brand-burgundy/30 focus:outline-none focus:border-brand-burgundy transition-colors"
+                  placeholder="••••••••"
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-4 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 w-5 h-5 flex items-center justify-center"
+                  className="absolute right-0 top-1/2 -translate-y-1/2 text-brand-burgundy/40 hover:text-brand-burgundy"
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
                 >
-                  <i className={`${showPassword ? 'ri-eye-off-line' : 'ri-eye-line'} text-lg`}></i>
+                  <i className={showPassword ? 'ri-eye-off-line' : 'ri-eye-line'} />
                 </button>
               </div>
             </div>
@@ -120,28 +136,18 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isLoading || verifying}
-              className="w-full bg-blue-700 hover:bg-blue-800 text-white py-3 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap"
+              className="w-full mt-4 inline-flex items-center justify-center px-8 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-[#4a1828] disabled:opacity-60"
             >
-              {isLoading || verifying ? (
-                <span className="flex items-center justify-center space-x-2">
-                  <i className="ri-loader-4-line animate-spin"></i>
-                  <span>{verifying ? 'Verifying...' : 'Signing in...'}</span>
-                </span>
-              ) : (
-                'Sign In'
-              )}
+              {isLoading || verifying ? 'Signing in…' : 'Sign in'}
             </button>
           </form>
-
-          {/* Admin access is restricted to users with admin/staff role */}
         </div>
 
-        <div className="mt-6 text-center">
-          <Link href="/" className="text-sm text-gray-600 hover:text-blue-700 transition-colors whitespace-nowrap">
-            <i className="ri-arrow-left-line mr-2"></i>
-            Back to Store
+        <p className="mt-8 text-center text-[11px] text-brand-mocha/45">
+          <Link href="/" className="hover:text-brand-burgundy transition-colors tracking-[0.12em] uppercase">
+            Back to store
           </Link>
-        </div>
+        </p>
       </div>
     </div>
   );

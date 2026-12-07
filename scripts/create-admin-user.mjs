@@ -69,28 +69,40 @@ async function main() {
 
     if (createError) {
       if (createError.message?.includes('already been registered')) {
-        console.log('User already exists. Updating profile to admin...');
-        const { data: profile, error: fetchErr } = await supabase
-          .from('profiles')
-          .select('id')
-          .eq('email', email)
-          .single();
+        console.log('User already exists. Resetting password and ensuring admin role...');
+        const { data: listed, error: listErr } = await supabase.auth.admin.listUsers({
+          page: 1,
+          perPage: 200,
+        });
+        if (listErr) {
+          console.error('Could not list users:', listErr.message);
+          process.exit(1);
+        }
+        const existing = listed.users.find((u) => u.email === email);
+        if (!existing) {
+          console.error('Could not find auth user for that email');
+          process.exit(1);
+        }
 
-        if (fetchErr || !profile) {
-          console.error('Could not find profile for that email:', fetchErr?.message || 'Not found');
+        const { error: pwErr } = await supabase.auth.admin.updateUserById(existing.id, {
+          password,
+          email_confirm: true,
+        });
+        if (pwErr) {
+          console.error('Failed to reset password:', pwErr.message);
           process.exit(1);
         }
 
         const { error: updateError } = await supabase
           .from('profiles')
-          .update({ role: 'admin' })
-          .eq('id', profile.id);
+          .update({ role: 'admin', email })
+          .eq('id', existing.id);
 
         if (updateError) {
           console.error('Failed to update profile:', updateError.message);
           process.exit(1);
         }
-        console.log('Profile updated. Admin user:', email);
+        console.log('Password reset + admin role set:', email);
         return;
       }
       console.error('Failed to create user:', createError.message);

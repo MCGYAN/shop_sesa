@@ -19,8 +19,6 @@ export default function AdminLayout({
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [userRole, setUserRole] = useState<string | null>(null);
-
-  // Module Filtering State
   const [enabledModules, setEnabledModules] = useState<string[]>([]);
 
   useEffect(() => {
@@ -37,10 +35,9 @@ export default function AdminLayout({
         return;
       }
 
-      // Ensure auth cookie is set (in case user already had a session from before)
-      document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax; Secure`;
+      const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
+      document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax${secureAttr}`;
 
-      // Check user role from profiles table
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
         .select('role')
@@ -48,15 +45,12 @@ export default function AdminLayout({
         .single();
 
       if (profileError || !profile) {
-        console.error('Failed to fetch user profile');
         router.push('/admin/login');
         return;
       }
 
-      // Only allow admin and staff roles
-      if (profile.role !== 'admin' && profile.role !== 'staff') {
-        console.warn('User does not have admin/staff role');
-        document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax; Secure';
+      if (profile.role !== 'admin') {
+        document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax';
         await supabase.auth.signOut();
         router.push('/admin/login?error=unauthorized');
         return;
@@ -70,14 +64,14 @@ export default function AdminLayout({
 
     checkAuth();
 
-    // Keep cookie in sync when session refreshes
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
+      const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
       if (event === 'TOKEN_REFRESHED' && session) {
-        document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax; Secure`;
+        document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax${secureAttr}`;
       }
       if (event === 'SIGNED_OUT') {
-        document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax; Secure';
-        document.cookie = 'sb-refresh-token=; path=/; max-age=0; SameSite=Lax; Secure';
+        document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax';
+        document.cookie = 'sb-refresh-token=; path=/; max-age=0; SameSite=Lax';
       }
     });
 
@@ -91,262 +85,172 @@ export default function AdminLayout({
         setShowUserMenu(false);
       }
     };
-
     document.addEventListener('mousedown', handleClickOutside);
     return () => document.removeEventListener('mousedown', handleClickOutside);
   }, [showUserMenu]);
 
-  // Fetch Modules Effect
   useEffect(() => {
     async function fetchModules() {
       try {
         const { data, error } = await supabase.from('store_modules').select('id, enabled');
-        if (error) {
-          console.warn('Error fetching modules:', error);
-          return;
-        }
+        if (error) return;
         if (data) {
           setEnabledModules(data.filter((m: any) => m.enabled).map((m: any) => m.id));
         }
-      } catch (err) {
-        console.warn('Fetch modules failed:', err);
+      } catch {
+        /* modules optional */
       }
     }
     fetchModules();
   }, []);
 
-  // Screen size check for initial state
   useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 1024) {
-        // Only set to false if it's currently true? 
-        // Actually, let's just default to open on desktop, closed on mobile on mount only
-      }
-    };
-
-    // Set initial state based on width
     if (window.innerWidth < 1024) {
       setIsSidebarOpen(false);
     }
-
-    // Optional: Auto-close on resize to mobile? For now, leave as is.
   }, []);
 
   const handleLogout = async () => {
-    // Clear auth cookies set during login
-    document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax; Secure';
-    document.cookie = 'sb-refresh-token=; path=/; max-age=0; SameSite=Lax; Secure';
+    document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax';
+    document.cookie = 'sb-refresh-token=; path=/; max-age=0; SameSite=Lax';
     await supabase.auth.signOut();
     router.push('/admin/login');
   };
 
   if (isLoading) {
-    return <div className="min-h-screen flex items-center justify-center bg-gray-50 text-gray-500">Loading Admin...</div>;
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream text-brand-burgundy/50 text-[11px] uppercase tracking-[0.28em]">
+        Loading
+      </div>
+    );
   }
 
   const menuItems = [
-    {
-      title: 'Dashboard',
-      icon: 'ri-dashboard-line',
-      path: '/admin',
-      exact: true
-    },
-    {
-      title: 'Orders',
-      icon: 'ri-shopping-bag-line',
-      path: '/admin/orders',
-      badge: ''
-    },
-    {
-      title: 'POS System',
-      icon: 'ri-store-3-line',
-      path: '/admin/pos'
-    },
-    {
-      title: 'Products',
-      icon: 'ri-box-3-line',
-      path: '/admin/products'
-    },
-    {
-      title: 'Categories',
-      icon: 'ri-folder-line',
-      path: '/admin/categories'
-    },
-    {
-      title: 'Customers',
-      icon: 'ri-group-line',
-      path: '/admin/customers'
-    },
-    {
-      title: 'Reviews',
-      icon: 'ri-chat-smile-2-line',
-      path: '/admin/reviews'
-    },
-    {
-      title: 'Inventory',
-      icon: 'ri-stack-line',
-      path: '/admin/inventory'
-    },
-    {
-      title: 'Analytics',
-      icon: 'ri-bar-chart-line',
-      path: '/admin/analytics'
-    },
-    {
-      title: 'Coupons',
-      icon: 'ri-coupon-2-line',
-      path: '/admin/coupons'
-    },
-    {
-      title: 'Customer Insights',
-      icon: 'ri-user-search-line',
-      path: '/admin/customer-insights',
-      moduleId: 'customer-insights'
-    },
-    {
-      title: 'Notifications',
-      icon: 'ri-notification-3-line',
-      path: '/admin/notifications',
-      moduleId: 'notifications'
-    },
-    {
-      title: 'SMS Debugger',
-      icon: 'ri-message-2-line',
-      path: '/admin/test-sms'
-    },
-
-    {
-      title: 'Blog',
-      icon: 'ri-article-line',
-      path: '/admin/blog',
-      moduleId: 'blog'
-    },
-    {
-      title: 'Modules',
-      icon: 'ri-puzzle-line',
-      path: '/admin/modules'
-    },
+    { title: 'Dashboard', icon: 'ri-dashboard-line', path: '/admin', exact: true },
+    { title: 'Orders', icon: 'ri-shopping-bag-line', path: '/admin/orders' },
+    { title: 'POS System', icon: 'ri-store-3-line', path: '/admin/pos' },
+    { title: 'Products', icon: 'ri-box-3-line', path: '/admin/products' },
+    { title: 'Categories', icon: 'ri-folder-line', path: '/admin/categories' },
+    { title: 'Customers', icon: 'ri-group-line', path: '/admin/customers' },
+    { title: 'Reviews', icon: 'ri-chat-smile-2-line', path: '/admin/reviews' },
+    { title: 'Inventory', icon: 'ri-stack-line', path: '/admin/inventory' },
+    { title: 'Analytics', icon: 'ri-bar-chart-line', path: '/admin/analytics' },
+    { title: 'Coupons', icon: 'ri-coupon-2-line', path: '/admin/coupons' },
+    { title: 'Customer Insights', icon: 'ri-user-search-line', path: '/admin/customer-insights', moduleId: 'customer-insights' },
+    { title: 'Notifications', icon: 'ri-notification-3-line', path: '/admin/notifications', moduleId: 'notifications' },
+    { title: 'SMS Debugger', icon: 'ri-message-2-line', path: '/admin/test-sms' },
+    { title: 'Blog', icon: 'ri-article-line', path: '/admin/blog', moduleId: 'blog' },
+    { title: 'Modules', icon: 'ri-puzzle-line', path: '/admin/modules' },
   ];
 
-  const visibleMenuItems = menuItems.filter(item => {
-    // @ts-ignore
-    if (!item.moduleId) return true;
-    // @ts-ignore
-    return enabledModules.includes(item.moduleId);
+  const visibleMenuItems = menuItems.filter((item) => {
+    if (!('moduleId' in item) || !item.moduleId) return true;
+    return enabledModules.includes(item.moduleId as string);
   });
 
-  // Special layout for Login Page
   if (pathname === '/admin/login') {
     return <>{children}</>;
   }
 
-  return (
-    <div className="min-h-screen bg-gray-50">
+  if (!isAuthenticated) {
+    return null;
+  }
 
-      {/* Mobile Overlay */}
+  return (
+    <div className="min-h-screen bg-brand-cream">
       {isSidebarOpen && (
         <div
-          className="fixed inset-0 bg-black/50 z-30 lg:hidden glass-overlay"
+          className="fixed inset-0 bg-brand-burgundy/25 z-30 lg:hidden"
           onClick={() => setIsSidebarOpen(false)}
         />
       )}
 
-      {/* Sidebar - Mobile: Transform / Desktop: Width transition */}
       <aside
-        className={`fixed top-0 left-0 z-40 h-screen bg-white border-r border-gray-200 transition-all duration-300
-          w-64
-          ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'} 
+        className={`fixed top-0 left-0 z-40 h-screen bg-brand-ivory border-r border-brand-burgundy/10 transition-all duration-300 w-64
+          ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full'}
           ${isSidebarOpen ? 'lg:w-64' : 'lg:w-0 lg:overflow-hidden'}
-          lg:translate-x-0
-        `}
+          lg:translate-x-0`}
       >
         <div className="h-full px-4 py-6 overflow-y-auto">
-          <Link href="/admin" className="flex items-center gap-3 mb-8 px-2 cursor-pointer">
-            <img src={LOGO_PATH} alt={SITE_NAME} className="h-8 w-auto max-w-[140px] object-contain" />
-            <span className="text-sm font-semibold text-gray-500">ADMIN</span>
+          <Link href="/admin" className="flex items-center gap-3 mb-10 px-2">
+            <img src={LOGO_PATH} alt={SITE_NAME} className="h-9 w-auto max-w-[140px] object-contain" />
+            <span className="text-[9px] uppercase tracking-[0.28em] text-brand-gold font-medium">Admin</span>
           </Link>
 
-          <nav className="space-y-1">
+          <nav className="space-y-0.5">
             {visibleMenuItems.map((item) => {
               const isActive = item.exact ? pathname === item.path : pathname.startsWith(item.path);
               return (
                 <Link
                   key={item.path}
                   href={item.path}
-                  onClick={() => window.innerWidth < 1024 && setIsSidebarOpen(false)} // Close on mobile click
-                  className={`flex items-center justify-between px-4 py-3 rounded-lg transition-colors cursor-pointer ${isActive
-                    ? 'bg-blue-50 text-blue-700 font-semibold'
-                    : 'text-gray-700 hover:bg-gray-50'
-                    }`}
+                  onClick={() => window.innerWidth < 1024 && setIsSidebarOpen(false)}
+                  className={`flex items-center justify-between px-3 py-2.5 transition-colors ${
+                    isActive
+                      ? 'bg-brand-burgundy text-brand-cream'
+                      : 'text-brand-burgundy/65 hover:text-brand-burgundy hover:bg-brand-burgundy/[0.04]'
+                  }`}
                 >
-                  <div className="flex items-center space-x-3">
-                    <i className={`${item.icon} text-xl w-5 h-5 flex items-center justify-center`}></i>
-                    <span>{item.title}</span>
+                  <div className="flex items-center gap-3">
+                    <i className={`${item.icon} text-lg w-5 h-5 flex items-center justify-center`} />
+                    <span className="text-[11px] uppercase tracking-[0.14em] font-medium">{item.title}</span>
                   </div>
-                  {item.badge && (
-                    <span className="bg-red-100 text-red-700 text-xs font-bold px-2 py-1 rounded-full">
-                      {item.badge}
-                    </span>
-                  )}
                 </Link>
               );
             })}
           </nav>
 
-          <div className="mt-8 pt-8 border-t border-gray-200">
+          <div className="mt-8 pt-6 border-t border-brand-burgundy/10">
             <Link
               href="/"
               target="_blank"
               onClick={() => window.innerWidth < 1024 && setIsSidebarOpen(false)}
-              className="flex items-center space-x-3 px-4 py-3 text-gray-700 hover:bg-gray-50 rounded-lg transition-colors cursor-pointer"
+              className="flex items-center gap-3 px-3 py-2.5 text-brand-burgundy/55 hover:text-brand-burgundy transition-colors"
             >
-              <i className="ri-external-link-line text-xl w-5 h-5 flex items-center justify-center"></i>
-              <span>View Store</span>
+              <i className="ri-external-link-line text-lg w-5 h-5 flex items-center justify-center" />
+              <span className="text-[11px] uppercase tracking-[0.14em]">View store</span>
             </Link>
           </div>
         </div>
       </aside>
 
-      {/* Main Content */}
       <div className={`transition-all duration-300 ml-0 ${isSidebarOpen ? 'lg:ml-64' : 'lg:ml-0'}`}>
-        <header className="bg-white border-b border-gray-200 sticky top-0 z-30">
-          <div className="px-4 py-4 lg:px-6 flex items-center justify-between">
+        <header className="bg-brand-cream/95 border-b border-brand-burgundy/10 sticky top-0 z-30 backdrop-blur-sm">
+          <div className="px-4 py-3.5 lg:px-6 flex items-center justify-between">
             <button
               onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="w-10 h-10 flex items-center justify-center text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+              className="w-10 h-10 flex items-center justify-center text-brand-burgundy/70 hover:text-brand-burgundy transition-colors"
+              aria-label="Toggle menu"
             >
-              <i className={`${isSidebarOpen ? 'ri-menu-fold-line' : 'ri-menu-unfold-line'} text-xl`}></i>
+              <i className={`${isSidebarOpen ? 'ri-menu-fold-line' : 'ri-menu-unfold-line'} text-xl`} />
             </button>
 
-            <div className="flex items-center space-x-2 lg:space-x-4">
-              <button className="relative w-10 h-10 flex items-center justify-center text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer">
-                <i className="ri-notification-3-line text-xl"></i>
-                <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-              </button>
-
+            <div className="flex items-center gap-2">
               <div className="relative user-menu-container">
                 <button
                   onClick={() => setShowUserMenu(!showUserMenu)}
-                  className="flex items-center space-x-2 lg:space-x-3 px-2 lg:px-3 py-2 hover:bg-gray-100 rounded-lg transition-colors cursor-pointer"
+                  className="flex items-center gap-2 lg:gap-3 px-2 py-1.5 hover:bg-brand-burgundy/[0.04] transition-colors"
                 >
-                  <div className="w-8 h-8 lg:w-9 lg:h-9 flex items-center justify-center bg-blue-100 text-blue-700 rounded-full font-semibold">
+                  <div className="w-8 h-8 flex items-center justify-center bg-brand-burgundy text-brand-cream text-[11px] font-medium tracking-wide">
                     {user?.email?.charAt(0).toUpperCase() || 'A'}
                   </div>
                   <div className="text-left hidden md:block">
-                    <p className="text-sm font-semibold text-gray-900 capitalize">{userRole || 'Admin'}</p>
-                    <p className="text-xs text-gray-500 max-w-[100px] truncate">{user?.email}</p>
+                    <p className="text-[11px] uppercase tracking-[0.16em] text-brand-burgundy font-medium">
+                      {userRole || 'Admin'}
+                    </p>
+                    <p className="text-[11px] text-brand-mocha/60 max-w-[140px] truncate">{user?.email}</p>
                   </div>
-                  <i className="ri-arrow-down-s-line text-gray-600"></i>
+                  <i className="ri-arrow-down-s-line text-brand-burgundy/50" />
                 </button>
 
                 {showUserMenu && (
-                  <div className="absolute right-0 mt-2 w-56 bg-white border border-gray-200 rounded-xl shadow-lg overflow-hidden z-20">
+                  <div className="absolute right-0 mt-2 w-52 bg-brand-ivory border border-brand-burgundy/10 overflow-hidden z-20">
                     <button
                       onClick={handleLogout}
-                      className="w-full flex items-center space-x-3 px-4 py-3 hover:bg-gray-50 transition-colors border-t border-gray-200 text-left cursor-pointer"
+                      className="w-full flex items-center gap-3 px-4 py-3 hover:bg-brand-burgundy/[0.04] transition-colors text-left"
                     >
-                      <i className="ri-logout-box-line text-red-600 w-5 h-5 flex items-center justify-center"></i>
-                      <span className="text-red-600">Logout</span>
+                      <i className="ri-logout-box-line text-brand-burgundy w-5 h-5 flex items-center justify-center" />
+                      <span className="text-[11px] uppercase tracking-[0.16em] text-brand-burgundy">Logout</span>
                     </button>
                   </div>
                 )}
@@ -355,9 +259,7 @@ export default function AdminLayout({
           </div>
         </header>
 
-        <main className="p-4 lg:p-6">
-          {children}
-        </main>
+        <main className="p-4 lg:p-8">{children}</main>
       </div>
     </div>
   );
