@@ -29,10 +29,10 @@ export default function Home() {
         <div className="absolute inset-0 hidden md:block">
           <HeroSlider desktopOnly />
         </div>
-        {/* Lavender mist overlay — 30% */}
+        {/* Lavender mist overlay — 15% */}
         <div
           className="absolute inset-0 z-[1] pointer-events-none"
-          style={{ backgroundColor: 'rgba(229, 230, 239, 0.3)' }}
+          style={{ backgroundColor: 'rgba(229, 230, 239, 0.15)' }}
           aria-hidden
         />
         <div className="relative z-10 flex min-h-[100svh] flex-col items-start px-6 pt-[max(5rem,10svh)] pb-[max(6.5rem,env(safe-area-inset-bottom))] text-left sm:px-8 md:justify-center md:px-12 md:pt-24 md:pb-16 lg:px-16 xl:px-24">
