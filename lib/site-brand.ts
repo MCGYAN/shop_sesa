@@ -43,15 +43,40 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 }
 
 export const OG_IMAGE_PATH = '/og-image.png';
-export const HERO_IMAGE_VERSION = '18';
-export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.png?v=${HERO_IMAGE_VERSION}`;
+export const HERO_IMAGE_VERSION = '19';
+export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`;
 
-/** Desktop 16:9; mobile true 9:16 with light open space for on-image type. */
+/** Desktop landscape + mobile 9:16 crops. Slider interval: 2s (HeroSlider). */
 export const HERO_SLIDES = [
   {
-    desktop: `/hero-slide-1-desktop.png?v=${HERO_IMAGE_VERSION}`,
+    desktop: `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
     mobile: `/hero-slide-1-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
     alt: 'SESA campaign — friends in coordinated beige athleisure',
+  },
+  {
+    desktop: `/hero-slide-2-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobile: `/hero-slide-2-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'SESA campaign — striped styles and shopping bags',
+  },
+  {
+    desktop: `/hero-slide-3-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobile: `/hero-slide-3-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'SESA campaign — presenting the SESA shopping bag',
+  },
+  {
+    desktop: `/hero-slide-4-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobile: `/hero-slide-4-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'SESA campaign — stillness with the SESA bag',
+  },
+  {
+    desktop: `/hero-slide-5-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobile: `/hero-slide-5-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'SESA campaign — polished beige athleisure group',
+  },
+  {
+    desktop: `/hero-slide-6-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
+    mobile: `/hero-slide-6-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
+    alt: 'SESA campaign — smiling with SESA shopping bag',
   },
 ] as const;
 
