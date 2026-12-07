@@ -43,24 +43,23 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 }
 
 export const OG_IMAGE_PATH = '/og-image.png';
-export const HERO_IMAGE_VERSION = '23';
+export const HERO_IMAGE_VERSION = '24';
 export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`;
 
 /**
- * Desktop: landscape campaign frames.
- * Mobile: dedicated portrait campaign frames.
- * Slider interval: 2s (HeroSlider).
+ * Desktop landscape + matching mobile portrait frames.
+ * Mobile order mirrors desktop sequence. Slider: 2s.
  */
 export const HERO_SLIDES = [
   {
     desktop: `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
     mobile: `/hero-slide-1-mobile.webp?v=${HERO_IMAGE_VERSION}`,
-    alt: 'SESA campaign — three friends in beige athleisure',
+    alt: 'SESA campaign — friends in coordinated beige athleisure',
   },
   {
     desktop: `/hero-slide-2-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
     mobile: `/hero-slide-2-mobile.webp?v=${HERO_IMAGE_VERSION}`,
-    alt: 'SESA campaign — smiling with SESA shopping bag',
+    alt: 'SESA campaign — striped styles and shopping bags',
   },
   {
     desktop: `/hero-slide-3-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
@@ -70,17 +69,17 @@ export const HERO_SLIDES = [
   {
     desktop: `/hero-slide-4-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
     mobile: `/hero-slide-4-mobile.webp?v=${HERO_IMAGE_VERSION}`,
-    alt: 'SESA campaign — coordinated athleisure group',
+    alt: 'SESA campaign — stillness with the SESA bag',
   },
   {
     desktop: `/hero-slide-5-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
     mobile: `/hero-slide-5-mobile.webp?v=${HERO_IMAGE_VERSION}`,
-    alt: 'SESA campaign — stillness with the SESA bag',
+    alt: 'SESA campaign — polished beige athleisure group',
   },
   {
     desktop: `/hero-slide-6-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
     mobile: `/hero-slide-6-mobile.webp?v=${HERO_IMAGE_VERSION}`,
-    alt: 'SESA campaign — striped styles and shopping bags',
+    alt: 'SESA campaign — smiling with SESA shopping bag',
   },
 ] as const;
 
