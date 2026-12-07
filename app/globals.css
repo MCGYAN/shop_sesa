@@ -180,6 +180,36 @@
   animation: pulseGlow 2s ease-in-out infinite;
 }
 
+/* Soft luxury breathe — footer install affordance */
+@keyframes sesaBreathe {
+  0%,
+  100% {
+    color: rgba(130, 122, 136, 0.5);
+    text-shadow: 0 0 0 rgba(200, 164, 93, 0);
+    opacity: 0.72;
+  }
+
+  50% {
+    color: rgba(100, 34, 56, 0.92);
+    text-shadow:
+      0 0 12px rgba(200, 164, 93, 0.35),
+      0 0 28px rgba(100, 34, 56, 0.12);
+    opacity: 1;
+  }
+}
+
+.sesa-breathe {
+  animation: sesaBreathe 3.6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sesa-breathe {
+    animation: none;
+    color: rgba(100, 34, 56, 0.7);
+    opacity: 1;
+  }
+}
+
 /* Staggered delays for lists */
 .animate-delay-100 {
   animation-delay: 100ms;
