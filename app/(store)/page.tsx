@@ -35,8 +35,8 @@ export default function Home() {
           style={{ backgroundColor: 'rgba(229, 230, 239, 0.15)' }}
           aria-hidden
         />
-        <div className="relative z-10 flex min-h-[100svh] flex-col items-start px-6 pt-[max(4.5rem,7svh)] pb-[max(6.5rem,env(safe-area-inset-bottom))] text-left sm:px-8 md:justify-center md:px-12 md:pt-24 md:pb-16 lg:px-16 xl:px-24">
-          <AnimatedSection className="max-w-[16.5rem] sm:max-w-md md:max-w-lg lg:max-w-xl md:mt-0 mt-[0.5rem]">
+        <div className="relative z-10 flex min-h-[100svh] flex-col items-start px-6 pt-[max(4.25rem,5.5svh)] pb-[max(6.5rem,env(safe-area-inset-bottom))] text-left sm:px-8 md:justify-center md:px-12 md:pt-24 md:pb-16 lg:px-16 xl:px-24">
+          <AnimatedSection className="max-w-[16.5rem] sm:max-w-md md:max-w-lg lg:max-w-xl">
             <p className="font-serif text-[clamp(2.55rem,11vw,6.5rem)] text-brand-burgundy leading-[0.88] tracking-[0.06em] mb-2 md:mb-3">
               {SITE_NAME}
             </p>
