@@ -279,18 +279,18 @@ export default function AdminDashboard() {
               <AreaChart data={chartData} margin={{ top: 10, right: 10, left: 0, bottom: 0 }}>
                 <defs>
                   <linearGradient id="colorRevenue" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#642238" stopOpacity={0.18} />
-                    <stop offset="95%" stopColor="#642238" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#742B45" stopOpacity={0.18} />
+                    <stop offset="95%" stopColor="#742B45" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#DADBE6" />
                 <XAxis dataKey="date" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#827A88' }} dy={10} />
                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#827A88' }} tickFormatter={(value) => `GH₵${value}`} />
                 <Tooltip
-                  contentStyle={{ backgroundColor: '#F2F2F7', border: '1px solid rgba(100,34,56,0.12)', borderRadius: 0 }}
+                  contentStyle={{ backgroundColor: '#F2F2F7', border: '1px solid rgba(116, 43, 69,0.12)', borderRadius: 0 }}
                   formatter={(value) => [`GH₵${(value as number)?.toFixed(2) ?? '0.00'}`, 'Revenue']}
                 />
-                <Area type="monotone" dataKey="revenue" stroke="#642238" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
+                <Area type="monotone" dataKey="revenue" stroke="#742B45" strokeWidth={2} fillOpacity={1} fill="url(#colorRevenue)" />
               </AreaChart>
             </ResponsiveContainer>
           </div>

@@ -61,7 +61,7 @@ export default function MockProductCard({
           {category}
         </p>
         <Link href={productHref} className="block">
-          <h3 className="font-serif text-[15px] md:text-lg leading-snug text-brand-burgundy mb-1 transition-colors duration-300 line-clamp-2 group-hover:text-[#4a1828]">
+          <h3 className="font-serif text-[15px] md:text-lg leading-snug text-brand-burgundy mb-1 transition-colors duration-300 line-clamp-2 group-hover:text-[#5A2135]">
             {name}
           </h3>
         </Link>

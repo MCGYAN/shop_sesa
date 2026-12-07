@@ -18,13 +18,13 @@ export default function OpenGraphImage() {
           flexDirection: 'column',
           alignItems: 'center',
           justifyContent: 'center',
-          background: 'linear-gradient(140deg, #E5E6EF 0%, #DADBE6 45%, #642238 100%)',
+          background: 'linear-gradient(140deg, #E5E6EF 0%, #DADBE6 45%, #742B45 100%)',
           color: '#2C1F24',
           fontFamily: 'Georgia, serif',
         }}
       >
         <div style={{ fontSize: 72, fontWeight: 600, letterSpacing: '0.08em' }}>{SITE_NAME}</div>
-        <div style={{ fontSize: 36, marginTop: 18, fontStyle: 'italic', color: '#642238' }}>
+        <div style={{ fontSize: 36, marginTop: 18, fontStyle: 'italic', color: '#742B45' }}>
           {SITE_TAGLINE}
         </div>
         <div style={{ fontSize: 22, marginTop: 14, color: '#827A88' }}>{SITE_HERO_TAGLINE}</div>
