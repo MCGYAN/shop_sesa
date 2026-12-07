@@ -92,7 +92,7 @@ const defaultSettings: SiteSettings = {
     social_tiktok: SOCIAL_TIKTOK,
     social_snapchat: SOCIAL_SNAPCHAT,
     social_youtube: '',
-    primary_color: '#742B45',
+    primary_color: '#8F3048',
     secondary_color: '#C8A45D',
     currency: 'GHS',
     currency_symbol: 'GH₵',

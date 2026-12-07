@@ -136,7 +136,7 @@ export default function AdminLoginPage() {
             <button
               type="submit"
               disabled={isLoading || verifying}
-              className="w-full mt-4 inline-flex items-center justify-center px-8 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-[#5A2135] disabled:opacity-60"
+              className="w-full mt-4 inline-flex items-center justify-center px-8 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors hover:bg-[#6E2538] disabled:opacity-60"
             >
               {isLoading || verifying ? 'Signing in…' : 'Sign in'}
             </button>

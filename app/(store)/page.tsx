@@ -56,7 +56,7 @@ export default function Home() {
             {/* Desktop CTA stays with copy */}
             <Link
               href="/shop"
-              className="mt-10 hidden md:inline-flex items-center justify-center px-10 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 hover:bg-[#5A2135]"
+              className="mt-10 hidden md:inline-flex items-center justify-center px-10 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 hover:bg-[#6E2538]"
             >
               Shop Now
             </Link>
@@ -66,7 +66,7 @@ export default function Home() {
           <div className="mt-auto w-full max-w-[16.5rem] sm:max-w-md md:hidden">
             <Link
               href="/shop"
-              className="inline-flex w-full items-center justify-center px-10 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 hover:bg-[#5A2135]"
+              className="inline-flex w-full items-center justify-center px-10 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 hover:bg-[#6E2538]"
             >
               Shop Now
             </Link>

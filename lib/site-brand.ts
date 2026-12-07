@@ -180,11 +180,11 @@ export const DELIVERY_NOTES = [
 ] as const;
 
 /** PWA / browser theme. Keep in sync with brand.DEFAULT in tailwind.config.js. */
-export const THEME_COLOR = '#742B45';
+export const THEME_COLOR = '#8F3048';
 export const THEME_SURFACE = '#E5E6EF';
 
 export const BRAND_COLORS = {
-  burgundy: '#742B45',
+  burgundy: '#8F3048',
   gold: '#C8A45D',
   ivory: '#E5E6EF', // lavender mist
   cocoa: '#827A88', // soft charcoal-mauve
