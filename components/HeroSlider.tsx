@@ -24,7 +24,8 @@ export default function HeroSlider({ mobileOnly = false, desktopOnly = false }: 
   return (
     <div className="absolute inset-0 overflow-hidden bg-brand-cream" aria-hidden>
       {HERO_SLIDES.map((slide, i) => {
-        const src = desktopOnly ? slide.desktop : slide.mobile;
+        // Always use the full landscape frame so nothing important is cropped.
+        const src = slide.desktop;
         return (
           // eslint-disable-next-line @next/next/no-img-element
           <img
@@ -33,9 +34,9 @@ export default function HeroSlider({ mobileOnly = false, desktopOnly = false }: 
             alt={slide.alt}
             decoding="async"
             fetchPriority={i === 0 ? 'high' : 'low'}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
-              desktopOnly ? 'object-[68%_center]' : 'object-[70%_center]'
-            } ${i === index ? 'opacity-100' : 'opacity-0'}`}
+            className={`absolute inset-0 h-full w-full object-contain object-center transition-opacity duration-500 ease-out ${
+              i === index ? 'opacity-100' : 'opacity-0'
+            }`}
           />
         );
       })}

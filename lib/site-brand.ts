@@ -43,7 +43,7 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 }
 
 export const OG_IMAGE_PATH = '/og-image.png';
-export const HERO_IMAGE_VERSION = '19';
+export const HERO_IMAGE_VERSION = '20';
 export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`;
 
 /** Desktop landscape + mobile 9:16 crops. Slider interval: 2s (HeroSlider). */
