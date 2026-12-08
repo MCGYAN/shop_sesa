@@ -133,16 +133,6 @@ export default function Footer() {
               <p className="font-medium text-brand-burgundy">{siteName}</p>
               <p>{contactAddress}</p>
               <p>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-brand-burgundy transition-colors"
-                >
-                  WhatsApp {CONTACT_PHONE_DISPLAY}
-                </a>
-              </p>
-              <p>
                 <a href={`mailto:${contactEmail}`} className="hover:text-brand-burgundy transition-colors">
                   {contactEmail}
                 </a>
