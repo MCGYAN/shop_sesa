@@ -31,7 +31,7 @@ export default function NewsletterSection() {
       </h3>
       <div className="sesa-gold-rule mb-5" />
       <p className="text-brand-plum/55 text-sm md:text-base mb-8 max-w-md mx-auto leading-relaxed font-light">
-        New drops and notes from the journey — first for the SESA circle.
+        New drops and notes from the journey, first for the SESA circle.
       </p>
       <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-2 max-w-md mx-auto">
         <input
