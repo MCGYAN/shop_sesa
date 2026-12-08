@@ -55,26 +55,13 @@ export default function AboutPage() {
               </div>
             </div>
 
-            <div className="relative mt-4 lg:mt-0">
+            <div className="mt-4 lg:mt-0">
               <div className="aspect-[4/3] overflow-hidden relative bg-brand-burgundy border border-brand-burgundy/20">
                 <img
                   src={LOGO_PATH}
                   alt={siteName}
                   className="w-full h-full object-contain p-8 md:p-12"
                 />
-              </div>
-              <div className="absolute -bottom-5 left-4 right-4 sm:right-auto sm:-left-5 bg-brand-cream/95 backdrop-blur-sm p-5 border border-brand-burgundy/15 z-10">
-                <div className="flex items-center gap-4">
-                  <div className="w-10 h-10 sm:w-12 sm:h-12 border border-brand-burgundy/25 flex items-center justify-center text-brand-burgundy">
-                    <i className="ri-map-pin-line text-xl sm:text-2xl" />
-                  </div>
-                  <div>
-                    <p className="font-serif italic text-brand-burgundy text-sm sm:text-base">
-                      {SITE_TAGLINE}
-                    </p>
-                    <p className="text-xs sm:text-sm text-brand-plum/55">{BUSINESS_ADDRESS}</p>
-                  </div>
-                </div>
               </div>
             </div>
           </div>
