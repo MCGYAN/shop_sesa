@@ -2,7 +2,7 @@
 
 import {
   SITE_NAME,
-  SITE_TAGLINE,
+  SITE_SUPPORTING_LINE,
   LOGO_PATH,
   BUSINESS_ADDRESS,
   ABOUT_HEADLINE,
@@ -25,7 +25,7 @@ export default function AboutPage() {
 
   return (
     <div className="min-h-screen bg-brand-cream">
-      <PageHero eyebrow="Our Story" title={`About ${SITE_NAME}`} subtitle={SITE_TAGLINE} />
+      <PageHero eyebrow="Our Story" title={`About ${SITE_NAME}`} subtitle={SITE_SUPPORTING_LINE} />
 
       <section className="py-16 md:py-20 overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

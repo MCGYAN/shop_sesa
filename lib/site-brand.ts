@@ -2,18 +2,18 @@
  * SESA brand identity & site copy
  * Concept: Editorial lifestyle fashion
  * Meaning: Sesa (Twi) — change. Freedom to become.
- * Primary tagline: For Every Version of You.
- * Supporting feel: Effortlessly You. (product / everyday voice)
+ * Primary tagline: Effortlessly You.
+ * Campaign / About supporting line: For Every Version of You.
  */
 
 export const SITE_NAME = 'SESA';
 export const SITE_SHORT_NAME = 'SESA';
 export const SITE_DESCRIPTION =
   'SESA is a fashion and lifestyle brand for women free to grow, change, and dress for every version of themselves.';
-/** Primary brand line — philosophy */
-export const SITE_TAGLINE = 'For Every Version of You.';
-/** Supporting product feel — soft, everyday */
-export const SITE_SUPPORTING_LINE = 'Effortlessly You.';
+/** Primary brand tagline */
+export const SITE_TAGLINE = 'Effortlessly You.';
+/** Campaign / About supporting line */
+export const SITE_SUPPORTING_LINE = 'For Every Version of You.';
 export const SITE_HERO_TAGLINE = 'Clothes for living, moving and becoming.';
 export const SITE_LOCATION_TAGLINE = 'Ghana';
 

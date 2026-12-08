@@ -65,7 +65,7 @@ export function buildPageMetadata({
 export const pageSeoTemplates = {
   home: () =>
     buildPageMetadata({
-      title: `${SITE_NAME} | For Every Version of You`,
+      title: `${SITE_NAME} | Effortlessly You`,
       description: SITE_DESCRIPTION,
       path: '/',
     }),
