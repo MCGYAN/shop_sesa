@@ -21,29 +21,6 @@ export default function AboutPage() {
 
   const siteName = getSetting('site_name') || SITE_NAME;
 
-  const values = [
-    {
-      icon: 'ri-heart-line',
-      title: 'Confidence',
-      description: 'I look good. I feel good. I don’t need to try too hard.',
-    },
-    {
-      icon: 'ri-leaf-line',
-      title: 'Ease',
-      description: 'Comfortable without compromising how you look.',
-    },
-    {
-      icon: 'ri-sparkling-line',
-      title: 'Femininity',
-      description: 'Soft, beautiful and confident at the same time.',
-    },
-    {
-      icon: 'ri-flight-takeoff-line',
-      title: 'Freedom',
-      description: 'Move through your day without overthinking what you wear.',
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-brand-cream">
       <PageHero eyebrow="Our Story" title={`About ${SITE_NAME}`} subtitle={SITE_TAGLINE} />
@@ -131,35 +108,6 @@ export default function AboutPage() {
               Soft sets for home that still feel polished, because looking good should feel
               effortless, even on slow mornings.
             </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-brand-latte/30 py-16 md:py-24 border-y border-brand-burgundy/10">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-12 md:mb-16">
-            <h2 className="boutique-section-title mb-4">The feelings SESA owns</h2>
-            <p className="text-brand-plum/60 max-w-2xl mx-auto font-light">
-              Confidence first, supported by beauty, ease and freedom.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
-            {values.map((value) => (
-              <div
-                key={value.title}
-                className="bg-brand-cream/80 p-6 sm:p-8 border border-brand-burgundy/10"
-              >
-                <div className="w-12 h-12 border border-brand-burgundy/20 flex items-center justify-center mb-5 text-brand-burgundy">
-                  <i className={`${value.icon} text-xl`} />
-                </div>
-                <h3 className="font-serif text-lg sm:text-xl text-brand-plum italic mb-2">
-                  {value.title}
-                </h3>
-                <p className="text-sm text-brand-plum/60 leading-relaxed font-light">
-                  {value.description}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </section>
