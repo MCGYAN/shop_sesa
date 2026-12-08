@@ -10,8 +10,6 @@ import {
   LOGO_PATH,
   SHOP_CATEGORIES,
   WHATSAPP_URL,
-  CONTACT_PHONE,
-  CONTACT_PHONE_DISPLAY,
 } from '@/lib/site-brand';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
