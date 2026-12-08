@@ -39,11 +39,18 @@ export default function AdminLoginPage() {
       if (data.session) {
         const { data: profile } = await supabase
           .from('profiles')
-          .select('role')
+          .select('role, admin_permissions')
           .eq('id', data.session.user.id)
           .single();
 
-        if (!profile || profile.role !== 'admin') {
+        const perms = Array.isArray(profile?.admin_permissions)
+          ? profile.admin_permissions
+          : [];
+        const allowed =
+          profile?.role === 'admin' ||
+          (profile?.role === 'staff' && perms.length > 0);
+
+        if (!profile || !allowed) {
           await supabase.auth.signOut();
           throw new Error('This account does not have admin access.');
         }

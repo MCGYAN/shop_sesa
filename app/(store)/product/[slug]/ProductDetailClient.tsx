@@ -11,6 +11,7 @@ import {
   mockProductToDetail,
 } from '@/lib/mock-catalog';
 import { WHATSAPP_URL, SIZE_GUIDE, DELIVERY_NOTES } from '@/lib/site-brand';
+import type { ProductAvailability } from '@/lib/site-brand';
 import { cachedQuery } from '@/lib/query-cache';
 import ProductCard from '@/components/ProductCard';
 import ProductReviews from '@/components/ProductReviews';
@@ -46,6 +47,9 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
   const [activeTab, setActiveTab] = useState('description');
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [relatedProducts, setRelatedProducts] = useState<any[]>([]);
+  const [waitlistForm, setWaitlistForm] = useState({ name: '', email: '', phone: '' });
+  const [waitlistStatus, setWaitlistStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
+  const [waitlistMessage, setWaitlistMessage] = useState('');
 
   const { addToCart } = useCart();
   const renderNameWithPlainAmpersand = (text: string) =>
@@ -140,7 +144,12 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
           features: ['Premium Quality', 'Authentic Design'],
           featured: ['Premium Quality', 'Authentic Design'],
           care: 'Handle with care.',
-          preorderShipping: productData.metadata?.preorder_shipping || null
+          preorderShipping: productData.metadata?.preorder_shipping || null,
+          availability: (productData.metadata?.availability === 'preorder' ||
+            productData.metadata?.availability === 'waitlist'
+              ? productData.metadata.availability
+              : 'instock') as ProductAvailability,
+          launchDate: productData.metadata?.launch_date || null,
         };
 
         setProduct(transformedProduct);
@@ -248,6 +257,40 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
     handleAddToCart();
     window.location.href = '/checkout';
   };
+
+  const handleWaitlistSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!product) return;
+    setWaitlistStatus('loading');
+    setWaitlistMessage('');
+    try {
+      const res = await fetch('/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          productId: product.id,
+          name: waitlistForm.name,
+          email: waitlistForm.email,
+          phone: waitlistForm.phone,
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Could not join waitlist');
+      setWaitlistStatus('done');
+      setWaitlistMessage(
+        data.alreadyJoined
+          ? 'You are already on this waitlist.'
+          : 'You are on the list. We will email you when this piece is ready.'
+      );
+    } catch (err: any) {
+      setWaitlistStatus('error');
+      setWaitlistMessage(err.message || 'Something went wrong.');
+    }
+  };
+
+  const availability: ProductAvailability = product?.availability || 'instock';
+  const isWaitlistOnly = availability === 'waitlist';
+  const isPreorder = availability === 'preorder';
 
   if (loading) {
     return (
@@ -646,6 +689,76 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   return null;
                 })()}
 
+                {(isPreorder || isWaitlistOnly) && (
+                  <div className="mb-6 border border-brand-burgundy/15 bg-brand-latte/30 px-4 py-3">
+                    <p className="text-[10px] uppercase tracking-[0.2em] text-brand-gold mb-1">
+                      {isWaitlistOnly ? 'Waitlist' : 'Pre-order'}
+                    </p>
+                    <p className="text-sm text-brand-plum/70 font-light">
+                      {isWaitlistOnly
+                        ? 'This piece is not for sale yet. Join the waitlist and we will notify you.'
+                        : product.preorderShipping || 'Ships in 2–3 weeks after payment confirmation.'}
+                    </p>
+                    {product.launchDate && (
+                      <p className="text-xs text-brand-plum/45 mt-1">
+                        Expected {new Date(product.launchDate).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+                      </p>
+                    )}
+                  </div>
+                )}
+
+                {isWaitlistOnly ? (
+                  <div className="mb-8 border border-brand-burgundy/15 p-5 bg-white/40">
+                    <h3 className="font-serif italic text-xl text-brand-burgundy mb-2 font-light">
+                      Join the waitlist
+                    </h3>
+                    <p className="text-sm text-brand-plum/55 font-light mb-5">
+                      Leave your details. This is not an order.
+                    </p>
+                    {waitlistStatus === 'done' ? (
+                      <p className="text-sm text-brand-plum border border-brand-burgundy/15 bg-brand-latte/40 px-4 py-3">
+                        {waitlistMessage}
+                      </p>
+                    ) : (
+                      <form onSubmit={handleWaitlistSubmit} className="space-y-3">
+                        <input
+                          type="text"
+                          required
+                          placeholder="Your name"
+                          value={waitlistForm.name}
+                          onChange={(e) => setWaitlistForm({ ...waitlistForm, name: e.target.value })}
+                          className="boutique-input border border-brand-burgundy/15"
+                        />
+                        <input
+                          type="email"
+                          required
+                          placeholder="Email"
+                          value={waitlistForm.email}
+                          onChange={(e) => setWaitlistForm({ ...waitlistForm, email: e.target.value })}
+                          className="boutique-input border border-brand-burgundy/15"
+                        />
+                        <input
+                          type="tel"
+                          placeholder="Phone (optional)"
+                          value={waitlistForm.phone}
+                          onChange={(e) => setWaitlistForm({ ...waitlistForm, phone: e.target.value })}
+                          className="boutique-input border border-brand-burgundy/15"
+                        />
+                        {waitlistStatus === 'error' && (
+                          <p className="text-sm text-brand-burgundy">{waitlistMessage}</p>
+                        )}
+                        <button
+                          type="submit"
+                          disabled={waitlistStatus === 'loading'}
+                          className="boutique-btn-primary w-full disabled:opacity-50"
+                        >
+                          {waitlistStatus === 'loading' ? 'Joining…' : 'Notify me'}
+                        </button>
+                      </form>
+                    )}
+                  </div>
+                ) : (
+                  <>
                 <div className="mb-8">
                   <label className="block font-semibold text-brand-black mb-3">Quantity</label>
                   <div className="flex items-center space-x-4">
@@ -653,23 +766,23 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                       <button
                         onClick={() => setQuantity(Math.max(product.moq || 1, quantity - 1))}
                         className="w-12 h-12 flex items-center justify-center text-brand-brown hover:bg-white transition-colors cursor-pointer"
-                        disabled={activeStock === 0 || quantity <= (product.moq || 1)}
+                        disabled={(!isPreorder && activeStock === 0) || quantity <= (product.moq || 1)}
                       >
                         <i className="ri-subtract-line text-xl"></i>
                       </button>
                       <input
                         type="number"
                         value={quantity}
-                        onChange={(e) => setQuantity(Math.max(product.moq || 1, Math.min(activeStock, parseInt(e.target.value) || (product.moq || 1))))}
+                        onChange={(e) => setQuantity(Math.max(product.moq || 1, Math.min(isPreorder ? 99 : activeStock, parseInt(e.target.value) || (product.moq || 1))))}
                         className="w-16 h-12 text-center border-x border-brand-gold/35 bg-transparent focus:outline-none text-lg font-semibold text-brand-black"
                         min={product.moq || 1}
-                        max={activeStock}
-                        disabled={activeStock === 0}
+                        max={isPreorder ? 99 : activeStock}
+                        disabled={!isPreorder && activeStock === 0}
                       />
                       <button
-                        onClick={() => setQuantity(Math.min(activeStock, quantity + 1))}
+                        onClick={() => setQuantity(Math.min(isPreorder ? 99 : activeStock, quantity + 1))}
                         className="w-12 h-12 flex items-center justify-center text-brand-brown hover:bg-white transition-colors cursor-pointer"
-                        disabled={activeStock === 0}
+                        disabled={!isPreorder && activeStock === 0}
                       >
                         <i className="ri-add-line text-xl"></i>
                       </button>
@@ -681,22 +794,27 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                           Min. order: {product.moq} units
                         </span>
                       )}
-                      {activeStock > 10 && (
+                      {!isPreorder && activeStock > 10 && (
                         <span className="text-brand-brown font-medium text-sm">
                           <i className="ri-checkbox-circle-line mr-1 text-brand-gold"></i>
                           {activeStock} in stock
                         </span>
                       )}
-                      {activeStock > 0 && activeStock <= 10 && (
+                      {!isPreorder && activeStock > 0 && activeStock <= 10 && (
                         <span className="text-amber-600 font-medium text-sm">
                           <i className="ri-error-warning-line mr-1"></i>
                           Only {activeStock} left in stock
                         </span>
                       )}
-                      {activeStock === 0 && (
+                      {!isPreorder && activeStock === 0 && (
                         <span className="text-red-600 font-medium">
                           <i className="ri-close-circle-line mr-1"></i>
                           Out of Stock
+                        </span>
+                      )}
+                      {isPreorder && (
+                        <span className="text-brand-burgundy font-medium text-sm">
+                          Pre-order — pay now, ships later
                         </span>
                       )}
                     </div>
@@ -706,13 +824,13 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 <div className="flex flex-col sm:flex-row gap-3 mb-4">
                   <button
                     disabled={
-                      activeStock === 0 ||
+                      (!isPreorder && activeStock === 0) ||
                       needsVariantSelection ||
                       needsColorSelection ||
                       (!hasVariants && product.sizes?.length > 0 && !selectedSize)
                     }
                     className={`flex-1 boutique-btn-primary !py-4 w-full sm:w-auto ${
-                      activeStock === 0 ||
+                      (!isPreorder && activeStock === 0) ||
                       needsVariantSelection ||
                       needsColorSelection ||
                       (!hasVariants && product.sizes?.length > 0 && !selectedSize)
@@ -723,7 +841,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                   >
                     <i className="ri-shopping-bag-3-line text-lg"></i>
                     <span>
-                      {activeStock === 0
+                      {!isPreorder && activeStock === 0
                         ? 'Out of stock'
                         : needsColorSelection
                           ? 'Select a colour'
@@ -731,15 +849,19 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                             ? 'Select a size'
                             : !hasVariants && product.sizes?.length > 0 && !selectedSize
                               ? 'Select a size'
-                              : 'Add to bag'}
+                              : isPreorder
+                                ? 'Pre-order'
+                                : 'Add to bag'}
                     </span>
                   </button>
-                  {activeStock > 0 && !needsVariantSelection && !needsColorSelection && (
+                  {(isPreorder || activeStock > 0) && !needsVariantSelection && !needsColorSelection && (
                     <button onClick={handleBuyNow} className="sm:w-auto boutique-btn-secondary !py-4">
-                      Buy now
+                      {isPreorder ? 'Pre-order now' : 'Buy now'}
                     </button>
                   )}
                 </div>
+                  </>
+                )}
 
                 <a
                   href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Hi SESA, I'm interested in ${product.name}`)}`}

@@ -26,7 +26,11 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
     const [description, setDescription] = useState(initialData?.description || '');
     const [status, setStatus] = useState(initialData?.status || 'Active');
     const [featured, setFeatured] = useState(initialData?.featured || false);
+    const [availability, setAvailability] = useState<'instock' | 'preorder' | 'waitlist'>(
+        initialData?.metadata?.availability || 'instock'
+    );
     const [preorderShipping, setPreorderShipping] = useState(initialData?.metadata?.preorder_shipping || '');
+    const [launchDate, setLaunchDate] = useState(initialData?.metadata?.launch_date || '');
     const [activeTab, setActiveTab] = useState('general');
 
     // Auto-generate SKU function
@@ -296,7 +300,11 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                 tags: (keywords as string).split(',').map((k: string) => k.trim()).filter(Boolean),
                 metadata: {
                     low_stock_threshold: parseInt(lowStockThreshold) || 5,
-                    preorder_shipping: preorderShipping.trim() || null
+                    availability,
+                    preorder_shipping:
+                        availability === 'preorder' ? (preorderShipping.trim() || 'Ships in 2–3 weeks') : null,
+                    launch_date: availability !== 'instock' && launchDate ? launchDate : null,
+                    preorder_payment: availability === 'preorder' ? 'full' : null,
                 }
             };
 
@@ -531,17 +539,65 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
 
                             <div>
                                 <label className="block text-sm font-semibold text-brand-burgundy mb-2">
-                                    Pre-order / Estimated Shipping
+                                    Availability
                                 </label>
-                                <input
-                                    type="text"
-                                    value={preorderShipping}
-                                    onChange={(e) => setPreorderShipping(e.target.value)}
-                                    placeholder="e.g., Ships in 14 days, Available March 15"
-                                    className="w-full px-4 py-3 border border-brand-burgundy/10 rounded-xl focus:outline-none focus:border-brand-burgundy/40 focus:border-transparent transition-all"
-                                />
-                                <p className="text-xs text-brand-burgundy/45 mt-1">Leave empty if product ships immediately. Otherwise, enter estimated shipping time.</p>
+                                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    {[
+                                        { id: 'instock', label: 'In stock', hint: 'Buy now' },
+                                        { id: 'preorder', label: 'Pre-order', hint: 'Pay now, ships later' },
+                                        { id: 'waitlist', label: 'Waitlist', hint: 'Notify me' },
+                                    ].map((opt) => (
+                                        <button
+                                            key={opt.id}
+                                            type="button"
+                                            onClick={() => setAvailability(opt.id as typeof availability)}
+                                            className={`text-left px-4 py-3 border transition-colors ${
+                                                availability === opt.id
+                                                    ? 'border-brand-burgundy bg-brand-latte/40 text-brand-burgundy'
+                                                    : 'border-brand-burgundy/15 text-brand-plum/70 hover:border-brand-burgundy/30'
+                                            }`}
+                                        >
+                                            <span className="block text-sm font-medium">{opt.label}</span>
+                                            <span className="block text-[11px] opacity-70 mt-0.5">{opt.hint}</span>
+                                        </button>
+                                    ))}
+                                </div>
                             </div>
+
+                            {availability === 'preorder' && (
+                                <div>
+                                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
+                                        Ship estimate
+                                    </label>
+                                    <input
+                                        type="text"
+                                        value={preorderShipping}
+                                        onChange={(e) => setPreorderShipping(e.target.value)}
+                                        placeholder="e.g., Ships in 2–3 weeks"
+                                        className="w-full px-4 py-3 border border-brand-burgundy/10 rounded-xl focus:outline-none focus:border-brand-burgundy/40 transition-all"
+                                    />
+                                    <p className="text-xs text-brand-burgundy/45 mt-1">
+                                        Customers pay in full now. Show when it ships.
+                                    </p>
+                                </div>
+                            )}
+
+                            {availability !== 'instock' && (
+                                <div>
+                                    <label className="block text-sm font-semibold text-brand-burgundy mb-2">
+                                        Launch / remind date (optional)
+                                    </label>
+                                    <input
+                                        type="date"
+                                        value={launchDate}
+                                        onChange={(e) => setLaunchDate(e.target.value)}
+                                        className="w-full px-4 py-3 border border-brand-burgundy/10 rounded-xl focus:outline-none focus:border-brand-burgundy/40 transition-all"
+                                    />
+                                    <p className="text-xs text-brand-burgundy/45 mt-1">
+                                        Used for waitlist notify timing. You can change it if delayed.
+                                    </p>
+                                </div>
+                            )}
                         </div>
                     )}
 

@@ -1,15 +1,22 @@
 import { Resend } from 'resend';
 import { supabase } from '@/lib/supabase';
 import { escapeHtml } from '@/lib/sanitize';
+import {
+    MOMO_NETWORK,
+    MOMO_NUMBER_DISPLAY,
+    MOMO_ACCOUNT_NAME,
+    MOMO_PAYMENT_WINDOW_MINUTES,
+    WHATSAPP_URL,
+} from '@/lib/site-brand';
 
 const resend = new Resend(process.env.RESEND_API_KEY || 'missing_api_key');
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'support@example.com';
 const EMAIL_FROM = process.env.EMAIL_FROM || 'Storefront <support@example.com>';
 const BRAND = {
     name: process.env.NEXT_PUBLIC_SITE_NAME || 'YOUR_APP_TITLE',
-    color: '#2563eb',
-    colorLight: '#eff6ff',
-    colorDark: '#1e3a5f',
+    color: '#8F3048',
+    colorLight: '#F3E6EA',
+    colorDark: '#6E2538',
     url: (process.env.NEXT_PUBLIC_APP_URL || 'https://yourdomain.com').replace(/\/+$/, ''),
     phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || 'YOUR_PHONE_NUMBER',
 };
@@ -354,8 +361,8 @@ export async function sendOrderStatusUpdate(order: any, newStatus: string) {
 
     // Status icons/colors
     const statusConfig: Record<string, { icon: string; color: string; bg: string }> = {
-        processing: { icon: '&#9881;', color: '#2563eb', bg: '#eff6ff' },
-        shipped: { icon: '&#128666;', color: '#2563eb', bg: '#eff6ff' },
+        processing: { icon: '&#9881;', color: '#8F3048', bg: '#F3E6EA' },
+        shipped: { icon: '&#128666;', color: '#8F3048', bg: '#F3E6EA' },
         delivered: { icon: '&#127881;', color: '#16a34a', bg: '#f0fdf4' },
         cancelled: { icon: '&#10060;', color: '#dc2626', bg: '#fef2f2' },
     };
@@ -447,7 +454,17 @@ export async function sendPaymentLink(order: any) {
     const { id, email, phone: orderPhone, shipping_address, total, order_number, metadata } = order;
 
     const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
-    const paymentUrl = `${baseUrl}/pay/${id}`;
+    const payToken = metadata?.pay_token;
+    const paymentUrl = payToken
+        ? `${baseUrl}/pay/${id}?key=${encodeURIComponent(payToken)}`
+        : `${baseUrl}/pay/${id}`;
+    const momoBurgundy = BRAND.color;
+    const momoNumberDisplay = metadata?.momo_number_display || MOMO_NUMBER_DISPLAY;
+    const momoAccount = metadata?.momo_account_name || MOMO_ACCOUNT_NAME;
+    const momoNetwork = metadata?.momo_network || MOMO_NETWORK;
+    const paymentWindowMinutes = MOMO_PAYMENT_WINDOW_MINUTES;
+    const disputeText = `Hi SESA, I'd like help with my order ${order_number}. I paid via MoMo and want to confirm/dispute payment.`;
+    const whatsappUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(disputeText)}`;
 
     // Build customer name from available sources
     const getName = () => {
@@ -475,27 +492,34 @@ export async function sendPaymentLink(order: any) {
         subject: `Complete Your Order #${order_number}`,
         html: emailLayout(`
 <div style="text-align:center;margin-bottom:24px;">
-  <div style="width:64px;height:64px;background-color:#fef3c7;border-radius:50%;margin:0 auto 16px;line-height:64px;font-size:28px;">&#128179;</div>
-  <h2 style="margin:0 0 4px;color:#111827;font-size:22px;">Complete Your Order</h2>
+  <div style="width:64px;height:64px;background-color:#F5E8EC;border-radius:50%;margin:0 auto 16px;line-height:64px;font-size:28px;">&#128179;</div>
+  <h2 style="margin:0 0 4px;color:#111827;font-size:22px;">Complete Your MoMo Payment</h2>
   <p style="margin:0;color:#6b7280;font-size:14px;">Hi ${name}, your order is waiting for payment.</p>
 </div>
 
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9fafb;border-radius:12px;overflow:hidden;margin:20px 0;">
   ${emailInfoRow('Order Number', `#${order_number}`)}
-  ${emailInfoRow('Amount Due', `<span style="color:${BRAND.color};font-size:18px;font-weight:700;">GH₵${Number(total).toFixed(2)}</span>`)}
+  ${emailInfoRow('Amount Due', `<span style="color:${momoBurgundy};font-size:18px;font-weight:700;">GH₵${Number(total).toFixed(2)}</span>`)}
 </table>
 
-<p style="color:#374151;font-size:14px;line-height:1.6;margin:16px 0;">Click the button below to securely complete your payment. This link will remain active until your order is completed or cancelled.</p>
+<div style="background-color:#fdf8f9;border:1px solid #E8CCD6;border-radius:8px;padding:16px 18px;margin:20px 0;">
+  <p style="margin:0 0 10px;color:${momoBurgundy};font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;">${momoNetwork} Mobile Money</p>
+  <p style="margin:0 0 6px;color:#374151;font-size:14px;">Send <strong>GH₵${Number(total).toFixed(2)}</strong> to <strong>${momoAccount}</strong> (${momoNumberDisplay}).</p>
+  <p style="margin:0;color:#6b7280;font-size:13px;line-height:1.5;">Use your order number <strong>#${order_number}</strong> as the reference. Please pay within <strong>${paymentWindowMinutes} minutes</strong> — open your payment page below for step-by-step instructions and a countdown.</p>
+</div>
 
-${emailButton('Pay Now, GH₵' + Number(total).toFixed(2), paymentUrl, '#d97706')}
+<p style="color:#374151;font-size:14px;line-height:1.6;margin:16px 0;">Open your secure payment page to copy the MoMo number, confirm the amount, and let us know when you have paid.</p>
 
-<p style="color:#9ca3af;font-size:12px;text-align:center;margin:0;">Or copy this link: <a href="${paymentUrl}" style="color:${BRAND.color};">${paymentUrl}</a></p>
-`, `Complete payment for order #${order_number}`)
+${emailButton('Open Payment Page', paymentUrl, momoBurgundy)}
+
+<p style="color:#9ca3af;font-size:12px;text-align:center;margin:0;">Or copy this link: <a href="${paymentUrl}" style="color:${momoBurgundy};">${paymentUrl}</a></p>
+<p style="color:#9ca3af;font-size:12px;text-align:center;margin:8px 0 0;">Already paid or need help? <a href="${whatsappUrl}" style="color:${momoBurgundy};">Message us on WhatsApp</a></p>
+`, `Complete MoMo payment for order #${order_number}`)
     });
 
     // SMS with payment link
     if (phone) {
-        const smsMessage = `Hi ${name}, complete your order #${order_number} (GH₵${Number(total).toFixed(2)}) here: ${paymentUrl}`;
+        const smsMessage = `Hi ${name}, pay GH₵${Number(total).toFixed(2)} for order #${order_number} via MTN MoMo to ${momoAccount} ${momoNumberDisplay} (ref: ${order_number}). Pay within ${paymentWindowMinutes} min: ${paymentUrl}`;
 
         await sendSMS({
             to: phone,

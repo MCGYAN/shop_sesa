@@ -1,129 +1,225 @@
 'use client';
 
-import { SITE_NAME, LOGO_PATH } from '@/lib/site-brand';
-import { useState, useEffect } from 'react';
-import { useParams, useRouter } from 'next/navigation';
+import {
+  SITE_NAME,
+  LOGO_PATH,
+  WHATSAPP_URL,
+  MOMO_NETWORK,
+  MOMO_NUMBER,
+  MOMO_NUMBER_DISPLAY,
+  MOMO_ACCOUNT_NAME,
+  MOMO_PAYMENT_WINDOW_MINUTES,
+} from '@/lib/site-brand';
+import { useState, useEffect, useCallback, Suspense } from 'react';
+import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
 import { supabase } from '@/lib/supabase';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
-export default function PaymentPage() {
+function formatCountdown(ms: number): string {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const minutes = Math.floor(totalSeconds / 60);
+  const seconds = totalSeconds % 60;
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+}
+
+function PayOrderPageContent() {
   usePageTitle('Complete Payment');
   const params = useParams();
   const router = useRouter();
+  const searchParams = useSearchParams();
   const orderId = params.orderId as string;
+  const payKey = searchParams.get('key') || '';
 
   const [order, setOrder] = useState<any>(null);
   const [loading, setLoading] = useState(true);
-  const [processing, setProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [remainingMs, setRemainingMs] = useState<number>(0);
+  const [copied, setCopied] = useState<string | null>(null);
+  const [momo, setMomo] = useState({
+    network: MOMO_NETWORK,
+    number: MOMO_NUMBER,
+    display: MOMO_NUMBER_DISPLAY,
+    accountName: MOMO_ACCOUNT_NAME,
+  });
 
-  useEffect(() => {
-    async function fetchOrder() {
-      try {
-        // Fetch order by ID (UUID) or order_number
-        let query = supabase
-          .from('orders')
-          .select('*')
-          .or(`id.eq.${orderId},order_number.eq.${orderId}`)
-          .single();
+  // "I've paid" form state
+  const [payerName, setPayerName] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
+  const [markedPaid, setMarkedPaid] = useState(false);
 
-        const { data, error: fetchError } = await query;
+  const fetchOrder = useCallback(async () => {
+    try {
+      const { data, error: fetchError } = await supabase
+        .from('orders')
+        .select('*')
+        .or(`id.eq.${orderId},order_number.eq.${orderId}`)
+        .single();
 
-        if (fetchError || !data) {
-          setError('Order not found. Please check your link and try again.');
+      if (fetchError || !data) {
+        setError('We could not find this order. Please check your link.');
+        setLoading(false);
+        return;
+      }
+
+      const existingToken = data.metadata?.pay_token;
+      if (existingToken) {
+        if (!payKey) {
+          setError('This payment link is missing its security key. Use the link from your email or order confirmation.');
           setLoading(false);
           return;
         }
-
-        setOrder(data);
-
-        // If already paid, redirect to success page
-        if (data.payment_status === 'paid') {
-          router.push(`/order-success?order=${data.order_number}`);
+        if (payKey !== existingToken) {
+          setError('This payment link is invalid or has expired. Contact us on WhatsApp if you need help.');
+          setLoading(false);
           return;
         }
-
-      } catch (err) {
-        console.error('Error fetching order:', err);
-        setError('Failed to load order details.');
-      } finally {
-        setLoading(false);
       }
-    }
 
-    if (orderId) {
-      fetchOrder();
-    }
-  }, [orderId, router]);
+      setOrder(data);
 
-  const handlePayNow = async () => {
+      const meta = data.metadata || {};
+      if (meta.momo_number || meta.momo_account_name) {
+        setMomo({
+          network: meta.momo_network || MOMO_NETWORK,
+          number: meta.momo_number || MOMO_NUMBER,
+          display: meta.momo_number_display || MOMO_NUMBER_DISPLAY,
+          accountName: meta.momo_account_name || MOMO_ACCOUNT_NAME,
+        });
+      } else {
+        try {
+          const payRes = await fetch('/api/storefront/payment-details');
+          if (payRes.ok) {
+            const pay = await payRes.json();
+            setMomo({
+              network: pay.momo_network || MOMO_NETWORK,
+              number: pay.momo_number || MOMO_NUMBER,
+              display: pay.momo_number_display || MOMO_NUMBER_DISPLAY,
+              accountName: pay.momo_account_name || MOMO_ACCOUNT_NAME,
+            });
+          }
+        } catch {
+          /* keep defaults */
+        }
+      }
+
+      if (data.payment_status === 'paid') {
+        router.push(`/order-success?order=${data.order_number}`);
+        return;
+      }
+
+      if (data.metadata?.momo_marked_paid_at) {
+        setMarkedPaid(true);
+      }
+    } catch (err) {
+      console.error('[Pay] Error fetching order:', err);
+      setError('Something went wrong loading your order.');
+    } finally {
+      setLoading(false);
+    }
+  }, [orderId, payKey, router]);
+
+  useEffect(() => {
+    if (orderId) fetchOrder();
+  }, [orderId, fetchOrder]);
+
+  // Countdown clock
+  useEffect(() => {
     if (!order) return;
 
-    setProcessing(true);
-    setError(null);
+    const deadline =
+      order.metadata?.payment_deadline || order.metadata?.payment_due_at;
+    const dueAt = deadline
+      ? new Date(deadline).getTime()
+      : new Date(order.created_at).getTime() + MOMO_PAYMENT_WINDOW_MINUTES * 60 * 1000;
+
+    const tick = () => setRemainingMs(dueAt - Date.now());
+    tick();
+    const interval = setInterval(tick, 1000);
+    return () => clearInterval(interval);
+  }, [order]);
+
+  const handleCopy = async (value: string, label: string) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopied(label);
+      setTimeout(() => setCopied(null), 2000);
+    } catch {
+      // Clipboard not available, fail silently
+    }
+  };
+
+  const handleMarkedPaid = async () => {
+    if (!order) return;
+    setSubmitting(true);
+    setSubmitError(null);
 
     try {
-      const paymentRes = await fetch('/api/payment/moolre', {
+      const res = await fetch('/api/orders/mark-paid-intent', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          orderId: order.order_number,
-          amount: order.total,
-          customerEmail: order.email
-        })
+          orderId: order.id,
+          payKey,
+          payerName: payerName.trim() || undefined,
+        }),
       });
 
-      const paymentResult = await paymentRes.json();
-
-      if (!paymentResult.success) {
-        throw new Error(paymentResult.message || 'Payment initialization failed');
+      const result = await res.json();
+      if (!res.ok || !result.ok) {
+        throw new Error(result.error || 'Failed to send payment notice.');
       }
 
-      // Redirect to Moolre payment page
-      window.location.href = paymentResult.url;
-
+      setMarkedPaid(true);
     } catch (err: any) {
-      console.error('Payment error:', err);
-      setError(err.message || 'Failed to initialize payment. Please try again.');
-      setProcessing(false);
+      setSubmitError(err.message || 'Something went wrong. Please try again or contact us on WhatsApp.');
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  const whatsappText = order
+    ? `Hi SESA, I'd like help with my order ${order.order_number}. I paid via MoMo and want to confirm/dispute payment.`
+    : "Hi SESA, I'd like help with my order payment.";
+  const whatsappHref = `${WHATSAPP_URL}?text=${encodeURIComponent(whatsappText)}`;
+
+  const isExpired = order && !markedPaid && remainingMs <= 0 && order.payment_status !== 'paid';
 
   if (loading) {
     return (
       <main className="min-h-screen bg-brand-cream flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-brand-burgundy/20 border-t-brand-burgundy rounded-full animate-spin mx-auto mb-4"></div>
-          <p className="text-gray-600">Loading order details...</p>
+          <div className="w-14 h-14 border-2 border-brand-burgundy/20 border-t-brand-burgundy rounded-full animate-spin mx-auto mb-4"></div>
+          <p className="text-brand-plum/60 text-sm">Loading your order…</p>
         </div>
       </main>
     );
   }
 
   if (error && !order) {
+    const whatsappHelp = `${WHATSAPP_URL}?text=${encodeURIComponent("Hi SESA, I need help with my order payment link.")}`;
     return (
       <main className="min-h-screen bg-brand-cream flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <div className="w-20 h-20 mx-auto mb-6 bg-red-50 rounded-full flex items-center justify-center">
-            <i className="ri-error-warning-line text-4xl text-red-500"></i>
+          <div className="w-16 h-16 mx-auto mb-6 bg-white/50 border border-brand-burgundy/15 rounded-full flex items-center justify-center">
+            <i className="ri-error-warning-line text-3xl text-brand-burgundy"></i>
           </div>
-          <h1 className="font-serif text-2xl italic text-brand-burgundy mb-3">Order Not Found</h1>
-          <p className="text-gray-600 mb-6">{error}</p>
-          <Link
-            href="/"
-            className="boutique-btn-primary"
-          >
-            <i className="ri-home-line mr-2"></i>
-            Go to Homepage
-          </Link>
+          <h1 className="font-serif italic text-2xl text-brand-burgundy mb-3">Unable to Load Payment</h1>
+          <p className="text-brand-plum/70 mb-6">{error}</p>
+          <div className="flex flex-col gap-3">
+            <Link href="/" className="boutique-btn-primary">Go to Homepage</Link>
+            <a href={whatsappHelp} target="_blank" rel="noopener noreferrer" className="boutique-btn-secondary">
+              Chat on WhatsApp
+            </a>
+          </div>
         </div>
       </main>
     );
   }
 
   const shippingAddress = order?.shipping_address || {};
-  const customerName = order?.metadata?.first_name || shippingAddress.firstName || 'Customer';
+  const customerName = order?.metadata?.first_name || shippingAddress.firstName || 'there';
 
   return (
     <main className="min-h-screen bg-brand-cream py-12 px-4">
@@ -133,112 +229,182 @@ export default function PaymentPage() {
           <Link href="/" className="inline-block mb-6">
             <img src={LOGO_PATH} alt={SITE_NAME} className="h-10 w-auto max-w-[200px] object-contain" />
           </Link>
-          <h1 className="font-serif text-2xl italic text-brand-burgundy">Complete Your Payment</h1>
-          <p className="text-gray-600 mt-2">Hi {customerName}, your order is waiting for payment.</p>
+          <h1 className="font-serif italic text-2xl sm:text-3xl text-brand-burgundy">Complete Your Payment</h1>
+          <p className="text-brand-plum/70 mt-2">Hi {customerName}, your order is waiting for payment.</p>
         </div>
 
-        {/* Order Summary Card */}
-        <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
-          <div className="flex items-center justify-between mb-4 pb-4 border-b border-gray-100">
-            <span className="text-sm text-gray-500">Order Number</span>
-            <span className="font-semibold text-gray-900">{order?.order_number}</span>
+        {isExpired ? (
+          <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-8 text-center">
+            <div className="w-16 h-16 mx-auto mb-4 bg-brand-latte/40 border border-brand-gold/25 rounded-full flex items-center justify-center">
+              <i className="ri-time-line text-3xl text-brand-mocha"></i>
+            </div>
+            <h2 className="font-serif italic text-xl text-brand-burgundy mb-2">Payment Window Expired</h2>
+            <p className="text-brand-plum/70 mb-6">
+              The {MOMO_PAYMENT_WINDOW_MINUTES}-minute window for order <span className="font-medium text-brand-plum">{order.order_number}</span> has closed.
+              Message us on WhatsApp and we'll help you complete your order.
+            </p>
+            <a
+              href={whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="boutique-btn-primary w-full"
+            >
+              <i className="ri-whatsapp-line mr-2"></i>
+              Chat With Us on WhatsApp
+            </a>
           </div>
+        ) : (
+          <>
+            {/* Countdown */}
+            <div className="text-center mb-6">
+              <p className="text-[11px] uppercase tracking-[0.2em] text-brand-plum/50 mb-1">Time Remaining</p>
+              <p className={`font-serif text-3xl ${remainingMs < 5 * 60 * 1000 ? 'text-brand-burgundy' : 'text-brand-plum'}`}>
+                {formatCountdown(remainingMs)}
+              </p>
+            </div>
 
-          <div className="space-y-3 mb-6">
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Subtotal</span>
-              <span className="text-gray-900">GH₵ {order?.subtotal?.toFixed(2)}</span>
+            {/* Order + Amount Card */}
+            <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 mb-6">
+              <div className="flex items-center justify-between mb-4 pb-4 border-b border-brand-burgundy/10">
+                <span className="text-sm text-brand-plum/60">Order Number</span>
+                <span className="font-medium text-brand-plum">{order.order_number}</span>
+              </div>
+              <div className="flex items-center justify-between">
+                <span className="text-sm text-brand-plum/60">Amount Due</span>
+                <span className="font-serif italic text-3xl text-brand-burgundy">GH₵ {Number(order.total).toFixed(2)}</span>
+              </div>
             </div>
-            <div className="flex justify-between text-sm">
-              <span className="text-gray-600">Shipping</span>
-              <span className="text-gray-900">GH₵ {order?.shipping_total?.toFixed(2)}</span>
+
+            {/* MoMo Instructions */}
+            <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 mb-6">
+              <h2 className="font-serif italic text-lg text-brand-burgundy mb-4">Pay via Mobile Money</h2>
+
+              <div className="space-y-3">
+                <div className="flex items-center justify-between py-3 border-b border-brand-burgundy/10">
+                  <div>
+                    <p className="text-xs text-brand-plum/50 uppercase tracking-wide">Network</p>
+                    <p className="font-medium text-brand-plum">{momo.network} Mobile Money</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between py-3 border-b border-brand-burgundy/10">
+                  <div>
+                    <p className="text-xs text-brand-plum/50 uppercase tracking-wide">MoMo Number</p>
+                    <p className="font-medium text-brand-plum text-lg">{momo.display}</p>
+                  </div>
+                  <button
+                    onClick={() => handleCopy(momo.number, 'number')}
+                    className="boutique-btn-ghost border border-brand-burgundy/20 !px-4 !py-2"
+                  >
+                    {copied === 'number' ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between py-3 border-b border-brand-burgundy/10">
+                  <div>
+                    <p className="text-xs text-brand-plum/50 uppercase tracking-wide">Account Name</p>
+                    <p className="font-medium text-brand-plum">{momo.accountName}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between py-3">
+                  <div>
+                    <p className="text-xs text-brand-plum/50 uppercase tracking-wide">Reference (very important)</p>
+                    <p className="font-medium text-brand-plum">{order.order_number}</p>
+                  </div>
+                  <button
+                    onClick={() => handleCopy(order.order_number, 'reference')}
+                    className="boutique-btn-ghost border border-brand-burgundy/20 !px-4 !py-2"
+                  >
+                    {copied === 'reference' ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+              </div>
+
+              <p className="text-xs text-brand-plum/50 mt-4 leading-relaxed">
+                Send exactly <span className="font-medium text-brand-plum">GH₵ {Number(order.total).toFixed(2)}</span> to the number above,
+                using your order number <span className="font-medium text-brand-plum">{order.order_number}</span> as the reference or note.
+              </p>
             </div>
-            {order?.discount_total > 0 && (
-              <div className="flex justify-between text-sm">
-                <span className="text-gray-600">Discount</span>
-                <span className="text-green-600">-GH₵ {order?.discount_total?.toFixed(2)}</span>
+
+            {/* I've Paid */}
+            {markedPaid ? (
+              <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 text-center">
+                <div className="w-14 h-14 mx-auto mb-3 bg-brand-latte/40 border border-brand-gold/25 rounded-full flex items-center justify-center">
+                  <i className="ri-check-line text-2xl text-brand-burgundy"></i>
+                </div>
+                <h3 className="font-serif italic text-lg text-brand-burgundy mb-2">We&apos;re Confirming Your Payment</h3>
+                <p className="text-sm text-brand-plum/70 mb-4">
+                  We&apos;ve noted your MoMo transfer for order {order.order_number}. Our team will verify it against our statement shortly and email you once confirmed.
+                </p>
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="boutique-btn-secondary w-full"
+                >
+                  <i className="ri-whatsapp-line mr-2"></i>
+                  Send Us Your Screenshot on WhatsApp
+                </a>
+              </div>
+            ) : (
+              <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6">
+                <h3 className="font-serif italic text-lg text-brand-burgundy mb-4">I've Sent the Payment</h3>
+
+                <div className="mb-4">
+                  <label className="block text-sm font-medium text-brand-plum mb-2">
+                    Name used for MoMo transfer (optional)
+                  </label>
+                  <input
+                    type="text"
+                    value={payerName}
+                    onChange={(e) => setPayerName(e.target.value)}
+                    className="boutique-input"
+                    placeholder="e.g. Ama Mensah"
+                  />
+                </div>
+
+                {submitError && (
+                  <p className="text-sm text-red-600 mb-4">{submitError}</p>
+                )}
+
+                <button
+                  onClick={handleMarkedPaid}
+                  disabled={submitting}
+                  className="boutique-btn-primary w-full disabled:opacity-70"
+                >
+                  {submitting ? 'Sending…' : "I've paid"}
+                </button>
+
+                <p className="text-xs text-brand-plum/50 text-center mt-4">
+                  Having trouble?{' '}
+                  <a href={whatsappHref} target="_blank" rel="noopener noreferrer" className="text-brand-burgundy hover:underline">
+                    Message us on WhatsApp
+                  </a>
+                </p>
               </div>
             )}
-          </div>
 
-          <div className="flex justify-between items-center pt-4 border-t border-gray-200">
-            <span className="text-lg font-semibold text-gray-900">Total</span>
-            <span className="text-2xl font-serif italic text-brand-burgundy">GH₵ {order?.total?.toFixed(2)}</span>
-          </div>
-        </div>
-
-        {/* Payment Status */}
-        {order?.payment_status === 'pending' && (
-          <div className="bg-brand-latte/40 border border-brand-gold/25 rounded-lg p-4 mb-6">
-            <div className="flex items-start space-x-3">
-              <i className="ri-time-line text-xl text-brand-mocha mt-0.5"></i>
-              <div>
-                <p className="text-sm font-semibold text-brand-plum">Payment Pending</p>
-                <p className="text-sm text-brand-mocha mt-1">
-                  Complete your payment to confirm your order.
-                </p>
-              </div>
-            </div>
-          </div>
+            <p className="text-center text-xs text-brand-plum/45 mt-8 max-w-sm mx-auto leading-relaxed">
+              Bookmark this page to pay later. If you have a SESA account, you can also complete payment from Orders while we confirm your transfer.
+            </p>
+          </>
         )}
-
-        {order?.payment_status === 'failed' && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-            <div className="flex items-start space-x-3">
-              <i className="ri-error-warning-line text-xl text-red-600 mt-0.5"></i>
-              <div>
-                <p className="text-sm font-semibold text-red-800">Payment Failed</p>
-                <p className="text-sm text-red-700 mt-1">
-                  Your previous payment attempt was unsuccessful. Please try again.
-                </p>
-              </div>
-            </div>
-          </div>
-        )}
-
-        {error && (
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-            <p className="text-sm text-red-700">{error}</p>
-          </div>
-        )}
-
-        {/* Pay Button */}
-        <button
-          onClick={handlePayNow}
-          disabled={processing}
-          className="boutique-btn-primary w-full text-base disabled:opacity-70 cursor-pointer"
-        >
-          {processing ? (
-            <>
-              <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-              </svg>
-              Processing...
-            </>
-          ) : (
-            <>
-              <i className="ri-secure-payment-line mr-2"></i>
-              Pay GH₵ {order?.total?.toFixed(2)} with Mobile Money
-            </>
-          )}
-        </button>
-
-        {/* Security Note */}
-        <div className="mt-6 text-center">
-          <p className="text-xs text-gray-500 flex items-center justify-center">
-            <i className="ri-lock-line mr-1"></i>
-            Secure payment powered by Moolre
-          </p>
-        </div>
-
-        {/* Help Link */}
-        <div className="mt-8 text-center">
-          <p className="text-sm text-gray-600">
-            Having issues? <Link href="/contact" className="text-brand-burgundy hover:text-brand-plum font-medium">Contact Support</Link>
-          </p>
-        </div>
       </div>
     </main>
+  );
+}
+
+export default function PayOrderPage() {
+  return (
+    <Suspense
+      fallback={
+        <main className="min-h-screen bg-brand-cream flex items-center justify-center">
+          <div className="w-14 h-14 border-2 border-brand-burgundy/20 border-t-brand-burgundy rounded-full animate-spin"></div>
+        </main>
+      }
+    >
+      <PayOrderPageContent />
+    </Suspense>
   );
 }

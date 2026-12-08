@@ -87,15 +87,21 @@ export async function middleware(request: NextRequest) {
                     return NextResponse.redirect(loginUrl);
                 }
 
-                // Check role
+                // Check role — full admin OR staff with at least one permission
                 const { data: profile } = await supabase
                     .from('profiles')
-                    .select('role')
+                    .select('role, admin_permissions')
                     .eq('id', user.id)
                     .single();
 
-                // Admin dashboard: admin role only
-                if (!profile || profile.role !== 'admin') {
+                const perms = Array.isArray(profile?.admin_permissions)
+                    ? profile.admin_permissions
+                    : [];
+                const allowed =
+                    profile?.role === 'admin' ||
+                    (profile?.role === 'staff' && perms.length > 0);
+
+                if (!profile || !allowed) {
                     const loginUrl = new URL('/admin/login', request.url);
                     loginUrl.searchParams.set('error', 'unauthorized');
                     return NextResponse.redirect(loginUrl);

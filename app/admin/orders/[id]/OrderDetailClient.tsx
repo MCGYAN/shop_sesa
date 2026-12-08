@@ -25,6 +25,7 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
   const [trackingNumber, setTrackingNumber] = useState('');
   const [adminNotes, setAdminNotes] = useState('');
   const [statusUpdating, setStatusUpdating] = useState(false);
+  const [confirmingMoMo, setConfirmingMoMo] = useState(false);
 
   const handlePrint = () => {
     window.print();
@@ -240,8 +241,57 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
     }
   };
 
-  const statusOptions = ['pending', 'processing', 'shipped', 'delivered', 'cancelled'];
-  const statusLabel = (s: string) => s === 'shipped' ? 'Packaged' : s.charAt(0).toUpperCase() + s.slice(1);
+  const handleConfirmMoMo = async () => {
+    if (!order) return;
+    if (!confirm('Confirm this MoMo payment was received? This marks the order as paid and reduces stock.')) {
+      return;
+    }
+    const addr = order.shipping_address || {};
+    const name =
+      addr.firstName && addr.lastName
+        ? `${addr.firstName.trim()} ${addr.lastName.trim()}`
+        : addr.full_name || addr.firstName || order.email?.split('@')[0] || 'Customer';
+    try {
+      setConfirmingMoMo(true);
+      const { error: rpcError } = await supabase.rpc('mark_order_paid', {
+        order_ref: order.order_number,
+        moolre_ref: order.metadata?.momo_payer_name
+          ? `momo:${order.metadata.momo_payer_name}`
+          : 'momo:manual',
+      });
+      if (rpcError) throw rpcError;
+      await fetchOrderDetails();
+      alert('Payment confirmed. Order is now paid.');
+      const { data: { session } } = await supabase.auth.getSession();
+      fetch('/api/notifications', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(session?.access_token && { Authorization: `Bearer ${session.access_token}` }),
+        },
+        body: JSON.stringify({
+          type: 'order_status',
+          payload: {
+            email: order.email,
+            name,
+            orderNumber: order.order_number,
+            status: 'processing',
+            trackingNumber: order.metadata?.tracking_number || '',
+            phone: order.phone || addr.phone,
+          },
+        }),
+      }).catch(() => {});
+    } catch (err: any) {
+      console.error(err);
+      alert(err.message || 'Failed to confirm payment');
+    } finally {
+      setConfirmingMoMo(false);
+    }
+  };
+
+  const statusOptions = ['pending', 'awaiting_payment', 'processing', 'shipped', 'delivered', 'cancelled'];
+  const statusLabel = (s: string) =>
+    s === 'shipped' ? 'Packaged' : s === 'awaiting_payment' ? 'Awaiting MoMo' : s.charAt(0).toUpperCase() + s.slice(1);
   const statusColors: any = {
     'pending': 'bg-brand-gold/15 text-brand-gold border-brand-gold/25',
     'processing': 'bg-brand-burgundy/10 text-brand-burgundy border-brand-burgundy/15',
@@ -553,21 +603,53 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-brand-burgundy/60">Method</span>
-                  <span className="font-semibold text-brand-burgundy capitalize">{order.payment_method}</span>
+                  <span className="font-semibold text-brand-burgundy capitalize">
+                    {order.payment_method === 'momo' ? 'MTN MoMo' : order.payment_method}
+                  </span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-brand-burgundy/60">Status</span>
-                  <span className="px-3 py-1 bg-brand-burgundy/10 text-brand-burgundy rounded-full text-sm font-semibold whitespace-nowrap capitalize">
+                  <span className="px-3 py-1 bg-brand-burgundy/10 text-brand-burgundy text-sm font-semibold whitespace-nowrap capitalize">
                     {order.payment_status}
                   </span>
                 </div>
+                {order.metadata?.momo_marked_paid_at && (
+                  <div className="border border-brand-gold/30 bg-brand-gold/10 px-3 py-2 text-sm text-brand-burgundy">
+                    Customer marked paid
+                    {order.metadata?.momo_payer_name ? ` · ${order.metadata.momo_payer_name}` : ''}
+                    <br />
+                    <span className="text-xs text-brand-burgundy/60">
+                      {new Date(order.metadata.momo_marked_paid_at).toLocaleString()}
+                    </span>
+                  </div>
+                )}
+                {(order.metadata?.payment_deadline || order.metadata?.payment_due_at) &&
+                  order.payment_status !== 'paid' && (
+                  <div className="flex justify-between text-sm">
+                    <span className="text-brand-burgundy/60">Pay by</span>
+                    <span className="text-brand-burgundy">
+                      {new Date(
+                        order.metadata.payment_deadline || order.metadata.payment_due_at
+                      ).toLocaleString()}
+                    </span>
+                  </div>
+                )}
                 <div className="flex justify-between">
-                  {/* Transaction ID might be in metadata depending on callback */}
-                  <span className="text-brand-burgundy/60">Transaction</span>
+                  <span className="text-brand-burgundy/60">Reference</span>
                   <span className="text-sm text-brand-burgundy font-mono truncate max-w-[150px]">
-                    {order.metadata?.moolre_reference || order.payment_transaction_id || 'N/A'}
+                    {order.metadata?.moolre_reference || order.order_number || 'N/A'}
                   </span>
                 </div>
+                {order.payment_status !== 'paid' && (
+                  <button
+                    type="button"
+                    onClick={handleConfirmMoMo}
+                    disabled={confirmingMoMo}
+                    className="w-full mt-2 bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream py-3 text-[11px] uppercase tracking-[0.16em] disabled:opacity-50"
+                  >
+                    {confirmingMoMo ? 'Confirming…' : 'Confirm MoMo received'}
+                  </button>
+                )}
               </div>
             </div>
 

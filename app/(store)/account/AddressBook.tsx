@@ -16,108 +16,76 @@ interface Address {
 
 export default function AddressBook() {
   const [addresses, setAddresses] = useState<Address[]>([]);
-
   const [showForm, setShowForm] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const deleteAddress = (id: string) => {
-    setAddresses(addresses.filter(addr => addr.id !== id));
+    setAddresses(addresses.filter((addr) => addr.id !== id));
   };
 
   const setDefault = (id: string) => {
-    setAddresses(addresses.map(addr => ({
-      ...addr,
-      isDefault: addr.id === id
-    })));
+    setAddresses(
+      addresses.map((addr) => ({
+        ...addr,
+        isDefault: addr.id === id,
+      }))
+    );
   };
 
   return (
-    <div>
-      <div className="flex items-center justify-between mb-6">
-        <h2 className="font-serif text-2xl italic text-brand-burgundy">Address Book</h2>
+    <div className="max-w-2xl">
+      <div className="flex items-center justify-between mb-8">
+        <p className="text-sm text-brand-plum/50 font-light">
+          {addresses.length === 0 ? 'No saved addresses yet.' : `${addresses.length} saved`}
+        </p>
         <button
+          type="button"
           onClick={() => setShowForm(true)}
-          className="boutique-btn-primary"
+          className="boutique-btn-secondary !px-5 !py-2.5 text-[11px]"
         >
-          <i className="ri-add-line mr-2"></i>
-          Add New Address
+          Add address
         </button>
       </div>
 
       {showForm && (
-        <div className="bg-white border-2 border-brand-burgundy rounded-lg p-6 mb-6">
-          <h3 className="font-serif text-xl italic text-brand-burgundy mb-4">
-            {editingId ? 'Edit Address' : 'New Address'}
+        <div className="border border-brand-burgundy/15 bg-white/40 p-6 mb-8">
+          <h3 className="font-serif italic text-xl text-brand-burgundy mb-5 font-light">
+            {editingId ? 'Edit address' : 'New address'}
           </h3>
           <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-brand-plum mb-2">Full Name</label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
-                placeholder="John Doe"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-brand-plum mb-2">Phone Number</label>
-              <input
-                type="tel"
-                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
-                placeholder="+233 24 123 4567"
-              />
-            </div>
-            <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-brand-plum mb-2">Street Address</label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
-                placeholder="123 Oxford Street"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-brand-plum mb-2">City</label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
-                placeholder="Accra"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-brand-plum mb-2">State / Region</label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
-                placeholder="Greater Accra"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-brand-plum mb-2">Zip Code</label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
-                placeholder="00233"
-              />
-            </div>
-            <div>
-              <label className="block text-sm font-semibold text-brand-plum mb-2">Country</label>
-              <input
-                type="text"
-                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
-                placeholder="Ghana"
-              />
-            </div>
-            <div className="md:col-span-2">
-              <label className="flex items-center">
-                <input type="checkbox" className="w-4 h-4 text-brand-burgundy border-brand-burgundy/20 rounded focus:ring-brand-gold/50" />
-                <span className="ml-2 text-sm text-gray-700">Set as default address</span>
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
+                Full name
               </label>
+              <input type="text" className="boutique-input border border-brand-burgundy/15" placeholder="Ama Mensah" />
             </div>
-            <div className="md:col-span-2 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
-              <button
-                type="submit"
-                className="boutique-btn-primary flex-1"
-              >
-                Save Address
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
+                Phone
+              </label>
+              <input type="tel" className="boutique-input border border-brand-burgundy/15" placeholder="059 XXX XXXX" />
+            </div>
+            <div className="md:col-span-2">
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
+                Street
+              </label>
+              <input type="text" className="boutique-input border border-brand-burgundy/15" placeholder="House number and street" />
+            </div>
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
+                City
+              </label>
+              <input type="text" className="boutique-input border border-brand-burgundy/15" placeholder="Accra" />
+            </div>
+            <div>
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
+                Region
+              </label>
+              <input type="text" className="boutique-input border border-brand-burgundy/15" placeholder="Greater Accra" />
+            </div>
+            <div className="md:col-span-2 flex flex-col sm:flex-row gap-3 pt-2">
+              <button type="submit" className="boutique-btn-primary flex-1">
+                Save address
               </button>
               <button
                 type="button"
@@ -125,7 +93,7 @@ export default function AddressBook() {
                   setShowForm(false);
                   setEditingId(null);
                 }}
-                className="flex-1 py-3 border-2 border-brand-burgundy/20 text-brand-plum font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
+                className="boutique-btn-secondary flex-1"
               >
                 Cancel
               </button>
@@ -134,60 +102,73 @@ export default function AddressBook() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {addresses.map((address) => (
-          <div
-            key={address.id}
-            className={`bg-white border-2 rounded-lg p-6 relative ${address.isDefault ? 'border-brand-burgundy' : 'border-brand-burgundy/15'
+      {addresses.length === 0 && !showForm ? (
+        <div className="py-12 text-center border border-brand-burgundy/10 bg-white/30">
+          <p className="font-serif italic text-lg text-brand-burgundy mb-2">No addresses yet</p>
+          <p className="text-sm text-brand-plum/50 font-light mb-6">
+            Add one for faster checkout next time.
+          </p>
+          <button type="button" onClick={() => setShowForm(true)} className="boutique-btn-primary">
+            Add address
+          </button>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {addresses.map((address) => (
+            <div
+              key={address.id}
+              className={`border p-5 ${
+                address.isDefault ? 'border-brand-burgundy bg-brand-latte/20' : 'border-brand-burgundy/15 bg-white/40'
               }`}
-          >
-            {address.isDefault && (
-              <div className="absolute top-4 right-4">
-                <span className="px-3 py-1 bg-brand-burgundy text-white text-xs font-semibold rounded-full whitespace-nowrap">
-                  Default
-                </span>
+            >
+              <div className="flex items-start justify-between gap-3 mb-3">
+                <div>
+                  <p className="font-medium text-brand-plum">{address.name}</p>
+                  <p className="text-sm text-brand-plum/55">{address.phone}</p>
+                </div>
+                {address.isDefault && (
+                  <span className="text-[10px] uppercase tracking-[0.16em] text-brand-burgundy">Default</span>
+                )}
               </div>
-            )}
-
-            <div className="mb-4">
-              <h3 className="text-lg font-bold text-brand-plum">{address.name}</h3>
-              <p className="text-brand-plum/60">{address.phone}</p>
-            </div>
-
-            <div className="text-gray-700 space-y-1 mb-6">
-              <p>{address.street}</p>
-              <p>{address.city}, {address.state} {address.zipCode}</p>
-              <p>{address.country}</p>
-            </div>
-
-            <div className="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2">
-              <button
-                onClick={() => {
-                  setEditingId(address.id);
-                  setShowForm(true);
-                }}
-                className="flex-1 py-2 border border-brand-burgundy/20 text-brand-plum font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
-              >
-                Edit
-              </button>
-              {!address.isDefault && (
+              <div className="text-sm text-brand-plum/70 font-light space-y-0.5 mb-4">
+                <p>{address.street}</p>
+                <p>
+                  {address.city}, {address.state} {address.zipCode}
+                </p>
+                <p>{address.country}</p>
+              </div>
+              <div className="flex flex-wrap gap-2">
                 <button
-                  onClick={() => setDefault(address.id)}
-                  className="flex-1 py-2 border border-brand-burgundy text-brand-burgundy font-medium hover:bg-brand-latte/40 transition-colors whitespace-nowrap"
+                  type="button"
+                  onClick={() => {
+                    setEditingId(address.id);
+                    setShowForm(true);
+                  }}
+                  className="text-[11px] uppercase tracking-[0.14em] text-brand-burgundy border border-brand-burgundy/20 px-3 py-2 hover:bg-brand-latte/40"
                 >
-                  Set Default
+                  Edit
                 </button>
-              )}
-              <button
-                onClick={() => deleteAddress(address.id)}
-                className="px-4 py-2 border border-red-600 text-red-600 font-medium hover:bg-red-50 transition-colors whitespace-nowrap"
-              >
-                <i className="ri-delete-bin-line"></i>
-              </button>
+                {!address.isDefault && (
+                  <button
+                    type="button"
+                    onClick={() => setDefault(address.id)}
+                    className="text-[11px] uppercase tracking-[0.14em] text-brand-plum/60 border border-brand-burgundy/15 px-3 py-2 hover:text-brand-burgundy"
+                  >
+                    Set default
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={() => deleteAddress(address.id)}
+                  className="text-[11px] uppercase tracking-[0.14em] text-brand-burgundy/50 border border-brand-burgundy/10 px-3 py-2 hover:border-brand-burgundy/30"
+                >
+                  Remove
+                </button>
+              </div>
             </div>
-          </div>
-        ))}
-      </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

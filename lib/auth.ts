@@ -1,4 +1,5 @@
 import { supabaseAdmin } from './supabase-admin';
+import { canAccessAdmin } from './admin-permissions';
 
 /**
  * Shared server-side authentication utilities.
@@ -9,6 +10,7 @@ export interface AuthResult {
     authenticated: boolean;
     user?: any;
     role?: string;
+    permissions?: string[];
     error?: string;
 }
 
@@ -24,13 +26,21 @@ export function getAuthToken(request: Request): string | null {
     return match ? decodeURIComponent(match[1].trim()) : null;
 }
 
+function normalizePermissions(raw: unknown): string[] {
+    if (Array.isArray(raw)) return raw.map(String);
+    return [];
+}
+
 /**
  * Verify that the request has a valid Supabase session
- * and optionally check for admin/staff role.
+ * and optionally check for admin/staff access.
+ *
+ * - requireAdmin: full store owner only (role === 'admin')
+ * - requireAdminAccess: owner OR staff with at least one permission
  */
 export async function verifyAuth(
     request: Request,
-    options: { requireAdmin?: boolean } = {}
+    options: { requireAdmin?: boolean; requireAdminAccess?: boolean } = {}
 ): Promise<AuthResult> {
     const token = getAuthToken(request);
 
@@ -45,10 +55,10 @@ export async function verifyAuth(
             return { authenticated: false, error: 'Invalid or expired token' };
         }
 
-        if (options.requireAdmin) {
+        if (options.requireAdmin || options.requireAdminAccess) {
             const { data: profile, error: profileError } = await supabaseAdmin
                 .from('profiles')
-                .select('role')
+                .select('role, admin_permissions')
                 .eq('id', user.id)
                 .single();
 
@@ -56,11 +66,21 @@ export async function verifyAuth(
                 return { authenticated: false, error: 'Could not verify user role' };
             }
 
-            if (profile.role !== 'admin') {
+            const permissions = normalizePermissions(profile.admin_permissions);
+
+            if (options.requireAdmin) {
+                if (profile.role !== 'admin') {
+                    return { authenticated: false, error: 'Admin access required' };
+                }
+                return { authenticated: true, user, role: profile.role, permissions };
+            }
+
+            // requireAdminAccess
+            if (!canAccessAdmin(profile.role, permissions)) {
                 return { authenticated: false, error: 'Admin access required' };
             }
 
-            return { authenticated: true, user, role: profile.role };
+            return { authenticated: true, user, role: profile.role, permissions };
         }
 
         return { authenticated: true, user };
@@ -72,6 +92,7 @@ export async function verifyAuth(
 /**
  * Verify admin auth for server actions.
  * Requires passing the auth token from the client.
+ * Accepts full admin or staff with permissions.
  */
 export async function verifyAdminToken(token: string): Promise<AuthResult> {
     if (!token) {
@@ -87,7 +108,7 @@ export async function verifyAdminToken(token: string): Promise<AuthResult> {
 
         const { data: profile, error: profileError } = await supabaseAdmin
             .from('profiles')
-            .select('role')
+            .select('role, admin_permissions')
             .eq('id', user.id)
             .single();
 
@@ -95,11 +116,13 @@ export async function verifyAdminToken(token: string): Promise<AuthResult> {
             return { authenticated: false, error: 'Could not verify role' };
         }
 
-        if (profile.role !== 'admin') {
+        const permissions = normalizePermissions(profile.admin_permissions);
+
+        if (!canAccessAdmin(profile.role, permissions)) {
             return { authenticated: false, error: 'Admin access required' };
         }
 
-        return { authenticated: true, user, role: profile.role };
+        return { authenticated: true, user, role: profile.role, permissions };
     } catch (err: any) {
         return { authenticated: false, error: err.message || 'Auth failed' };
     }

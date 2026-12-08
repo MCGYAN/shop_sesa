@@ -154,6 +154,36 @@ export async function POST(request: Request) {
         }
 
         // ============================================================
+        // momo_checkout, public (fired right after a guest/customer places
+        // a manual MoMo order) but verified the same way as order_created:
+        // the order must actually exist and be recent.
+        // ============================================================
+        if (type === 'momo_checkout') {
+            const orderRef = payload.order_number || payload.id;
+            if (!orderRef) {
+                return NextResponse.json({ error: 'Missing order identifier' }, { status: 400 });
+            }
+
+            const { data: order, error: orderError } = await supabaseAdmin
+                .from('orders')
+                .select('*')
+                .or(`order_number.eq.${orderRef},id.eq.${orderRef}`)
+                .single();
+
+            if (orderError || !order) {
+                return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+            }
+
+            const orderAge = Date.now() - new Date(order.created_at).getTime();
+            if (orderAge > 10 * 60 * 1000) {
+                return NextResponse.json({ error: 'Payment link can only be sent for recent orders' }, { status: 400 });
+            }
+
+            await sendPaymentLink(order);
+            return NextResponse.json({ success: true, message: 'MoMo payment instructions sent' });
+        }
+
+        // ============================================================
         // campaign, admin only, with HTML sanitization
         // ============================================================
         if (type === 'campaign') {

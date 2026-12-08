@@ -109,7 +109,7 @@ function OrderSuccessContent() {
   // Use a fallback or nice error if order not found
   if (!order) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-brand-cream">
+      <main className="min-h-screen flex items-center justify-center bg-gray-50">
         <div className="text-center">
           <i className="ri-error-warning-line text-4xl text-red-500 mb-4 block"></i>
           <h1 className="text-2xl font-bold text-gray-900 mb-2">Order Not Found</h1>

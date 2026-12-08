@@ -5,6 +5,32 @@ import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import {
+  ADMIN_PERMISSIONS,
+  canAccessAdmin,
+  hasPermission,
+  permissionForPath,
+  type AdminPermissionKey,
+} from '@/lib/admin-permissions';
+
+const MENU_ICONS: Record<string, string> = {
+  dashboard: 'ri-dashboard-line',
+  orders: 'ri-shopping-bag-line',
+  pos: 'ri-store-3-line',
+  products: 'ri-box-3-line',
+  categories: 'ri-folder-line',
+  customers: 'ri-group-line',
+  waitlist: 'ri-notification-badge-line',
+  reviews: 'ri-chat-smile-2-line',
+  inventory: 'ri-stack-line',
+  analytics: 'ri-bar-chart-line',
+  coupons: 'ri-coupon-2-line',
+  payments: 'ri-bank-card-line',
+  team: 'ri-team-line',
+  'customer-insights': 'ri-user-search-line',
+  notifications: 'ri-notification-3-line',
+  modules: 'ri-puzzle-line',
+};
 
 export default function AdminLayout({
   children,
@@ -19,6 +45,7 @@ export default function AdminLayout({
   const [showUserMenu, setShowUserMenu] = useState(false);
   const [user, setUser] = useState<any>(null);
   const [userRole, setUserRole] = useState<string | null>(null);
+  const [permissions, setPermissions] = useState<string[]>([]);
   const [enabledModules, setEnabledModules] = useState<string[]>([]);
 
   useEffect(() => {
@@ -40,7 +67,7 @@ export default function AdminLayout({
 
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
-        .select('role')
+        .select('role, admin_permissions')
         .eq('id', session.user.id)
         .single();
 
@@ -49,7 +76,11 @@ export default function AdminLayout({
         return;
       }
 
-      if (profile.role !== 'admin') {
+      const perms = Array.isArray(profile.admin_permissions)
+        ? profile.admin_permissions.map(String)
+        : [];
+
+      if (!canAccessAdmin(profile.role, perms)) {
         document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax';
         await supabase.auth.signOut();
         router.push('/admin/login?error=unauthorized');
@@ -58,8 +89,21 @@ export default function AdminLayout({
 
       setUser(session.user);
       setUserRole(profile.role);
+      setPermissions(perms);
       setIsAuthenticated(true);
       setIsLoading(false);
+
+      // Redirect staff away from pages they cannot access
+      const needed = permissionForPath(pathname);
+      if (needed && !hasPermission(profile.role, perms, needed)) {
+        const firstAllowed =
+          profile.role === 'admin'
+            ? '/admin'
+            : ADMIN_PERMISSIONS.find((p) => perms.includes(p.key))?.path || '/admin/login';
+        if (firstAllowed !== pathname) {
+          router.replace(firstAllowed === '/admin/login' ? '/admin/login?error=unauthorized' : firstAllowed);
+        }
+      }
     }
 
     checkAuth();
@@ -125,27 +169,18 @@ export default function AdminLayout({
     );
   }
 
-  const menuItems = [
-    { title: 'Dashboard', icon: 'ri-dashboard-line', path: '/admin', exact: true },
-    { title: 'Orders', icon: 'ri-shopping-bag-line', path: '/admin/orders' },
-    { title: 'POS System', icon: 'ri-store-3-line', path: '/admin/pos' },
-    { title: 'Products', icon: 'ri-box-3-line', path: '/admin/products' },
-    { title: 'Categories', icon: 'ri-folder-line', path: '/admin/categories' },
-    { title: 'Customers', icon: 'ri-group-line', path: '/admin/customers' },
-    { title: 'Reviews', icon: 'ri-chat-smile-2-line', path: '/admin/reviews' },
-    { title: 'Inventory', icon: 'ri-stack-line', path: '/admin/inventory' },
-    { title: 'Analytics', icon: 'ri-bar-chart-line', path: '/admin/analytics' },
-    { title: 'Coupons', icon: 'ri-coupon-2-line', path: '/admin/coupons' },
-    { title: 'Customer Insights', icon: 'ri-user-search-line', path: '/admin/customer-insights', moduleId: 'customer-insights' },
-    { title: 'Notifications', icon: 'ri-notification-3-line', path: '/admin/notifications', moduleId: 'notifications' },
-    { title: 'SMS Debugger', icon: 'ri-message-2-line', path: '/admin/test-sms' },
-    { title: 'Modules', icon: 'ri-puzzle-line', path: '/admin/modules' },
-  ];
-
-  const visibleMenuItems = menuItems.filter((item) => {
-    if (!('moduleId' in item) || !item.moduleId) return true;
-    return enabledModules.includes(item.moduleId as string);
-  });
+  const visibleMenuItems = ADMIN_PERMISSIONS.filter((item) => {
+    if ('moduleId' in item && item.moduleId && !enabledModules.includes(item.moduleId)) {
+      return false;
+    }
+    return hasPermission(userRole, permissions, item.key);
+  }).map((item) => ({
+    title: item.label,
+    icon: MENU_ICONS[item.key] || 'ri-circle-line',
+    path: item.path,
+    exact: 'exact' in item ? !!item.exact : false,
+    key: item.key as AdminPermissionKey,
+  }));
 
   if (pathname === '/admin/login') {
     return <>{children}</>;
@@ -235,7 +270,7 @@ export default function AdminLayout({
                   </div>
                   <div className="text-left hidden md:block">
                     <p className="text-[11px] uppercase tracking-[0.16em] text-brand-burgundy font-medium">
-                      {userRole || 'Admin'}
+                      {userRole === 'admin' ? 'Owner' : 'Staff'}
                     </p>
                     <p className="text-[11px] text-brand-mocha/60 max-w-[140px] truncate">{user?.email}</p>
                   </div>

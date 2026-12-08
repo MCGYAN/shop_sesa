@@ -275,15 +275,23 @@ export default function AdminCustomersPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 className="font-serif text-3xl md:text-4xl text-brand-burgundy italic font-light">Customers</h1>
           <p className="text-brand-burgundy/60 mt-1">Manage your customer base and relationships</p>
         </div>
-        <button className="bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer">
-          <i className="ri-download-line mr-2"></i>
-          Export Customers
-        </button>
+        <div className="flex flex-wrap gap-3">
+          <Link
+            href="/admin/customers/waitlist"
+            className="border border-brand-burgundy/25 text-brand-burgundy px-5 py-3 text-[11px] uppercase tracking-[0.16em] hover:bg-brand-burgundy hover:text-brand-cream transition-colors"
+          >
+            Waitlist
+          </Link>
+          <button className="bg-brand-burgundy hover:bg-brand-burgundy/90 text-brand-cream px-6 py-3 font-medium tracking-wide transition-colors whitespace-nowrap cursor-pointer">
+            <i className="ri-download-line mr-2"></i>
+            Export Customers
+          </button>
+        </div>
       </div>
 
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">

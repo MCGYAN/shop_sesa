@@ -46,6 +46,8 @@ interface ProductCardProps {
   rating?: number;
   reviewCount?: number;
   badge?: string;
+  /** Product purchase mode from metadata.availability */
+  availability?: 'instock' | 'preorder' | 'waitlist';
   inStock?: boolean;
   maxStock?: number;
   moq?: number;
@@ -62,6 +64,7 @@ export default function ProductCard({
   originalPrice,
   image,
   badge,
+  availability = 'instock',
   inStock = true,
   maxStock = 50,
   moq = 1,
@@ -69,6 +72,13 @@ export default function ProductCard({
   minVariantPrice,
   colorVariants = [],
 }: ProductCardProps) {
+  const statusBadge =
+    availability === 'preorder'
+      ? 'Pre-order'
+      : availability === 'waitlist'
+        ? 'Waitlist'
+        : badge;
+  const canQuickAdd = inStock && availability !== 'waitlist';
   const { addToCart } = useCart();
   const [activeColor, setActiveColor] = useState<string | null>(null);
   const displayPrice = hasVariants && minVariantPrice ? minVariantPrice : price;
@@ -113,31 +123,30 @@ export default function ProductCard({
         <div className="absolute inset-0 z-[1] bg-gradient-to-t from-brand-plum/25 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-active:opacity-100 group-hover:opacity-100 pointer-events-none" />
 
         <div className="absolute top-3 left-3 flex flex-col gap-2">
-          {badge && (
-            <span className="glass-cream text-brand-plum border border-white/50 text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1.5 rounded-full">
-              {badge}
+          {statusBadge && (
+            <span className="bg-brand-cream/95 text-brand-burgundy border border-brand-burgundy/15 text-[10px] uppercase tracking-[0.18em] font-medium px-3 py-1.5">
+              {statusBadge}
             </span>
           )}
-          {discount > 0 && (
-            <span className="bg-brand-plum text-brand-cream text-[10px] uppercase tracking-[0.18em] font-bold px-3 py-1.5 rounded-full">
+          {discount > 0 && availability === 'instock' && (
+            <span className="bg-brand-burgundy text-brand-cream text-[10px] uppercase tracking-[0.18em] font-medium px-3 py-1.5">
               -{discount}%
             </span>
           )}
         </div>
 
-        {!inStock && (
+        {!inStock && availability !== 'waitlist' && availability !== 'preorder' && (
           <div className="absolute inset-0 bg-brand-cream/70 backdrop-blur-[2px] flex items-center justify-center">
-            <span className="bg-brand-plum text-brand-cream px-5 py-2 rounded-full text-xs font-semibold tracking-wide uppercase">
+            <span className="bg-brand-burgundy text-brand-cream px-5 py-2 text-xs font-medium tracking-wide uppercase">
               Sold out
             </span>
           </div>
         )}
 
-        {inStock && (
+        {canQuickAdd && (
           <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-boutique hidden lg:block">
             {hasVariants ? (
-              <span className="w-full glass-plum text-brand-cream py-3 rounded-full font-semibold text-sm shadow-boutique flex items-center justify-center gap-2">
-                <i className="ri-sparkling-2-line" />
+              <span className="w-full bg-brand-burgundy/95 text-brand-cream py-3 font-medium text-sm flex items-center justify-center gap-2">
                 View options
               </span>
             ) : (
@@ -146,10 +155,14 @@ export default function ProductCard({
                   e.preventDefault();
                   addToCart({ id, name, price, image, quantity: moq, slug, maxStock, moq });
                 }}
-                className="w-full bg-brand-plum text-brand-cream hover:bg-brand-dark py-3 rounded-full font-semibold text-sm shadow-boutique transition-all flex items-center justify-center gap-2"
+                className="w-full bg-brand-burgundy text-brand-cream hover:bg-brand-plum py-3 font-medium text-sm transition-all flex items-center justify-center gap-2"
               >
                 <i className="ri-shopping-bag-3-line" />
-                {moq > 1 ? `Add ${moq}` : 'Quick add'}
+                {availability === 'preorder'
+                  ? 'Pre-order'
+                  : moq > 1
+                    ? `Add ${moq}`
+                    : 'Quick add'}
               </button>
             )}
           </div>
@@ -199,20 +212,31 @@ export default function ProductCard({
         </div>
 
         <div className="mt-auto pt-1 lg:hidden">
-          {hasVariants ? (
+          {availability === 'waitlist' ? (
             <Link
               href={`/product/${slug}`}
-              className="w-full border border-brand-rose/25 text-brand-plum py-2.5 rounded-full text-sm font-semibold hover:bg-brand-latte/50 transition-colors flex items-center justify-center gap-1"
+              className="w-full border border-brand-burgundy/25 text-brand-burgundy py-2.5 text-sm font-medium hover:bg-brand-latte/50 transition-colors flex items-center justify-center gap-1"
+            >
+              Join waitlist
+            </Link>
+          ) : hasVariants ? (
+            <Link
+              href={`/product/${slug}`}
+              className="w-full border border-brand-burgundy/25 text-brand-plum py-2.5 text-sm font-medium hover:bg-brand-latte/50 transition-colors flex items-center justify-center gap-1"
             >
               View options
             </Link>
           ) : (
             <button
               onClick={() => addToCart({ id, name, price, image, quantity: moq, slug, maxStock, moq })}
-              disabled={!inStock}
-              className="w-full bg-brand-plum text-brand-cream py-2.5 rounded-full text-sm font-semibold hover:bg-brand-dark transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              disabled={!canQuickAdd}
+              className="w-full bg-brand-burgundy text-brand-cream py-2.5 text-sm font-medium hover:bg-brand-plum transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
-              {moq > 1 ? `Add ${moq}` : 'Add to bag'}
+              {availability === 'preorder'
+                ? 'Pre-order'
+                : moq > 1
+                  ? `Add ${moq}`
+                  : 'Add to bag'}
             </button>
           )}
         </div>

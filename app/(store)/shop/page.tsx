@@ -29,6 +29,7 @@ function ShopContent() {
 
   // Filters
   const [selectedCategory, setSelectedCategory] = useState('all');
+  const [availabilityFilter, setAvailabilityFilter] = useState<'all' | 'instock' | 'preorder' | 'waitlist'>('all');
   const [priceRange, setPriceRange] = useState([0, 5000]);
   const [selectedRating, setSelectedRating] = useState(0);
   const [sortBy, setSortBy] = useState('popular');
@@ -40,9 +41,13 @@ function ShopContent() {
   useEffect(() => {
     const category = searchParams.get('category');
     const sort = searchParams.get('sort');
+    const status = searchParams.get('status');
 
     if (category) setSelectedCategory(category);
     if (sort) setSortBy(sort);
+    if (status === 'instock' || status === 'preorder' || status === 'waitlist') {
+      setAvailabilityFilter(status);
+    }
   }, [searchParams]);
 
   // Fetch Categories
@@ -92,7 +97,7 @@ function ShopContent() {
         }
 
         // Build cache key from all filter params
-        const cacheKey = `shop:${selectedCategory}:${search || ''}:${priceRange.join('-')}:${selectedRating}:${sortBy}:${page}`;
+        const cacheKey = `shop:${selectedCategory}:${availabilityFilter}:${search || ''}:${priceRange.join('-')}:${selectedRating}:${sortBy}:${page}`;
 
         const { data, count, error } = await cachedQuery<{ data: any; count: any; error: any }>(
           cacheKey,
@@ -110,6 +115,17 @@ function ShopContent() {
             // Search
             if (search) {
               query = query.ilike('name', `%${search}%`);
+            }
+
+            // Availability / status filter (metadata.availability)
+            if (availabilityFilter === 'preorder') {
+              query = query.contains('metadata', { availability: 'preorder' });
+            } else if (availabilityFilter === 'waitlist') {
+              query = query.contains('metadata', { availability: 'waitlist' });
+            } else if (availabilityFilter === 'instock') {
+              query = query.or(
+                'metadata->>availability.is.null,metadata->>availability.eq.instock'
+              );
             }
 
             // Category Filter with Subcategories
@@ -191,6 +207,11 @@ function ShopContent() {
               }
             }
 
+            const availability =
+              p.metadata?.availability === 'preorder' || p.metadata?.availability === 'waitlist'
+                ? p.metadata.availability
+                : 'instock';
+
             return {
               id: p.id,           // Product UUID for cart/orders
               slug: p.slug,       // Slug for navigation
@@ -201,7 +222,8 @@ function ShopContent() {
               rating: p.rating_avg || 0,
               reviewCount: 0, // Need to implement reviews relation
               badge: p.compare_at_price > p.price ? 'Sale' : undefined, // Simple badge logic
-              inStock: effectiveStock > 0,
+              availability,
+              inStock: availability === 'waitlist' ? false : effectiveStock > 0 || availability === 'preorder',
               maxStock: effectiveStock || 50,
               moq: p.moq || 1,
               category: p.categories?.name,
@@ -221,7 +243,7 @@ function ShopContent() {
     }
 
     fetchProducts();
-  }, [selectedCategory, priceRange, selectedRating, sortBy, page, searchParams, categories]);
+  }, [selectedCategory, availabilityFilter, priceRange, selectedRating, sortBy, page, searchParams, categories]);
 
   const totalPages = Math.ceil(totalProducts / productsPerPage);
 
@@ -325,6 +347,38 @@ function ShopContent() {
                             </div>
                           );
                         })}
+                      </div>
+                    </div>
+
+                    <div className="boutique-divider" />
+
+                    <div>
+                      <h3 className="boutique-section-eyebrow mb-4">Availability</h3>
+                      <div className="space-y-1">
+                        {(
+                          [
+                            { id: 'all', label: 'All' },
+                            { id: 'instock', label: 'In stock' },
+                            { id: 'preorder', label: 'Pre-order' },
+                            { id: 'waitlist', label: 'Waitlist' },
+                          ] as const
+                        ).map((opt) => (
+                          <button
+                            key={opt.id}
+                            type="button"
+                            onClick={() => {
+                              setAvailabilityFilter(opt.id);
+                              setPage(1);
+                            }}
+                            className={`w-full text-left px-4 py-2.5 text-sm transition-all border-b ${
+                              availabilityFilter === opt.id
+                                ? 'text-brand-burgundy border-brand-burgundy font-medium'
+                                : 'text-brand-plum/70 border-transparent hover:text-brand-burgundy'
+                            }`}
+                          >
+                            {opt.label}
+                          </button>
+                        ))}
                       </div>
                     </div>
 
@@ -440,6 +494,7 @@ function ShopContent() {
                       <button
                         onClick={() => {
                           setSelectedCategory('all');
+                          setAvailabilityFilter('all');
                           setPriceRange([0, 5000]);
                           setSelectedRating(0);
                           setPage(1);

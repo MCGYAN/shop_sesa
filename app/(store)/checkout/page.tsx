@@ -9,6 +9,10 @@ import { useCart } from '@/context/CartContext';
 import { supabase } from '@/lib/supabase';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { useRecaptcha } from '@/hooks/useRecaptcha';
+import {
+  MOMO_NUMBER_DISPLAY,
+  MOMO_PAYMENT_WINDOW_MINUTES,
+} from '@/lib/site-brand';
 
 export default function CheckoutPage() {
   usePageTitle('Checkout');
@@ -55,7 +59,7 @@ export default function CheckoutPage() {
   ];
 
   const [deliveryMethod, setDeliveryMethod] = useState('pickup');
-  const [paymentMethod, setPaymentMethod] = useState('moolre');
+  const [paymentMethod, setPaymentMethod] = useState('momo');
   const [errors, setErrors] = useState<any>({});
 
 
@@ -115,7 +119,6 @@ export default function CheckoutPage() {
   };
 
   const handleContinueToPayment = async () => {
-    // Skip step 3 and directly initiate payment with default method (Moolre/Mobile Money)
     await handlePlaceOrder();
   };
 
@@ -143,52 +146,37 @@ export default function CheckoutPage() {
       const trackingId = Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
       const trackingNumber = `SLI-${trackingId}`;
 
-      // 1. Create Order
-      const { data: order, error: orderError } = await supabase
-        .from('orders')
-        .insert([{
-          order_number: orderNumber,
-          user_id: user?.id || null, // Capture user_id if logged in
-          email: shippingData.email,
-          phone: shippingData.phone,
-          status: 'pending',
-          payment_status: 'pending',
-          currency: 'GHS',
-          subtotal: subtotal,
-          tax_total: tax,
-          shipping_total: shippingCost,
-          discount_total: 0,
-          total: total,
-          shipping_method: deliveryMethod,
-          payment_method: paymentMethod,
-          shipping_address: shippingData,
-          billing_address: shippingData, // Using same for now
-          metadata: {
-            guest_checkout: !user,
-            first_name: shippingData.firstName,
-            last_name: shippingData.lastName,
-            tracking_number: trackingNumber
-          }
-        }])
-        .select()
-        .single();
+      const payToken =
+        typeof crypto !== 'undefined' && 'randomUUID' in crypto
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
+      const paymentDueAt = new Date(
+        Date.now() + MOMO_PAYMENT_WINDOW_MINUTES * 60 * 1000
+      ).toISOString();
 
-      if (orderError) throw orderError;
+      const isValidUUID = (str: string) =>
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
 
-      // 2. Create Order Items (with UUID validation)
-      // Helper to check if string is a valid UUID
-      const isValidUUID = (str: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
-      
-      // Build order items, resolving slugs to UUIDs if needed
-      const orderItems = [];
-      
-      // Batch-fetch product metadata (for preorder_shipping etc.)
-      const productIds = cart.map(item => item.id).filter(id => isValidUUID(id));
-      const { data: productsData } = productIds.length > 0
-        ? await supabase.from('products').select('id, metadata').in('id', productIds)
-        : { data: [] };
-      const productMetaMap = new Map((productsData || []).map((p: any) => [p.id, p.metadata]));
-      
+      const orderItems: {
+        order_id?: string;
+        product_id: string;
+        product_name: string;
+        variant_name?: string;
+        quantity: number;
+        unit_price: number;
+        total_price: number;
+        metadata: Record<string, unknown>;
+      }[] = [];
+
+      const productIds = cart.map((item) => item.id).filter((id) => isValidUUID(id));
+      const { data: productsData } =
+        productIds.length > 0
+          ? await supabase.from('products').select('id, metadata').in('id', productIds)
+          : { data: [] };
+      const productMetaMap = new Map((productsData || []).map((p: { id: string; metadata: unknown }) => [p.id, p.metadata]));
+
+      let isPreorder = false;
+
       for (const item of cart) {
         let productId = item.id;
         
@@ -208,10 +196,12 @@ export default function CheckoutPage() {
           }
         }
         
-        const prodMeta = productMetaMap.get(productId);
-        
+        const prodMeta = productMetaMap.get(productId) as { availability?: string; preorder_shipping?: string } | undefined;
+        if (prodMeta?.availability === 'preorder') {
+          isPreorder = true;
+        }
+
         orderItems.push({
-          order_id: order.id,
           product_id: productId,
           product_name: item.name,
           variant_name: item.variant,
@@ -221,14 +211,73 @@ export default function CheckoutPage() {
           metadata: {
             image: item.image,
             slug: item.slug,
-            preorder_shipping: prodMeta?.preorder_shipping || null
-          }
+            preorder_shipping: prodMeta?.preorder_shipping || null,
+          },
         });
       }
 
-      const { error: itemsError } = await supabase
-        .from('order_items')
-        .insert(orderItems);
+      // Snapshot MoMo/bank details from admin settings onto the order
+      let paymentSnap: Record<string, string | null> = {};
+      try {
+        const payRes = await fetch('/api/storefront/payment-details');
+        if (payRes.ok) {
+          const pay = await payRes.json();
+          paymentSnap = {
+            momo_network: pay.momo_network || null,
+            momo_number: pay.momo_number || null,
+            momo_number_display: pay.momo_number_display || null,
+            momo_account_name: pay.momo_account_name || null,
+            bank_name: pay.bank_name || null,
+            bank_account_number: pay.bank_account_number || null,
+            bank_account_name: pay.bank_account_name || null,
+          };
+        }
+      } catch {
+        /* fallbacks on pay page */
+      }
+
+      const { data: order, error: orderError } = await supabase
+        .from('orders')
+        .insert([
+          {
+            order_number: orderNumber,
+            user_id: user?.id || null,
+            email: shippingData.email,
+            phone: shippingData.phone,
+            status: 'awaiting_payment',
+            payment_status: 'pending',
+            currency: 'GHS',
+            subtotal: subtotal,
+            tax_total: tax,
+            shipping_total: shippingCost,
+            discount_total: 0,
+            total: total,
+            shipping_method: deliveryMethod,
+            payment_method: 'momo',
+            payment_provider: 'manual_momo',
+            shipping_address: shippingData,
+            billing_address: shippingData,
+            metadata: {
+              guest_checkout: !user,
+              first_name: shippingData.firstName,
+              last_name: shippingData.lastName,
+              tracking_number: trackingNumber,
+              pay_token: payToken,
+              payment_due_at: paymentDueAt,
+              payment_deadline: paymentDueAt,
+              ...paymentSnap,
+              ...(isPreorder ? { is_preorder: true } : {}),
+            },
+          },
+        ])
+        .select()
+        .single();
+
+      if (orderError) throw orderError;
+
+      const orderItemsWithId = orderItems.map((row) => ({ ...row, order_id: order.id }));
+
+      const { error: itemsError } = await supabase.from('order_items').insert(orderItemsWithId);
 
       if (itemsError) throw itemsError;
 
@@ -246,55 +295,21 @@ export default function CheckoutPage() {
         p_address: shippingData
       });
 
-      // 4. Handle Payment Redirects or Completion
-      if (paymentMethod === 'moolre') {
-        try {
-          // Payment link reminder will be sent automatically after 15 mins if unpaid (via cron)
+      const payPath = `/pay/${order.id}?key=${encodeURIComponent(payToken)}`;
 
-          const paymentRes = await fetch('/api/payment/moolre', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              orderId: orderNumber,
-              amount: total,
-              customerEmail: shippingData.email
-            })
-          });
-
-          const paymentResult = await paymentRes.json();
-
-          if (!paymentResult.success) {
-            throw new Error(paymentResult.message || 'Payment initialization failed');
-          }
-
-          // Clear cart before redirecting
-          clearCart();
-
-          // Redirect to Moolre
-          window.location.href = paymentResult.url;
-          return;
-
-        } catch (paymentErr: any) {
-          console.error('Payment Error:', paymentErr);
-          alert('Failed to initialize payment: ' + paymentErr.message);
-          setIsLoading(false);
-          return; // Stop execution
-        }
-      }
-
-      // 5. Send Notifications (For COD or others)
+      // Guest/customer gets a branded email with MoMo payment instructions
+      // and their payment link (no gateway redirect for manual MoMo orders).
       fetch('/api/notifications', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          type: 'order_created',
-          payload: order
-        })
-      }).catch(err => console.error('Notification trigger error:', err));
+          type: 'momo_checkout',
+          payload: order,
+        }),
+      }).catch((err) => console.error('Notification trigger error:', err));
 
-      // 6. Clear Cart & Redirect (For COD)
       clearCart();
-      router.push(`/order-success?order=${orderNumber}`);
+      router.push(payPath);
 
     } catch (err: any) {
       console.error('Checkout error:', err);
@@ -522,7 +537,10 @@ export default function CheckoutPage() {
             {currentStep === 2 && (
               <>
                 <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 mb-6">
-                  <h2 className="font-serif italic text-xl text-brand-burgundy mb-6">Delivery Method</h2>
+                  <h2 className="font-serif italic text-xl text-brand-burgundy mb-2">Delivery Method</h2>
+                  <p className="text-sm text-brand-plum/60 mb-6">
+                    Next you&apos;ll pay via MTN MoMo to {MOMO_NUMBER_DISPLAY} — you have {MOMO_PAYMENT_WINDOW_MINUTES} minutes to complete transfer.
+                  </p>
                   <div className="space-y-4">
                     <label className={`flex items-center justify-between p-4 border rounded-sm cursor-pointer transition-colors ${deliveryMethod === 'pickup' ? 'border-brand-burgundy bg-brand-latte/30' : 'border-brand-burgundy/15 hover:border-brand-burgundy/40'
                       }`}>
@@ -610,7 +628,7 @@ export default function CheckoutPage() {
                           Processing...
                         </>
                       ) : (
-                        'Pay with Mobile Money'
+                        'Place order & pay with MoMo'
                       )}
                     </button>
                   </div>

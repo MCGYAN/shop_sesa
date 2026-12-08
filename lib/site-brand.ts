@@ -31,9 +31,23 @@ export const CONTACT_PHONE_SECONDARY = '';
 export const CONTACT_PHONE_SECONDARY_DISPLAY = '';
 /** WhatsApp number with country code, no + (Ghana 059… → 23359…) */
 export const WHATSAPP_URL = 'https://wa.me/233597558398';
+/** Manual MTN MoMo checkout (no payment gateway) */
+export const MOMO_NETWORK = 'MTN';
+export const MOMO_NUMBER = '0597558398';
+export const MOMO_NUMBER_DISPLAY = '059 755 8398';
+export const MOMO_ACCOUNT_NAME = 'AGYEI AFIA ADUTWUMWAA';
+export const MOMO_PAYMENT_WINDOW_MINUTES = 60;
 export const BUSINESS_ADDRESS = 'Ghana';
 export const BUSINESS_CITY = 'Accra';
 export const BUSINESS_COUNTRY = 'Ghana';
+
+/** Product purchase modes for storefront + admin */
+export const PRODUCT_AVAILABILITY = {
+  instock: 'instock',
+  preorder: 'preorder',
+  waitlist: 'waitlist',
+} as const;
+export type ProductAvailability = (typeof PRODUCT_AVAILABILITY)[keyof typeof PRODUCT_AVAILABILITY];
 
 export const LOGO_VERSION = '2';
 export const LOGO_PATH = `/logo.png?v=${LOGO_VERSION}`;
