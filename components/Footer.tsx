@@ -123,22 +123,6 @@ export default function Footer() {
 
           <div className="flex flex-col items-center gap-1 text-[11px] text-brand-plum/55 mb-3">
             <p>{contactAddress}</p>
-            {WHATSAPP_URL ? (
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="hover:text-brand-burgundy transition-colors"
-              >
-                {CONTACT_PHONE_DISPLAY}
-              </a>
-            ) : CONTACT_PHONE ? (
-              <a href={`tel:${CONTACT_PHONE}`} className="hover:text-brand-burgundy transition-colors">
-                {CONTACT_PHONE_DISPLAY}
-              </a>
-            ) : (
-              <span>{CONTACT_PHONE_DISPLAY}</span>
-            )}
             <a href={`mailto:${contactEmail}`} className="hover:text-brand-burgundy transition-colors">
               {contactEmail}
             </a>
