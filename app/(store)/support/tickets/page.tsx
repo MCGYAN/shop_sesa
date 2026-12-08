@@ -47,9 +47,9 @@ export default function MyTicketsPage() {
 
   const getStatusColor = (status: string) => {
     switch (status) {
-      case 'open': return 'bg-blue-100 text-blue-700';
-      case 'in_progress': return 'bg-amber-100 text-amber-700';
-      case 'resolved': return 'bg-blue-100 text-blue-700';
+      case 'open': return 'bg-brand-latte/50 text-brand-burgundy';
+      case 'in_progress': return 'bg-brand-gold/15 text-brand-mocha';
+      case 'resolved': return 'bg-brand-latte/50 text-brand-burgundy';
       default: return 'bg-gray-100 text-gray-700';
     }
   };
@@ -57,7 +57,7 @@ export default function MyTicketsPage() {
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'high': return 'text-red-700';
-      case 'normal': return 'text-blue-700';
+      case 'normal': return 'text-brand-burgundy';
       case 'low': return 'text-gray-700';
       default: return 'text-gray-700';
     }
@@ -66,16 +66,16 @@ export default function MyTicketsPage() {
   return (
     <>
       <Header />
-      <main className="min-h-screen bg-gray-50 py-12">
+      <main className="min-h-screen bg-brand-cream py-12">
         <div className="max-w-7xl mx-auto px-4">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-2">My Support Tickets</h1>
+              <h1 className="font-serif text-3xl italic text-brand-burgundy mb-2">My Support Tickets</h1>
               <p className="text-gray-600">Track and manage your support requests</p>
             </div>
             <Link
               href="/support/ticket"
-              className="bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap"
+              className="boutique-btn-primary"
             >
               <i className="ri-add-line mr-2"></i>
               New Ticket
@@ -88,7 +88,7 @@ export default function MyTicketsPage() {
                 onClick={() => setSelectedFilter('all')}
                 className={`px-6 py-4 font-semibold whitespace-nowrap border-b-2 transition-colors ${
                   selectedFilter === 'all'
-                    ? 'border-blue-700 text-blue-700'
+                    ? 'border-brand-burgundy text-brand-burgundy'
                     : 'border-transparent text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -98,7 +98,7 @@ export default function MyTicketsPage() {
                 onClick={() => setSelectedFilter('open')}
                 className={`px-6 py-4 font-semibold whitespace-nowrap border-b-2 transition-colors ${
                   selectedFilter === 'open'
-                    ? 'border-blue-700 text-blue-700'
+                    ? 'border-brand-burgundy text-brand-burgundy'
                     : 'border-transparent text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -108,7 +108,7 @@ export default function MyTicketsPage() {
                 onClick={() => setSelectedFilter('in_progress')}
                 className={`px-6 py-4 font-semibold whitespace-nowrap border-b-2 transition-colors ${
                   selectedFilter === 'in_progress'
-                    ? 'border-blue-700 text-blue-700'
+                    ? 'border-brand-burgundy text-brand-burgundy'
                     : 'border-transparent text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -118,7 +118,7 @@ export default function MyTicketsPage() {
                 onClick={() => setSelectedFilter('resolved')}
                 className={`px-6 py-4 font-semibold whitespace-nowrap border-b-2 transition-colors ${
                   selectedFilter === 'resolved'
-                    ? 'border-blue-700 text-blue-700'
+                    ? 'border-brand-burgundy text-brand-burgundy'
                     : 'border-transparent text-gray-600 hover:text-gray-900'
                 }`}
               >
@@ -136,7 +136,7 @@ export default function MyTicketsPage() {
               <p className="text-gray-600 mb-6">You don't have any support tickets yet</p>
               <Link
                 href="/support/ticket"
-                className="inline-block bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap"
+                className="boutique-btn-primary"
               >
                 Create Your First Ticket
               </Link>
@@ -147,7 +147,7 @@ export default function MyTicketsPage() {
                 <Link
                   key={ticket.id}
                   href={`/support/tickets/${ticket.id}`}
-                  className="block bg-white rounded-xl shadow-sm p-6 hover:shadow-lg transition-all border-2 border-transparent hover:border-blue-700"
+                  className="block bg-white rounded-xl shadow-sm p-6 hover:shadow-lg transition-all border-2 border-transparent hover:border-brand-burgundy"
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="flex-1">
@@ -188,29 +188,29 @@ export default function MyTicketsPage() {
 
           <div className="mt-8 grid md:grid-cols-3 gap-6">
             <div className="bg-white rounded-xl shadow-sm p-6">
-              <div className="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-lg mb-4">
-                <i className="ri-time-line text-2xl text-blue-700"></i>
+              <div className="w-12 h-12 flex items-center justify-center bg-brand-latte/50 rounded-lg mb-4">
+                <i className="ri-time-line text-2xl text-brand-burgundy"></i>
               </div>
               <h3 className="font-bold text-gray-900 mb-2">Response Time</h3>
-              <p className="text-2xl font-bold text-blue-700 mb-1">24 hours</p>
+              <p className="text-2xl font-bold text-brand-burgundy mb-1">24 hours</p>
               <p className="text-sm text-gray-600">Average response time</p>
             </div>
 
             <div className="bg-white rounded-xl shadow-sm p-6">
-              <div className="w-12 h-12 flex items-center justify-center bg-blue-100 rounded-lg mb-4">
-                <i className="ri-checkbox-circle-line text-2xl text-blue-700"></i>
+              <div className="w-12 h-12 flex items-center justify-center bg-brand-latte/50 rounded-lg mb-4">
+                <i className="ri-checkbox-circle-line text-2xl text-brand-burgundy"></i>
               </div>
               <h3 className="font-bold text-gray-900 mb-2">Resolution Rate</h3>
-              <p className="text-2xl font-bold text-blue-700 mb-1">95%</p>
+              <p className="text-2xl font-bold text-brand-burgundy mb-1">95%</p>
               <p className="text-sm text-gray-600">First contact resolution</p>
             </div>
 
             <div className="bg-white rounded-xl shadow-sm p-6">
-              <div className="w-12 h-12 flex items-center justify-center bg-purple-100 rounded-lg mb-4">
-                <i className="ri-customer-service-line text-2xl text-purple-700"></i>
+              <div className="w-12 h-12 flex items-center justify-center bg-brand-latte/50 rounded-lg mb-4">
+                <i className="ri-customer-service-line text-2xl text-brand-burgundy"></i>
               </div>
               <h3 className="font-bold text-gray-900 mb-2">Support Hours</h3>
-              <p className="text-2xl font-bold text-purple-700 mb-1">24/7</p>
+              <p className="text-2xl font-bold text-brand-burgundy mb-1">24/7</p>
               <p className="text-sm text-gray-600">Always here to help</p>
             </div>
           </div>

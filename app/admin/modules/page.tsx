@@ -58,15 +58,6 @@ export default function ModulesPage() {
       category: 'Content'
     },
     {
-      id: 'blog',
-      name: 'Blog Management',
-      description: 'Create and manage blog posts',
-      icon: 'ri-article-line',
-      color: 'teal',
-      enabled: false,
-      category: 'Marketing'
-    },
-    {
       id: 'customer-insights',
       name: 'Customer Insights',
       description: 'Advanced analytics on customer behavior',

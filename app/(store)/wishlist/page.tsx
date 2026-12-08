@@ -32,26 +32,26 @@ export default function WishlistPage() {
   };
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-brand-cream">
       <PageHero title="My Wishlist" />
 
-      <section className="py-8 bg-white border-b border-gray-200">
+      <section className="py-8 bg-white/50 border-b border-brand-burgundy/15">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between">
             <div>
               <nav className="flex items-center space-x-2 text-sm mb-2">
-                <Link href="/" className="text-gray-600 hover:text-blue-700 transition-colors">Home</Link>
-                <i className="ri-arrow-right-s-line text-gray-400"></i>
-                <span className="text-gray-900 font-medium">Wishlist</span>
+                <Link href="/" className="text-brand-plum/60 hover:text-brand-burgundy transition-colors">Home</Link>
+                <i className="ri-arrow-right-s-line text-brand-plum/30"></i>
+                <span className="text-brand-plum font-medium">Wishlist</span>
               </nav>
-              <p className="text-gray-600">
+              <p className="text-brand-plum/60">
                 {wishlistItems.length} {wishlistItems.length === 1 ? 'item' : 'items'} saved
               </p>
             </div>
             {wishlistItems.length > 0 && (
               <button
                 onClick={addAllToCart}
-                className="bg-gray-900 hover:bg-blue-700 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap"
+                className="boutique-btn-primary"
               >
                 Add All to Cart
               </button>
@@ -63,12 +63,12 @@ export default function WishlistPage() {
       {wishlistItems.length === 0 ? (
         <section className="py-20">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 text-center">
-            <div className="w-24 h-24 flex items-center justify-center mx-auto mb-6 bg-gray-200 rounded-full">
-              <i className="ri-heart-line text-5xl text-gray-400"></i>
+            <div className="w-24 h-24 flex items-center justify-center mx-auto mb-6 bg-brand-latte/40 rounded-full">
+              <i className="ri-heart-line text-5xl text-brand-plum/30"></i>
             </div>
-            <h2 className="text-3xl font-bold text-gray-900 mb-4">Your wishlist is empty</h2>
-            <p className="text-gray-600 mb-8 text-lg">Save your favourite items here to easily find them later</p>
-            <Link href="/shop" className="inline-block bg-gray-900 hover:bg-blue-700 text-white px-8 py-4 rounded-lg font-semibold transition-colors whitespace-nowrap">
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-4">Your wishlist is empty</h2>
+            <p className="text-brand-plum/70 mb-8 text-lg">Save your favourite items here to easily find them later</p>
+            <Link href="/shop" className="boutique-btn-primary">
               Explore Products
             </Link>
           </div>
@@ -82,9 +82,9 @@ export default function WishlistPage() {
                   <ProductCard {...product} slug={product.slug || product.id} />
                   <button
                     onClick={() => removeFromWishlist(product.id)}
-                    className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-white rounded-full shadow-md hover:bg-red-50 transition-colors z-10"
+                    className="absolute top-3 right-3 w-10 h-10 flex items-center justify-center bg-white/80 border border-brand-burgundy/15 rounded-full hover:bg-red-50 transition-colors z-10"
                   >
-                    <i className="ri-close-line text-gray-700 text-xl"></i>
+                    <i className="ri-close-line text-brand-plum text-xl"></i>
                   </button>
                 </div>
               ))}
@@ -93,22 +93,22 @@ export default function WishlistPage() {
         </section>
       )}
 
-      <section className="py-16 bg-white">
+      <section className="py-16 bg-white/50">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="bg-gradient-to-r from-blue-700 to-blue-800 rounded-2xl p-12 text-center text-white">
-            <h2 className="text-3xl font-bold mb-4">Share Your Wishlist</h2>
-            <p className="text-blue-100 mb-8 text-lg">Let friends and family know what you love</p>
+          <div className="bg-brand-burgundy rounded-sm p-12 text-center text-brand-cream">
+            <h2 className="font-serif italic text-3xl mb-4">Share Your Wishlist</h2>
+            <p className="text-brand-cream/70 mb-8 text-lg">Let friends and family know what you love</p>
             <div className="flex justify-center space-x-4">
-              <button className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+              <button className="w-12 h-12 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-sm transition-colors">
                 <i className="ri-facebook-fill text-xl"></i>
               </button>
-              <button className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+              <button className="w-12 h-12 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-sm transition-colors">
                 <i className="ri-twitter-x-fill text-xl"></i>
               </button>
-              <button className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+              <button className="w-12 h-12 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-sm transition-colors">
                 <i className="ri-whatsapp-fill text-xl"></i>
               </button>
-              <button className="w-12 h-12 flex items-center justify-center bg-white/20 hover:bg-white/30 rounded-lg transition-colors">
+              <button className="w-12 h-12 flex items-center justify-center bg-white/10 hover:bg-white/20 rounded-sm transition-colors">
                 <i className="ri-mail-fill text-xl"></i>
               </button>
             </div>

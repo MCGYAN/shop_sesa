@@ -3,8 +3,6 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import Header from '@/components/Header';
-import Footer from '@/components/Footer';
 import { sanitizeHtml } from '@/lib/sanitize';
 
 const articles: any = {
@@ -116,130 +114,126 @@ export default function ArticlePage() {
   };
 
   return (
-    <>
-      <Header />
-      <main className="min-h-screen bg-gray-50 py-12">
-        <div className="max-w-4xl mx-auto px-4">
-          <Link
-            href="/help"
-            className="inline-flex items-center text-blue-700 hover:text-blue-900 font-semibold mb-6 whitespace-nowrap"
-          >
-            <i className="ri-arrow-left-line mr-2"></i>
-            Back to Help Center
-          </Link>
+    <div className="min-h-screen bg-brand-cream py-12">
+      <div className="max-w-4xl mx-auto px-4">
+        <Link
+          href="/help"
+          className="inline-flex items-center text-brand-burgundy hover:text-brand-plum font-medium mb-6 whitespace-nowrap text-sm"
+        >
+          <i className="ri-arrow-left-line mr-2"></i>
+          Back to Help Center
+        </Link>
 
-          <div className="bg-white rounded-xl shadow-sm p-8 mb-6">
-            <div className="mb-6 pb-6 border-b border-gray-200">
-              <div className="flex items-center space-x-3 mb-4">
-                <span className="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold whitespace-nowrap">
-                  {article.category}
-                </span>
-                <span className="text-sm text-gray-500">
-                  Updated {article.updated}
-                </span>
+        <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-8 mb-6">
+          <div className="mb-6 pb-6 border-b border-brand-burgundy/15">
+            <div className="flex items-center space-x-3 mb-4">
+              <span className="px-3 py-1 bg-brand-latte/40 text-brand-burgundy rounded-full text-sm font-medium whitespace-nowrap">
+                {article.category}
+              </span>
+              <span className="text-sm text-brand-plum/50">
+                Updated {article.updated}
+              </span>
+            </div>
+            <h1 className="font-serif italic text-3xl text-brand-burgundy mb-4">{article.title}</h1>
+            <div className="flex items-center space-x-6 text-sm text-brand-plum/60">
+              <div className="flex items-center space-x-2">
+                <i className="ri-eye-line"></i>
+                <span>{article.views.toLocaleString()} views</span>
               </div>
-              <h1 className="text-3xl font-bold text-gray-900 mb-4">{article.title}</h1>
-              <div className="flex items-center space-x-6 text-sm text-gray-600">
-                <div className="flex items-center space-x-2">
-                  <i className="ri-eye-line"></i>
-                  <span>{article.views.toLocaleString()} views</span>
-                </div>
-                <div className="flex items-center space-x-2">
-                  <i className="ri-thumb-up-line"></i>
-                  <span>{article.helpful} found this helpful</span>
-                </div>
+              <div className="flex items-center space-x-2">
+                <i className="ri-thumb-up-line"></i>
+                <span>{article.helpful} found this helpful</span>
               </div>
             </div>
-
-            <article
-              className="prose prose-blue max-w-none"
-              dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content) }}
-              style={{
-                lineHeight: '1.8'
-              }}
-            />
           </div>
 
-          <div className="bg-white rounded-xl shadow-sm p-8 mb-6">
-            <h3 className="text-xl font-bold text-gray-900 mb-4">Was this article helpful?</h3>
-            {!showFeedback ? (
-              <div className="flex space-x-4">
-                <button
-                  onClick={() => handleHelpful(true)}
-                  className="flex-1 py-3 px-6 border-2 border-blue-700 text-blue-700 hover:bg-blue-700 hover:text-white rounded-lg font-semibold transition-colors whitespace-nowrap"
-                >
-                  <i className="ri-thumb-up-line mr-2"></i>
-                  Yes, it was helpful
-                </button>
-                <button
-                  onClick={() => handleHelpful(false)}
-                  className="flex-1 py-3 px-6 border-2 border-gray-300 text-gray-700 hover:bg-gray-100 rounded-lg font-semibold transition-colors whitespace-nowrap"
-                >
-                  <i className="ri-thumb-down-line mr-2"></i>
-                  No, I need more help
-                </button>
-              </div>
-            ) : (
-              <div className="text-center">
-                {wasHelpful ? (
-                  <>
-                    <div className="w-16 h-16 flex items-center justify-center bg-blue-100 rounded-full mx-auto mb-4">
-                      <i className="ri-check-line text-3xl text-blue-700"></i>
-                    </div>
-                    <p className="text-lg font-semibold text-gray-900 mb-2">
-                      Thank you for your feedback!
-                    </p>
-                    <p className="text-gray-600">
-                      We're glad we could help. Have a great day!
-                    </p>
-                  </>
-                ) : (
-                  <>
-                    <div className="w-16 h-16 flex items-center justify-center bg-blue-100 rounded-full mx-auto mb-4">
-                      <i className="ri-customer-service-line text-3xl text-blue-700"></i>
-                    </div>
-                    <p className="text-lg font-semibold text-gray-900 mb-2">
-                      Sorry we couldn't help
-                    </p>
-                    <p className="text-gray-600 mb-4">
-                      Our support team is here for you!
-                    </p>
-                    <Link
-                      href="/support/ticket"
-                      className="inline-block bg-blue-700 hover:bg-blue-800 text-white px-6 py-3 rounded-lg font-semibold transition-colors whitespace-nowrap"
-                    >
-                      Contact Support
-                    </Link>
-                  </>
-                )}
-              </div>
-            )}
-          </div>
+          <article
+            className="prose max-w-none text-brand-mocha"
+            dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.content) }}
+            style={{
+              lineHeight: '1.8'
+            }}
+          />
+        </div>
 
-          <div className="bg-white rounded-xl shadow-sm p-8">
-            <h3 className="text-xl font-bold text-gray-900 mb-6">Related Articles</h3>
-            <div className="space-y-3">
-              {relatedArticles.map((related) => (
-                <Link
-                  key={related.id}
-                  href={`/help/article/${related.id}`}
-                  className="flex items-center justify-between p-4 hover:bg-gray-50 rounded-lg transition-colors"
-                >
-                  <div className="flex items-center space-x-3">
-                    <i className="ri-file-text-line text-xl text-blue-700"></i>
-                    <div>
-                      <p className="font-semibold text-gray-900">{related.title}</p>
-                      <p className="text-sm text-gray-600">{related.category}</p>
-                    </div>
+        <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-8 mb-6">
+          <h3 className="font-serif italic text-xl text-brand-burgundy mb-4">Was this article helpful?</h3>
+          {!showFeedback ? (
+            <div className="flex space-x-4">
+              <button
+                onClick={() => handleHelpful(true)}
+                className="boutique-btn-secondary flex-1"
+              >
+                <i className="ri-thumb-up-line mr-2"></i>
+                Yes, it was helpful
+              </button>
+              <button
+                onClick={() => handleHelpful(false)}
+                className="flex-1 py-3.5 px-6 border border-brand-burgundy/20 text-brand-plum/70 hover:bg-brand-latte/30 rounded-sm font-medium text-[11px] uppercase tracking-[0.2em] transition-colors whitespace-nowrap"
+              >
+                <i className="ri-thumb-down-line mr-2"></i>
+                No, I need more help
+              </button>
+            </div>
+          ) : (
+            <div className="text-center">
+              {wasHelpful ? (
+                <>
+                  <div className="w-16 h-16 flex items-center justify-center bg-brand-latte/40 rounded-full mx-auto mb-4">
+                    <i className="ri-check-line text-3xl text-brand-burgundy"></i>
                   </div>
-                  <i className="ri-arrow-right-s-line text-2xl text-gray-400"></i>
-                </Link>
-              ))}
+                  <p className="text-lg font-medium text-brand-plum mb-2">
+                    Thank you for your feedback!
+                  </p>
+                  <p className="text-brand-plum/60">
+                    We're glad we could help. Have a great day!
+                  </p>
+                </>
+              ) : (
+                <>
+                  <div className="w-16 h-16 flex items-center justify-center bg-brand-latte/40 rounded-full mx-auto mb-4">
+                    <i className="ri-customer-service-line text-3xl text-brand-burgundy"></i>
+                  </div>
+                  <p className="text-lg font-medium text-brand-plum mb-2">
+                    Sorry we couldn't help
+                  </p>
+                  <p className="text-brand-plum/60 mb-4">
+                    Our support team is here for you!
+                  </p>
+                  <Link
+                    href="/support/ticket"
+                    className="boutique-btn-primary inline-flex"
+                  >
+                    Contact Support
+                  </Link>
+                </>
+              )}
             </div>
+          )}
+        </div>
+
+        <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-8">
+          <h3 className="font-serif italic text-xl text-brand-burgundy mb-6">Related Articles</h3>
+          <div className="space-y-3">
+            {relatedArticles.map((related) => (
+              <Link
+                key={related.id}
+                href={`/help/article/${related.id}`}
+                className="flex items-center justify-between p-4 hover:bg-brand-latte/30 rounded-sm transition-colors"
+              >
+                <div className="flex items-center space-x-3">
+                  <i className="ri-file-text-line text-xl text-brand-burgundy"></i>
+                  <div>
+                    <p className="font-medium text-brand-plum">{related.title}</p>
+                    <p className="text-sm text-brand-plum/60">{related.category}</p>
+                  </div>
+                </div>
+                <i className="ri-arrow-right-s-line text-2xl text-brand-plum/30"></i>
+              </Link>
+            ))}
           </div>
         </div>
-      </main>
-      <Footer />
-    </>
+      </div>
+    </div>
   );
 }

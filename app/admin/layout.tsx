@@ -139,7 +139,6 @@ export default function AdminLayout({
     { title: 'Customer Insights', icon: 'ri-user-search-line', path: '/admin/customer-insights', moduleId: 'customer-insights' },
     { title: 'Notifications', icon: 'ri-notification-3-line', path: '/admin/notifications', moduleId: 'notifications' },
     { title: 'SMS Debugger', icon: 'ri-message-2-line', path: '/admin/test-sms' },
-    { title: 'Blog', icon: 'ri-article-line', path: '/admin/blog', moduleId: 'blog' },
     { title: 'Modules', icon: 'ri-puzzle-line', path: '/admin/modules' },
   ];
 

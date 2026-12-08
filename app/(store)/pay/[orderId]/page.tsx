@@ -92,9 +92,9 @@ export default function PaymentPage() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-gray-50 flex items-center justify-center">
+      <main className="min-h-screen bg-brand-cream flex items-center justify-center">
         <div className="text-center">
-          <div className="w-16 h-16 border-4 border-blue-200 border-t-blue-700 rounded-full animate-spin mx-auto mb-4"></div>
+          <div className="w-16 h-16 border-4 border-brand-burgundy/20 border-t-brand-burgundy rounded-full animate-spin mx-auto mb-4"></div>
           <p className="text-gray-600">Loading order details...</p>
         </div>
       </main>
@@ -103,16 +103,16 @@ export default function PaymentPage() {
 
   if (error && !order) {
     return (
-      <main className="min-h-screen bg-gray-50 flex items-center justify-center px-4">
+      <main className="min-h-screen bg-brand-cream flex items-center justify-center px-4">
         <div className="text-center max-w-md">
           <div className="w-20 h-20 mx-auto mb-6 bg-red-50 rounded-full flex items-center justify-center">
             <i className="ri-error-warning-line text-4xl text-red-500"></i>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-3">Order Not Found</h1>
+          <h1 className="font-serif text-2xl italic text-brand-burgundy mb-3">Order Not Found</h1>
           <p className="text-gray-600 mb-6">{error}</p>
           <Link
             href="/"
-            className="inline-flex items-center px-6 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-lg font-semibold transition-colors"
+            className="boutique-btn-primary"
           >
             <i className="ri-home-line mr-2"></i>
             Go to Homepage
@@ -126,14 +126,14 @@ export default function PaymentPage() {
   const customerName = order?.metadata?.first_name || shippingAddress.firstName || 'Customer';
 
   return (
-    <main className="min-h-screen bg-gray-50 py-12 px-4">
+    <main className="min-h-screen bg-brand-cream py-12 px-4">
       <div className="max-w-lg mx-auto">
         {/* Header */}
         <div className="text-center mb-8">
           <Link href="/" className="inline-block mb-6">
             <img src={LOGO_PATH} alt={SITE_NAME} className="h-10 w-auto max-w-[200px] object-contain" />
           </Link>
-          <h1 className="text-2xl font-bold text-gray-900">Complete Your Payment</h1>
+          <h1 className="font-serif text-2xl italic text-brand-burgundy">Complete Your Payment</h1>
           <p className="text-gray-600 mt-2">Hi {customerName}, your order is waiting for payment.</p>
         </div>
 
@@ -163,18 +163,18 @@ export default function PaymentPage() {
 
           <div className="flex justify-between items-center pt-4 border-t border-gray-200">
             <span className="text-lg font-semibold text-gray-900">Total</span>
-            <span className="text-2xl font-bold text-blue-700">GH₵ {order?.total?.toFixed(2)}</span>
+            <span className="text-2xl font-serif italic text-brand-burgundy">GH₵ {order?.total?.toFixed(2)}</span>
           </div>
         </div>
 
         {/* Payment Status */}
         {order?.payment_status === 'pending' && (
-          <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4 mb-6">
+          <div className="bg-brand-latte/40 border border-brand-gold/25 rounded-lg p-4 mb-6">
             <div className="flex items-start space-x-3">
-              <i className="ri-time-line text-xl text-yellow-600 mt-0.5"></i>
+              <i className="ri-time-line text-xl text-brand-mocha mt-0.5"></i>
               <div>
-                <p className="text-sm font-semibold text-yellow-800">Payment Pending</p>
-                <p className="text-sm text-yellow-700 mt-1">
+                <p className="text-sm font-semibold text-brand-plum">Payment Pending</p>
+                <p className="text-sm text-brand-mocha mt-1">
                   Complete your payment to confirm your order.
                 </p>
               </div>
@@ -206,7 +206,7 @@ export default function PaymentPage() {
         <button
           onClick={handlePayNow}
           disabled={processing}
-          className="w-full bg-blue-700 hover:bg-blue-800 text-white py-4 rounded-xl font-semibold text-lg transition-colors disabled:opacity-70 flex items-center justify-center cursor-pointer"
+          className="boutique-btn-primary w-full text-base disabled:opacity-70 cursor-pointer"
         >
           {processing ? (
             <>
@@ -235,7 +235,7 @@ export default function PaymentPage() {
         {/* Help Link */}
         <div className="mt-8 text-center">
           <p className="text-sm text-gray-600">
-            Having issues? <Link href="/contact" className="text-blue-700 hover:underline">Contact Support</Link>
+            Having issues? <Link href="/contact" className="text-brand-burgundy hover:text-brand-plum font-medium">Contact Support</Link>
           </p>
         </div>
       </div>

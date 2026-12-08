@@ -46,18 +46,18 @@ export default function WhoWeAreSection() {
                 sizes="(max-width: 768px) 100vw, 50vw"
               />
               {/* Decorative Overlay */}
-              <div className="absolute inset-0 bg-blue-900/10 group-hover:bg-transparent transition-colors duration-300"></div>
+              <div className="absolute inset-0 bg-brand-plum/10 group-hover:bg-transparent transition-colors duration-300"></div>
             </div>
             
             {/* Floating Element */}
-            <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl max-w-xs hidden md:block animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
+            <div className="absolute -bottom-6 -left-6 bg-brand-cream/95 p-6 border border-brand-burgundy/15 max-w-xs hidden md:block animate-in fade-in slide-in-from-bottom-8 duration-700 delay-300">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-700">
+                <div className="w-12 h-12 border border-brand-burgundy/25 flex items-center justify-center text-brand-burgundy">
                   <i className="ri-medal-line text-xl"></i>
                 </div>
                 <div>
-                  <p className="font-bold text-gray-900">Premium Quality</p>
-                  <p className="text-sm text-gray-500">Authentic Fragrances</p>
+                  <p className="font-serif italic text-brand-plum">Premium Quality</p>
+                  <p className="text-sm text-brand-plum/55">Made to move with you</p>
                 </div>
               </div>
             </div>

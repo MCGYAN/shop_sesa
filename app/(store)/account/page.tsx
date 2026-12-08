@@ -121,8 +121,8 @@ function AccountContent() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <i className="ri-loader-4-line animate-spin text-4xl text-blue-700"></i>
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream">
+        <i className="ri-loader-4-line animate-spin text-4xl text-brand-burgundy"></i>
       </div>
     );
   }
@@ -161,17 +161,17 @@ function AccountContent() {
 
   return (
     <>
-      <div className="min-h-screen bg-gray-50 py-8 lg:py-12 pb-24 lg:pb-12">
+      <div className="min-h-screen bg-brand-cream py-8 lg:py-12 pb-24 lg:pb-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
 
           {/* Header */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 md:mb-8">
             <div className="flex items-center gap-3 md:gap-4 w-full md:w-auto">
-              <div className="w-12 h-12 md:w-16 md:h-16 flex-shrink-0 rounded-full bg-blue-100 flex items-center justify-center text-blue-700 text-xl md:text-2xl font-bold shadow-inner border-2 border-white">
+              <div className="w-12 h-12 md:w-16 md:h-16 flex-shrink-0 rounded-full bg-brand-latte/50 flex items-center justify-center text-brand-burgundy text-xl md:text-2xl font-bold shadow-inner border-2 border-white">
                 {profileData.firstName?.[0] || user?.email?.[0]?.toUpperCase()}
               </div>
               <div className="min-w-0 flex-1">
-                <h1 className="text-xl md:text-2xl font-bold text-gray-900 truncate pr-2">{profileData.firstName ? `Hello, ${profileData.firstName}!` : 'Welcome Back'}</h1>
+                <h1 className="font-serif text-xl md:text-2xl italic text-brand-burgundy truncate pr-2">{profileData.firstName ? `Hello, ${profileData.firstName}!` : 'Welcome Back'}</h1>
                 <p className="text-gray-500 text-sm font-medium truncate">{user?.email}</p>
               </div>
             </div>
@@ -199,11 +199,11 @@ function AccountContent() {
                       key={tab.id}
                       onClick={() => setActiveTab(tab.id)}
                       className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all text-left group ${activeTab === tab.id
-                        ? 'bg-blue-50 text-blue-700 shadow-sm'
+                        ? 'bg-brand-latte/40 text-brand-burgundy shadow-sm'
                         : 'text-gray-600 hover:bg-gray-50 hover:text-gray-900'
                         }`}
                     >
-                      <i className={`${tab.icon} text-xl transition-colors ${activeTab === tab.id ? 'text-blue-700' : 'text-gray-400 group-hover:text-gray-600'}`}></i>
+                      <i className={`${tab.icon} text-xl transition-colors ${activeTab === tab.id ? 'text-brand-burgundy' : 'text-gray-400 group-hover:text-gray-600'}`}></i>
                       <span>{tab.label}</span>
                     </button>
                   ))}
@@ -224,7 +224,7 @@ function AccountContent() {
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-medium whitespace-nowrap transition-all border shadow-sm ${activeTab === tab.id
-                      ? 'bg-blue-700 text-white border-blue-700 ring-2 ring-blue-100'
+                      ? 'bg-brand-burgundy text-white border-brand-burgundy ring-2 ring-brand-gold/30'
                       : 'bg-white text-gray-600 border-gray-200 hover:border-gray-300'
                       }`}
                   >
@@ -240,11 +240,11 @@ function AccountContent() {
               <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-4 sm:p-8 min-h-[500px]">
                 {activeTab === 'profile' && (
                   <div className="max-w-2xl">
-                    <h2 className="text-2xl font-bold text-gray-900 mb-2">Profile Information</h2>
+                    <h2 className="font-serif text-2xl italic text-brand-burgundy mb-2">Profile Information</h2>
                     <p className="text-gray-500 mb-8">Update your personal details and contact info.</p>
 
                     {profileMessage.text && (
-                      <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 ${profileMessage.type === 'success' ? 'bg-blue-50 text-blue-700 border border-blue-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>
+                      <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 ${profileMessage.type === 'success' ? 'bg-brand-latte/40 text-brand-burgundy border border-brand-burgundy/15' : 'bg-red-50 text-red-700 border border-red-100'}`}>
                         <i className={`text-xl mt-0.5 ${profileMessage.type === 'success' ? 'ri-checkbox-circle-line' : 'ri-error-warning-line'}`}></i>
                         <div>{profileMessage.text}</div>
                       </div>
@@ -258,7 +258,7 @@ function AccountContent() {
                             type="text"
                             value={profileData.firstName}
                             onChange={e => setProfileData({ ...profileData, firstName: e.target.value })}
-                            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white"
+                            className="boutique-input rounded-xl"
                           />
                         </div>
                         <div className="space-y-2">
@@ -267,7 +267,7 @@ function AccountContent() {
                             type="text"
                             value={profileData.lastName}
                             onChange={e => setProfileData({ ...profileData, lastName: e.target.value })}
-                            className="w-full px-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white"
+                            className="boutique-input rounded-xl"
                           />
                         </div>
                       </div>
@@ -295,7 +295,7 @@ function AccountContent() {
                             value={profileData.phone}
                             onChange={e => setProfileData({ ...profileData, phone: e.target.value })}
                             placeholder="+233 XX XXX XXXX"
-                            className="w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white"
+                            className="boutique-input pl-11 rounded-xl"
                           />
                         </div>
                       </div>
@@ -304,7 +304,7 @@ function AccountContent() {
                         <button
                           type="submit"
                           disabled={profileLoading}
-                          className="px-8 py-3 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-semibold transition-all shadow-lg shadow-blue-700/20 active:scale-95 disabled:opacity-50 disabled:shadow-none"
+                          className="boutique-btn-primary disabled:opacity-50 active:scale-95 shadow-lg shadow-brand-burgundy/20"
                         >
                           {profileLoading ? 'Saving Info...' : 'Save Profile Information'}
                         </button>
@@ -312,11 +312,11 @@ function AccountContent() {
                     </form>
 
                     <div className="mt-12 pt-12 border-t border-gray-100">
-                      <h3 className="text-xl font-bold text-gray-900 mb-2">Change Password</h3>
+                      <h3 className="font-serif text-xl italic text-brand-burgundy mb-2">Change Password</h3>
                       <p className="text-gray-500 mb-6">Ensure your account uses a strong, unique password.</p>
 
                       {passwordMessage.text && (
-                        <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 ${passwordMessage.type === 'success' ? 'bg-blue-50 text-blue-700 border border-blue-100' : 'bg-red-50 text-red-700 border border-red-100'}`}>
+                        <div className={`mb-6 p-4 rounded-xl flex items-start gap-3 ${passwordMessage.type === 'success' ? 'bg-brand-latte/40 text-brand-burgundy border border-brand-burgundy/15' : 'bg-red-50 text-red-700 border border-red-100'}`}>
                           <i className={`text-xl mt-0.5 ${passwordMessage.type === 'success' ? 'ri-checkbox-circle-line' : 'ri-error-warning-line'}`}></i>
                           <div>{passwordMessage.text}</div>
                         </div>
@@ -332,7 +332,7 @@ function AccountContent() {
                                 type="password"
                                 value={passwordData.password}
                                 onChange={e => setPasswordData({ ...passwordData, password: e.target.value })}
-                                className="w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white"
+                                className="boutique-input pl-11 rounded-xl"
                               />
                             </div>
                           </div>
@@ -344,7 +344,7 @@ function AccountContent() {
                                 type="password"
                                 value={passwordData.confirmPassword}
                                 onChange={e => setPasswordData({ ...passwordData, confirmPassword: e.target.value })}
-                                className="w-full pl-11 pr-4 py-3 border-2 border-gray-200 rounded-xl focus:ring-4 focus:ring-blue-50 focus:border-blue-500 transition-all bg-gray-50 focus:bg-white"
+                                className="boutique-input pl-11 rounded-xl"
                               />
                             </div>
                           </div>
@@ -367,16 +367,16 @@ function AccountContent() {
 
                 {activeTab === 'security' && (
                   <div>
-                    <h2 className="text-2xl font-bold text-gray-900 mb-6">Security Settings</h2>
+                    <h2 className="font-serif text-2xl italic text-brand-burgundy mb-6">Security Settings</h2>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       {securityOptions.map((option, index) => (
                         <Link
                           key={index}
                           href={option.link}
-                          className="flex items-center justify-between p-5 border border-gray-200 rounded-2xl hover:border-blue-500 hover:shadow-md transition-all group bg-white"
+                          className="flex items-center justify-between p-5 border border-gray-200 rounded-2xl hover:border-brand-burgundy/40 hover:shadow-md transition-all group bg-white"
                         >
                           <div className="flex items-center gap-3 min-w-0">
-                            <div className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center group-hover:bg-blue-100 group-hover:text-blue-700 transition-colors flex-shrink-0">
+                            <div className="w-12 h-12 bg-gray-50 rounded-full flex items-center justify-center group-hover:bg-brand-latte/50 group-hover:text-brand-burgundy transition-colors flex-shrink-0">
                               <i className={`${option.icon} text-xl`}></i>
                             </div>
                             <div className="min-w-0">
@@ -386,16 +386,16 @@ function AccountContent() {
                           </div>
                           <div className="flex items-center gap-3 flex-shrink-0">
                             {option.status === 'verified' && (
-                              <span className="text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 bg-blue-100 text-blue-700 rounded-full flex items-center gap-1">
+                              <span className="text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 bg-brand-latte/50 text-brand-burgundy rounded-full flex items-center gap-1">
                                 <i className="ri-verified-badge-fill"></i> <span className="hidden sm:inline">Verified</span>
                               </span>
                             )}
                             {option.status === 'unverified' && (
-                              <span className="text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 bg-amber-100 text-amber-700 rounded-full flex items-center gap-1">
+                              <span className="text-[10px] sm:text-xs font-bold px-2 sm:px-3 py-1 bg-brand-gold/15 text-brand-mocha rounded-full flex items-center gap-1">
                                 <i className="ri-error-warning-fill"></i> <span className="hidden sm:inline">Verify</span>
                               </span>
                             )}
-                            <i className="ri-arrow-right-line text-gray-300 group-hover:text-blue-500 transition-colors"></i>
+                            <i className="ri-arrow-right-line text-gray-300 group-hover:text-brand-burgundy transition-colors"></i>
                           </div>
                         </Link>
                       ))}
@@ -414,8 +414,8 @@ function AccountContent() {
 export default function AccountPage() {
   return (
     <Suspense fallback={
-      <div className="min-h-screen flex items-center justify-center bg-gray-50">
-        <i className="ri-loader-4-line animate-spin text-4xl text-blue-700"></i>
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream">
+        <i className="ri-loader-4-line animate-spin text-4xl text-brand-burgundy"></i>
       </div>
     }>
       <AccountContent />

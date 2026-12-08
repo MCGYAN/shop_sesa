@@ -306,14 +306,14 @@ export default function CheckoutPage() {
 
   if (cart.length === 0 && !isLoading) {
     return (
-      <main className="min-h-screen bg-gray-50 py-20">
+      <main className="min-h-screen bg-brand-cream py-20">
         <div className="max-w-md mx-auto text-center px-4">
-          <div className="w-24 h-24 bg-white rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
-            <i className="ri-shopping-cart-line text-4xl text-gray-300"></i>
+          <div className="w-24 h-24 bg-white/50 border border-brand-burgundy/15 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i className="ri-shopping-cart-line text-4xl text-brand-plum/30"></i>
           </div>
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Your cart is empty</h1>
-          <p className="text-gray-600 mb-8">Add some items to start the checkout process.</p>
-          <Link href="/shop" className="inline-block bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors">
+          <h1 className="font-serif italic text-2xl text-brand-burgundy mb-2">Your cart is empty</h1>
+          <p className="text-brand-plum/70 mb-8">Add some items to start the checkout process.</p>
+          <Link href="/shop" className="boutique-btn-primary">
             Return to Shop
           </Link>
         </div>
@@ -322,57 +322,57 @@ export default function CheckoutPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50">
+    <main className="min-h-screen bg-brand-cream">
       <div className="max-w-7xl mx-auto px-4 py-8">
         <div className="mb-8">
-          <Link href="/cart" className="text-gray-600 hover:text-gray-900 font-medium inline-flex items-center whitespace-nowrap">
+          <Link href="/cart" className="text-brand-plum/60 hover:text-brand-burgundy font-medium inline-flex items-center whitespace-nowrap text-sm">
             <i className="ri-arrow-left-line mr-2"></i>
             Back to Cart
           </Link>
         </div>
 
-        <h1 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-8">Checkout</h1>
+        <h1 className="font-serif italic text-2xl sm:text-3xl text-brand-burgundy mb-8">Checkout</h1>
 
         {currentStep === 1 && (
-          <div className="mb-8 bg-white rounded-xl shadow-sm p-6">
-            <h2 className="text-xl font-bold text-gray-900 mb-6">Checkout As</h2>
+          <div className="mb-8 bg-white/50 border border-brand-burgundy/15 rounded-sm p-6">
+            <h2 className="font-serif italic text-xl text-brand-burgundy mb-6">Checkout As</h2>
             <div className="grid md:grid-cols-2 gap-4">
               <button
                 onClick={() => !user && setCheckoutType('guest')}
-                className={`p-6 rounded-xl border-2 transition-all text-left cursor-pointer ${checkoutType === 'guest'
-                  ? 'border-blue-700 bg-blue-50'
-                  : 'border-gray-200 hover:border-gray-300'
+                className={`p-6 rounded-sm border transition-all text-left cursor-pointer ${checkoutType === 'guest'
+                  ? 'border-brand-burgundy bg-brand-latte/30'
+                  : 'border-brand-burgundy/15 hover:border-brand-burgundy/40'
                   } ${user ? 'opacity-50 cursor-not-allowed' : ''}`}
                 disabled={!!user}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <i className="ri-user-line text-3xl text-blue-700"></i>
-                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${checkoutType === 'guest' ? 'border-blue-700 bg-blue-700' : 'border-gray-300'
+                  <i className="ri-user-line text-3xl text-brand-burgundy"></i>
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${checkoutType === 'guest' ? 'border-brand-burgundy bg-brand-burgundy' : 'border-brand-burgundy/20'
                     }`}>
                     {checkoutType === 'guest' && <i className="ri-check-line text-white text-sm"></i>}
                   </div>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">Guest Checkout</h3>
-                <p className="text-sm text-gray-600">Quick checkout without creating an account</p>
-                {user && <p className="text-xs text-blue-600 mt-2">You are logged in</p>}
+                <h3 className="text-lg font-medium text-brand-plum mb-2">Guest Checkout</h3>
+                <p className="text-sm text-brand-plum/60">Quick checkout without creating an account</p>
+                {user && <p className="text-xs text-brand-burgundy mt-2">You are logged in</p>}
               </button>
 
               <button
                 onClick={() => setCheckoutType('account')}
-                className={`p-6 rounded-xl border-2 transition-all text-left cursor-pointer ${checkoutType === 'account'
-                  ? 'border-blue-700 bg-blue-50'
-                  : 'border-gray-200 hover:border-gray-300'
+                className={`p-6 rounded-sm border transition-all text-left cursor-pointer ${checkoutType === 'account'
+                  ? 'border-brand-burgundy bg-brand-latte/30'
+                  : 'border-brand-burgundy/15 hover:border-brand-burgundy/40'
                   }`}
               >
                 <div className="flex items-center justify-between mb-3">
-                  <i className="ri-account-circle-line text-3xl text-blue-700"></i>
-                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${checkoutType === 'account' ? 'border-blue-700 bg-blue-700' : 'border-gray-300'
+                  <i className="ri-account-circle-line text-3xl text-brand-burgundy"></i>
+                  <div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center ${checkoutType === 'account' ? 'border-brand-burgundy bg-brand-burgundy' : 'border-brand-burgundy/20'
                     }`}>
                     {checkoutType === 'account' && <i className="ri-check-line text-white text-sm"></i>}
                   </div>
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 mb-2">{user ? 'My Account' : 'Create Account'}</h3>
-                <p className="text-sm text-gray-600">
+                <h3 className="text-lg font-medium text-brand-plum mb-2">{user ? 'My Account' : 'Create Account'}</h3>
+                <p className="text-sm text-brand-plum/60">
                   {user ? `Logged in as ${user.email}` : 'Save info, track orders & earn loyalty points'}
                 </p>
               </button>
@@ -386,35 +386,33 @@ export default function CheckoutPage() {
           <div className="lg:col-span-2">
             {currentStep === 1 && (
               <>
-                <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-6">Shipping Information</h2>
+                <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 mb-6">
+                  <h2 className="font-serif italic text-xl text-brand-burgundy mb-6">Shipping Information</h2>
 
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                        <label className="block text-sm font-medium text-brand-plum mb-2">
                           First Name *
                         </label>
                         <input
                           type="text"
                           value={shippingData.firstName}
                           onChange={(e) => setShippingData({ ...shippingData, firstName: e.target.value })}
-                          className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.firstName ? 'border-red-500' : 'border-gray-300'
-                            }`}
+                          className={`boutique-input ${errors.firstName ? 'border-red-500' : ''}`}
                           placeholder="John"
                         />
                         {errors.firstName && <p className="text-sm text-red-600 mt-1">{errors.firstName}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                        <label className="block text-sm font-medium text-brand-plum mb-2">
                           Last Name *
                         </label>
                         <input
                           type="text"
                           value={shippingData.lastName}
                           onChange={(e) => setShippingData({ ...shippingData, lastName: e.target.value })}
-                          className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.lastName ? 'border-red-500' : 'border-gray-300'
-                            }`}
+                          className={`boutique-input ${errors.lastName ? 'border-red-500' : ''}`}
                           placeholder="Doe"
                         />
                         {errors.lastName && <p className="text-sm text-red-600 mt-1">{errors.lastName}</p>}
@@ -422,7 +420,7 @@ export default function CheckoutPage() {
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-gray-900 mb-2">
+                      <label className="block text-sm font-medium text-brand-plum mb-2">
                         Email Address *
                       </label>
                       <input
@@ -430,38 +428,35 @@ export default function CheckoutPage() {
                         value={shippingData.email}
                         readOnly={!!user} // Make read-only if logged in (optional, but safer)
                         onChange={(e) => setShippingData({ ...shippingData, email: e.target.value })}
-                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.email ? 'border-red-500' : 'border-gray-300'
-                          } ${user ? 'bg-gray-100 cursor-not-allowed' : ''}`}
+                        className={`boutique-input ${errors.email ? 'border-red-500' : ''} ${user ? 'bg-brand-latte/40 cursor-not-allowed' : ''}`}
                         placeholder="you@example.com"
                       />
                       {errors.email && <p className="text-sm text-red-600 mt-1">{errors.email}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-gray-900 mb-2">
+                      <label className="block text-sm font-medium text-brand-plum mb-2">
                         Phone Number *
                       </label>
                       <input
                         type="tel"
                         value={shippingData.phone}
                         onChange={(e) => setShippingData({ ...shippingData, phone: e.target.value })}
-                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.phone ? 'border-red-500' : 'border-gray-300'
-                          }`}
+                        className={`boutique-input ${errors.phone ? 'border-red-500' : ''}`}
                         placeholder="+233 XX XXX XXXX"
                       />
                       {errors.phone && <p className="text-sm text-red-600 mt-1">{errors.phone}</p>}
                     </div>
 
                     <div>
-                      <label className="block text-sm font-semibold text-gray-900 mb-2">
+                      <label className="block text-sm font-medium text-brand-plum mb-2">
                         Street Address *
                       </label>
                       <input
                         type="text"
                         value={shippingData.address}
                         onChange={(e) => setShippingData({ ...shippingData, address: e.target.value })}
-                        className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.address ? 'border-red-500' : 'border-gray-300'
-                          }`}
+                        className={`boutique-input ${errors.address ? 'border-red-500' : ''}`}
                         placeholder="House number and street name"
                       />
                       {errors.address && <p className="text-sm text-red-600 mt-1">{errors.address}</p>}
@@ -469,28 +464,26 @@ export default function CheckoutPage() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                        <label className="block text-sm font-medium text-brand-plum mb-2">
                           City *
                         </label>
                         <input
                           type="text"
                           value={shippingData.city}
                           onChange={(e) => setShippingData({ ...shippingData, city: e.target.value })}
-                          className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.city ? 'border-red-500' : 'border-gray-300'
-                            }`}
+                          className={`boutique-input ${errors.city ? 'border-red-500' : ''}`}
                           placeholder="Accra"
                         />
                         {errors.city && <p className="text-sm text-red-600 mt-1">{errors.city}</p>}
                       </div>
                       <div>
-                        <label className="block text-sm font-semibold text-gray-900 mb-2">
+                        <label className="block text-sm font-medium text-brand-plum mb-2">
                           Region *
                         </label>
                         <select
                           value={shippingData.region}
                           onChange={(e) => setShippingData({ ...shippingData, region: e.target.value })}
-                          className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 bg-white ${errors.region ? 'border-red-500' : 'border-gray-300'
-                            }`}
+                          className={`boutique-input ${errors.region ? 'border-red-500' : ''}`}
                         >
                           <option value="">Select Region</option>
                           {ghanaRegions.map((region) => (
@@ -507,16 +500,16 @@ export default function CheckoutPage() {
                           type="checkbox"
                           checked={saveAddress}
                           onChange={(e) => setSaveAddress(e.target.checked)}
-                          className="w-5 h-5 text-blue-700 rounded border-gray-300 focus:ring-blue-500"
+                          className="w-5 h-5 text-brand-burgundy rounded border-brand-burgundy/30 focus:ring-brand-gold/50"
                         />
-                        <span className="text-sm text-gray-700">Save this address for future orders</span>
+                        <span className="text-sm text-brand-plum/70">Save this address for future orders</span>
                       </label>
                     )}
                   </div>
 
                   <button
                     onClick={handleContinueToDelivery}
-                    className="w-full mt-6 bg-blue-700 hover:bg-blue-800 text-white py-4 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer"
+                    className="boutique-btn-primary w-full mt-6"
                   >
                     Continue to Delivery
                   </button>
@@ -528,10 +521,10 @@ export default function CheckoutPage() {
 
             {currentStep === 2 && (
               <>
-                <div className="bg-white rounded-xl shadow-sm p-6 mb-6">
-                  <h2 className="text-xl font-bold text-gray-900 mb-6">Delivery Method</h2>
+                <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 mb-6">
+                  <h2 className="font-serif italic text-xl text-brand-burgundy mb-6">Delivery Method</h2>
                   <div className="space-y-4">
-                    <label className={`flex items-center justify-between p-4 border-2 rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'pickup' ? 'border-blue-700 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
+                    <label className={`flex items-center justify-between p-4 border rounded-sm cursor-pointer transition-colors ${deliveryMethod === 'pickup' ? 'border-brand-burgundy bg-brand-latte/30' : 'border-brand-burgundy/15 hover:border-brand-burgundy/40'
                       }`}>
                       <div className="flex items-center space-x-4">
                         <input
@@ -540,17 +533,17 @@ export default function CheckoutPage() {
                           value="pickup"
                           checked={deliveryMethod === 'pickup'}
                           onChange={(e) => setDeliveryMethod(e.target.value)}
-                          className="w-5 h-5 text-blue-700"
+                          className="w-5 h-5 text-brand-burgundy"
                         />
                         <div>
-                          <p className="font-semibold text-gray-900">Store Pickup</p>
-                          <p className="text-sm text-gray-600">Pick up from our store, Ready in 24 hours</p>
+                          <p className="font-medium text-brand-plum">Store Pickup</p>
+                          <p className="text-sm text-brand-plum/60">Pick up from our store, Ready in 24 hours</p>
                         </div>
                       </div>
-                      <p className="font-bold text-blue-700">FREE</p>
+                      <p className="font-semibold text-brand-burgundy">FREE</p>
                     </label>
 
-                    <label className={`flex items-center justify-between p-4 border-2 rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'doorstep' ? 'border-blue-700 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
+                    <label className={`flex items-center justify-between p-4 border rounded-sm cursor-pointer transition-colors ${deliveryMethod === 'doorstep' ? 'border-brand-burgundy bg-brand-latte/30' : 'border-brand-burgundy/15 hover:border-brand-burgundy/40'
                       }`}>
                       <div className="flex items-center space-x-4">
                         <input
@@ -559,21 +552,21 @@ export default function CheckoutPage() {
                           value="doorstep"
                           checked={deliveryMethod === 'doorstep'}
                           onChange={(e) => setDeliveryMethod(e.target.value)}
-                          className="w-5 h-5 text-blue-700"
+                          className="w-5 h-5 text-brand-burgundy"
                         />
                         <div>
-                          <p className="font-semibold text-gray-900">Doorstep Delivery</p>
-                          <p className="text-sm text-gray-600">We will contact you with the delivery cost</p>
+                          <p className="font-medium text-brand-plum">Doorstep Delivery</p>
+                          <p className="text-sm text-brand-plum/60">We will contact you with the delivery cost</p>
                         </div>
                       </div>
-                      <p className="font-semibold text-amber-600 text-sm">At a Cost</p>
+                      <p className="font-semibold text-brand-gold text-sm">At a Cost</p>
                     </label>
 
                     {/* Comprehensive delivery options - to be re-enabled later
-                    <label className={`flex items-center justify-between p-4 border-2 rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'accra' ? 'border-blue-700 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
+                    <label className={`flex items-center justify-between p-4 border-2 rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'accra' ? 'border-brand-burgundy bg-brand-latte/40' : 'border-brand-burgundy/20 hover:border-brand-burgundy/40'
                       }`}>
                       <div className="flex items-center space-x-4">
-                        <input type="radio" name="delivery" value="accra" checked={deliveryMethod === 'accra'} onChange={(e) => setDeliveryMethod(e.target.value)} className="w-5 h-5 text-blue-700" />
+                        <input type="radio" name="delivery" value="accra" checked={deliveryMethod === 'accra'} onChange={(e) => setDeliveryMethod(e.target.value)} className="w-5 h-5 text-brand-burgundy" />
                         <div>
                           <p className="font-semibold text-gray-900">Accra Delivery</p>
                           <p className="text-sm text-gray-600">Delivery within Accra</p>
@@ -581,10 +574,10 @@ export default function CheckoutPage() {
                       </div>
                       <p className="font-bold text-gray-900">GH₵ 40.00</p>
                     </label>
-                    <label className={`flex items-center justify-between p-4 border-2 rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'outside-accra' ? 'border-blue-700 bg-blue-50' : 'border-gray-300 hover:border-gray-400'
+                    <label className={`flex items-center justify-between p-4 border-2 rounded-lg cursor-pointer transition-colors ${deliveryMethod === 'outside-accra' ? 'border-brand-burgundy bg-brand-latte/40' : 'border-brand-burgundy/20 hover:border-brand-burgundy/40'
                       }`}>
                       <div className="flex items-center space-x-4">
-                        <input type="radio" name="delivery" value="outside-accra" checked={deliveryMethod === 'outside-accra'} onChange={(e) => setDeliveryMethod(e.target.value)} className="w-5 h-5 text-blue-700" />
+                        <input type="radio" name="delivery" value="outside-accra" checked={deliveryMethod === 'outside-accra'} onChange={(e) => setDeliveryMethod(e.target.value)} className="w-5 h-5 text-brand-burgundy" />
                         <div>
                           <p className="font-semibold text-gray-900">Outside Accra Delivery</p>
                           <p className="text-sm text-gray-600">Delivery to bus stations (VIP, OA, STC, etc.)</p>
@@ -599,18 +592,18 @@ export default function CheckoutPage() {
                     <button
                       onClick={() => setCurrentStep(1)}
                       disabled={isLoading}
-                      className="flex-1 border-2 border-gray-300 hover:border-gray-400 text-gray-700 py-4 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-50"
+                      className="boutique-btn-secondary flex-1 disabled:opacity-50"
                     >
                       Back
                     </button>
                     <button
                       onClick={handleContinueToPayment}
                       disabled={isLoading}
-                      className="flex-1 bg-blue-700 hover:bg-blue-800 text-white py-4 rounded-lg font-semibold transition-colors whitespace-nowrap cursor-pointer disabled:opacity-70 flex items-center justify-center"
+                      className="boutique-btn-primary flex-1 disabled:opacity-70"
                     >
                       {isLoading ? (
                         <>
-                          <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                          <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-brand-cream" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                             <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                             <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                           </svg>

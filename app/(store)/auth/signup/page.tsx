@@ -146,17 +146,17 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <main className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6">
+      <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-4 sm:px-6">
         <div className="max-w-md w-full text-center">
-          <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
-            <i className="ri-mail-send-line text-4xl text-blue-600"></i>
+          <div className="w-20 h-20 bg-brand-latte/50 rounded-full flex items-center justify-center mx-auto mb-6">
+            <i className="ri-mail-send-line text-4xl text-brand-burgundy"></i>
           </div>
-          <h1 className="text-3xl font-bold text-gray-900 mb-4">Check Your Email</h1>
+          <h1 className="font-serif text-3xl italic text-brand-burgundy mb-4">Check Your Email</h1>
           <p className="text-gray-600 mb-8">
             We've sent a confirmation link to <strong>{formData.email}</strong>.<br />
             Please check your inbox to activate your account.
           </p>
-          <Link href="/auth/login" className="inline-block bg-blue-700 text-white px-8 py-3 rounded-lg font-semibold hover:bg-blue-800 transition-colors">
+          <Link href="/auth/login" className="boutique-btn-primary">
             Back to Login
           </Link>
         </div>
@@ -165,14 +165,14 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4 sm:px-6">
+    <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-4 sm:px-6">
       <div className="max-w-md w-full">
         <div className="text-center mb-8">
-          <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-2">Create Account</h1>
-          <p className="text-gray-600">Join us and start shopping today</p>
+          <h1 className="font-serif text-3xl sm:text-4xl italic text-brand-burgundy mb-2">Create Account</h1>
+          <p className="text-brand-plum/70">Join us and start shopping today</p>
         </div>
 
-        <div className="bg-white rounded-xl shadow-sm p-8">
+        <div className="bg-white/90 backdrop-blur-sm rounded-xl shadow-sm border border-brand-burgundy/10 p-8">
           {authError && (
             <div ref={errorRef} className="mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm flex items-start gap-3">
               <i className="ri-error-warning-line text-red-500 text-lg flex-shrink-0 mt-0.5"></i>
@@ -190,8 +190,7 @@ export default function SignupPage() {
                   type="text"
                   value={formData.firstName}
                   onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                  className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.firstName ? 'border-red-500' : 'border-gray-300'
-                    }`}
+                  className={`boutique-input ${errors.firstName ? '!border-red-500' : ''}`}
                   placeholder="John"
                 />
                 {errors.firstName && (
@@ -206,8 +205,7 @@ export default function SignupPage() {
                   type="text"
                   value={formData.lastName}
                   onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                  className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.lastName ? 'border-red-500' : 'border-gray-300'
-                    }`}
+                  className={`boutique-input ${errors.lastName ? '!border-red-500' : ''}`}
                   placeholder="Doe"
                 />
                 {errors.lastName && (
@@ -224,8 +222,7 @@ export default function SignupPage() {
                 type="email"
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.email ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                className={`boutique-input ${errors.email ? '!border-red-500' : ''}`}
                 placeholder="you@example.com"
               />
               {errors.email && (
@@ -241,8 +238,7 @@ export default function SignupPage() {
                 type="tel"
                 value={formData.phone}
                 onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                className={`w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.phone ? 'border-red-500' : 'border-gray-300'
-                  }`}
+                className={`boutique-input ${errors.phone ? '!border-red-500' : ''}`}
                 placeholder="+233 XX XXX XXXX"
               />
               {errors.phone && (
@@ -259,8 +255,7 @@ export default function SignupPage() {
                   type={showPassword ? 'text' : 'password'}
                   value={formData.password}
                   onChange={(e) => setFormData({ ...formData, password: e.target.value })}
-                  className={`w-full px-4 py-3 pr-12 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.password ? 'border-red-500' : 'border-gray-300'
-                    }`}
+                  className={`boutique-input pr-12 ${errors.password ? '!border-red-500' : ''}`}
                   placeholder="At least 8 characters"
                 />
                 <button
@@ -286,8 +281,7 @@ export default function SignupPage() {
                   type={showConfirmPassword ? 'text' : 'password'}
                   value={formData.confirmPassword}
                   onChange={(e) => setFormData({ ...formData, confirmPassword: e.target.value })}
-                  className={`w-full px-4 py-3 pr-12 border-2 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 ${errors.confirmPassword ? 'border-red-500' : 'border-gray-300'
-                    }`}
+                  className={`boutique-input pr-12 ${errors.confirmPassword ? '!border-red-500' : ''}`}
                   placeholder="Re-enter password"
                 />
                 <button
@@ -309,15 +303,15 @@ export default function SignupPage() {
                   type="checkbox"
                   checked={formData.acceptTerms}
                   onChange={(e) => setFormData({ ...formData, acceptTerms: e.target.checked })}
-                  className="w-4 h-4 mt-1 text-blue-600 rounded focus:ring-blue-500"
+                  className="w-4 h-4 mt-1 text-brand-burgundy rounded focus:ring-brand-gold/50"
                 />
                 <span className="text-sm text-gray-700">
                   I agree to the{' '}
-                  <Link href="/terms" className="text-blue-700 hover:text-blue-900 font-medium whitespace-nowrap">
+                  <Link href="/terms" className="text-brand-burgundy hover:text-brand-plum font-medium whitespace-nowrap">
                     Terms & Conditions
                   </Link>
                   {' '}and{' '}
-                  <Link href="/privacy" className="text-blue-700 hover:text-blue-900 font-medium whitespace-nowrap">
+                  <Link href="/privacy" className="text-brand-burgundy hover:text-brand-plum font-medium whitespace-nowrap">
                     Privacy Policy
                   </Link>
                 </span>
@@ -330,7 +324,7 @@ export default function SignupPage() {
             <button
               type="submit"
               disabled={isLoading || verifying}
-              className="w-full bg-blue-700 hover:bg-blue-800 text-white py-4 rounded-lg font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed whitespace-nowrap cursor-pointer"
+              className="boutique-btn-primary w-full disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             >
               {isLoading || verifying ? (
                 <span className="flex items-center justify-center">
@@ -342,7 +336,7 @@ export default function SignupPage() {
 
           <p className="mt-8 text-center text-gray-600">
             Already have an account?{' '}
-            <Link href="/auth/login" className="text-blue-700 hover:text-blue-900 font-semibold whitespace-nowrap">
+            <Link href="/auth/login" className="text-brand-burgundy hover:text-brand-plum font-semibold whitespace-nowrap">
               Sign in
             </Link>
           </p>
