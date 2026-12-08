@@ -2,7 +2,20 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
+import { useCart } from '@/context/CartContext';
+
+interface OrderItem {
+  id: string;
+  productId: string | null;
+  name: string;
+  image: string;
+  quantity: number;
+  price: number;
+  slug: string | null;
+  variant?: string;
+}
 
 interface Order {
   id: string;
@@ -12,13 +25,7 @@ interface Order {
   paymentStatus: string;
   metadata: Record<string, unknown>;
   total: number;
-  items: {
-    id: string;
-    name: string;
-    image: string;
-    quantity: number;
-    price: number;
-  }[];
+  items: OrderItem[];
 }
 
 function statusLabel(order: Order): string {
@@ -51,59 +58,84 @@ function needsPayment(order: Order): boolean {
   return order.status === 'awaiting_payment' || order.paymentStatus === 'pending';
 }
 
+type LiveProduct = {
+  id: string;
+  name: string;
+  slug: string;
+  price: number;
+  quantity: number;
+  moq: number | null;
+  metadata: { availability?: string; preorder_shipping?: string } | null;
+  product_images?: { url: string; position: number }[] | null;
+};
+
 export default function OrderHistory() {
+  const router = useRouter();
+  const { addToCart } = useCart();
   const [orders, setOrders] = useState<Order[]>([]);
   const [loading, setLoading] = useState(true);
+  const [reorderingId, setReorderingId] = useState<string | null>(null);
 
   useEffect(() => {
     async function fetchOrders() {
       try {
-        const { data: { session } } = await supabase.auth.getSession();
+        const {
+          data: { session },
+        } = await supabase.auth.getSession();
         if (!session) return;
 
         const { data, error } = await supabase
           .from('orders')
-          .select(`
+          .select(
+            `
                     *,
                     order_items (*)
-                `)
+                `
+          )
           .eq('user_id', session.user.id)
           .order('created_at', { ascending: false });
 
         if (error) throw error;
 
         if (data) {
-          const formattedOrders = data.map((order: {
-            id: string;
-            order_number: string;
-            created_at: string;
-            status: string;
-            payment_status: string;
-            metadata?: Record<string, unknown>;
-            total: number;
-            order_items: Array<{
+          const formattedOrders = data.map(
+            (order: {
               id: string;
-              product_name: string;
-              metadata?: { image?: string };
-              quantity: number;
-              unit_price: number;
-            }>;
-          }) => ({
-            id: order.id,
-            orderNumber: order.order_number,
-            date: order.created_at,
-            status: order.status,
-            paymentStatus: order.payment_status,
-            metadata: order.metadata || {},
-            total: order.total,
-            items: order.order_items.map((item) => ({
-              id: item.id,
-              name: item.product_name,
-              image: item.metadata?.image || 'https://via.placeholder.com/150',
-              quantity: item.quantity,
-              price: item.unit_price,
-            })),
-          }));
+              order_number: string;
+              created_at: string;
+              status: string;
+              payment_status: string;
+              metadata?: Record<string, unknown>;
+              total: number;
+              order_items: Array<{
+                id: string;
+                product_id: string | null;
+                product_name: string;
+                variant_name?: string | null;
+                metadata?: { image?: string; slug?: string };
+                quantity: number;
+                unit_price: number;
+              }>;
+            }) => ({
+              id: order.id,
+              orderNumber: order.order_number,
+              date: order.created_at,
+              status: order.status,
+              paymentStatus: order.payment_status,
+              metadata: order.metadata || {},
+              total: order.total,
+              items: order.order_items.map((item) => ({
+                id: item.id,
+                productId: item.product_id,
+                name: item.product_name,
+                image: item.metadata?.image || 'https://via.placeholder.com/150',
+                quantity: item.quantity,
+                price: item.unit_price,
+                slug: item.metadata?.slug || null,
+                variant: item.variant_name || undefined,
+              })),
+            })
+          );
           setOrders(formattedOrders);
         }
       } catch (err) {
@@ -116,9 +148,122 @@ export default function OrderHistory() {
     fetchOrders();
   }, []);
 
-  const handleReorder = (order: Order) => {
-    console.log('Reordering:', order);
-    alert('Reorder feature coming soon!');
+  const resolveProduct = async (item: OrderItem): Promise<LiveProduct | null> => {
+    if (item.productId) {
+      const { data } = await supabase
+        .from('products')
+        .select('id, name, slug, price, quantity, moq, metadata, product_images(url, position)')
+        .eq('id', item.productId)
+        .maybeSingle();
+      if (data) return data as LiveProduct;
+    }
+
+    if (item.slug) {
+      const { data } = await supabase
+        .from('products')
+        .select('id, name, slug, price, quantity, moq, metadata, product_images(url, position)')
+        .eq('slug', item.slug)
+        .maybeSingle();
+      if (data) return data as LiveProduct;
+    }
+
+    return null;
+  };
+
+  const isPurchasable = (product: LiveProduct) => {
+    const availability = product.metadata?.availability || 'instock';
+    if (availability === 'waitlist') return false;
+    if (availability === 'preorder') return true;
+    return (product.quantity || 0) > 0;
+  };
+
+  const handleReorder = async (order: Order) => {
+    if (!order.items.length) {
+      alert('This order has no items to reorder.');
+      return;
+    }
+
+    setReorderingId(order.id);
+
+    try {
+      // Single item → product page (customer sets quantity / sees stock)
+      if (order.items.length === 1) {
+        const item = order.items[0];
+        const product = await resolveProduct(item);
+
+        if (!product) {
+          alert('This product is no longer available.');
+          return;
+        }
+
+        if (!isPurchasable(product)) {
+          alert(
+            product.metadata?.availability === 'waitlist'
+              ? 'This piece is on the waitlist only right now.'
+              : 'This piece is currently out of stock.'
+          );
+          return;
+        }
+
+        router.push(`/product/${product.slug}`);
+        return;
+      }
+
+      // Multiple items → add what’s in stock to cart, then go to cart
+      let added = 0;
+      let skipped = 0;
+
+      for (const item of order.items) {
+        const product = await resolveProduct(item);
+        if (!product || !isPurchasable(product)) {
+          skipped += 1;
+          continue;
+        }
+
+        const availability = product.metadata?.availability || 'instock';
+        const stock = availability === 'preorder' ? 99 : product.quantity || 0;
+        const moq = product.moq || 1;
+        const qty = Math.max(moq, Math.min(item.quantity, stock));
+        const image =
+          product.product_images?.sort((a, b) => a.position - b.position)?.[0]?.url ||
+          item.image;
+
+        addToCart({
+          id: product.id,
+          name: product.name,
+          price: product.price,
+          image,
+          quantity: qty,
+          variant: item.variant,
+          slug: product.slug,
+          maxStock: stock,
+          moq,
+        });
+        added += 1;
+      }
+
+      if (added === 0) {
+        alert(
+          skipped > 0
+            ? 'None of these pieces are available to reorder right now.'
+            : 'Could not reorder these items.'
+        );
+        return;
+      }
+
+      if (skipped > 0) {
+        alert(
+          `${added} item${added === 1 ? '' : 's'} added to your cart. ${skipped} unavailable and skipped.`
+        );
+      }
+
+      router.push('/cart');
+    } catch (err) {
+      console.error('Reorder error:', err);
+      alert('Something went wrong while reordering. Please try again.');
+    } finally {
+      setReorderingId(null);
+    }
   };
 
   if (loading) {
@@ -154,10 +299,10 @@ export default function OrderHistory() {
       <div className="space-y-5">
         {orders.map((order) => {
           const payToken = order.metadata?.pay_token as string | undefined;
-          const payHref =
-            payToken
-              ? `/pay/${order.id}?key=${encodeURIComponent(payToken)}`
-              : null;
+          const payHref = payToken
+            ? `/pay/${order.id}?key=${encodeURIComponent(payToken)}`
+            : null;
+          const isReordering = reorderingId === order.id;
 
           return (
             <article
@@ -167,11 +312,15 @@ export default function OrderHistory() {
               <header className="border-b border-brand-burgundy/10 px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
                 <div className="flex flex-wrap gap-x-8 gap-y-2">
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-plum/50 mb-0.5">Order</p>
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-plum/50 mb-0.5">
+                      Order
+                    </p>
                     <p className="font-medium text-brand-plum">{order.orderNumber}</p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-plum/50 mb-0.5">Date</p>
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-plum/50 mb-0.5">
+                      Date
+                    </p>
                     <p className="text-sm text-brand-plum">
                       {new Date(order.date).toLocaleDateString('en-GB', {
                         day: 'numeric',
@@ -181,8 +330,12 @@ export default function OrderHistory() {
                     </p>
                   </div>
                   <div>
-                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-plum/50 mb-0.5">Total</p>
-                    <p className="font-serif italic text-brand-burgundy">GH₵{order.total.toFixed(2)}</p>
+                    <p className="text-[10px] uppercase tracking-[0.15em] text-brand-plum/50 mb-0.5">
+                      Total
+                    </p>
+                    <p className="font-serif italic text-brand-burgundy">
+                      GH₵{order.total.toFixed(2)}
+                    </p>
                   </div>
                 </div>
                 <span
@@ -214,7 +367,10 @@ export default function OrderHistory() {
 
                 <div className="flex flex-col sm:flex-row flex-wrap gap-2 pt-4 border-t border-brand-burgundy/10">
                   {needsPayment(order) && payHref && (
-                    <Link href={payHref} className="boutique-btn-primary flex-1 sm:flex-none text-center">
+                    <Link
+                      href={payHref}
+                      className="boutique-btn-primary flex-1 sm:flex-none text-center"
+                    >
                       Complete payment
                     </Link>
                   )}
@@ -227,9 +383,10 @@ export default function OrderHistory() {
                   <button
                     type="button"
                     onClick={() => handleReorder(order)}
-                    className="flex-1 sm:flex-none boutique-btn-ghost border border-brand-burgundy/15 text-sm"
+                    disabled={!!reorderingId}
+                    className="flex-1 sm:flex-none boutique-btn-ghost border border-brand-burgundy/15 text-sm disabled:opacity-50"
                   >
-                    Reorder
+                    {isReordering ? 'Reordering…' : 'Reorder'}
                   </button>
                   <Link
                     href="/contact"
