@@ -742,13 +742,9 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                 </div>
 
                 <a
-                  href={
-                    WHATSAPP_URL && WHATSAPP_URL !== 'https://wa.me/'
-                      ? `${WHATSAPP_URL}?text=${encodeURIComponent(`Hi SESA, I'm interested in ${product.name}`)}`
-                      : '/contact'
-                  }
-                  target={WHATSAPP_URL && WHATSAPP_URL !== 'https://wa.me/' ? '_blank' : undefined}
-                  rel={WHATSAPP_URL && WHATSAPP_URL !== 'https://wa.me/' ? 'noopener noreferrer' : undefined}
+                  href={`${WHATSAPP_URL}?text=${encodeURIComponent(`Hi SESA, I'm interested in ${product.name}`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="mb-8 inline-flex w-full items-center justify-center gap-2 border border-brand-burgundy/15 py-3.5 text-[11px] uppercase tracking-[0.18em] text-brand-plum hover:border-brand-gold hover:text-brand-burgundy transition-colors"
                 >
                   <i className="ri-whatsapp-line text-lg text-brand-gold" />
