@@ -121,11 +121,6 @@ export default function OrderHistory() {
     alert('Reorder feature coming soon!');
   };
 
-  const handleDownloadInvoice = (orderId: string) => {
-    console.log('Downloading invoice for order:', orderId);
-    alert('Invoice download coming soon!');
-  };
-
   if (loading) {
     return (
       <div className="py-8 text-center">
@@ -235,13 +230,6 @@ export default function OrderHistory() {
                     className="flex-1 sm:flex-none boutique-btn-ghost border border-brand-burgundy/15 text-sm"
                   >
                     Reorder
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleDownloadInvoice(order.id)}
-                    className="flex-1 sm:flex-none boutique-btn-ghost border border-brand-burgundy/15 text-sm"
-                  >
-                    Invoice
                   </button>
                   <Link
                     href="/contact"
