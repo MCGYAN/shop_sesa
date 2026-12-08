@@ -19,6 +19,7 @@ export const ADMIN_PERMISSIONS = [
   { key: 'team', label: 'Team access', path: '/admin/team' },
   { key: 'customer-insights', label: 'Customer Insights', path: '/admin/customer-insights', moduleId: 'customer-insights' },
   { key: 'notifications', label: 'Notifications', path: '/admin/notifications', moduleId: 'notifications' },
+  { key: 'test-sms', label: 'SMS Debugger', path: '/admin/test-sms' },
   { key: 'modules', label: 'Modules', path: '/admin/modules' },
 ] as const;
 
@@ -84,7 +85,7 @@ export function hasPermission(
 export function permissionForPath(pathname: string): AdminPermissionKey | null {
   const normalized = pathname.replace(/\/$/, '') || '/admin';
 
-  // More specific paths first
+  // More specific paths first (waitlist before customers, product child routes, etc.)
   const sorted = [...ADMIN_PERMISSIONS].sort((a, b) => b.path.length - a.path.length);
   for (const item of sorted) {
     if ('exact' in item && item.exact) {
@@ -96,4 +97,40 @@ export function permissionForPath(pathname: string): AdminPermissionKey | null {
     }
   }
   return null;
+}
+
+/** Sidebar active highlight — Customers must not light up on Waitlist. */
+export function isMenuPathActive(
+  pathname: string,
+  item: { key: string; path: string; exact?: boolean }
+): boolean {
+  const normalized = pathname.replace(/\/$/, '') || '/admin';
+
+  if (item.exact || item.key === 'dashboard') {
+    return normalized === item.path;
+  }
+
+  if (item.key === 'customers') {
+    if (normalized === '/admin/customers') return true;
+    if (
+      normalized.startsWith('/admin/customers/') &&
+      !normalized.startsWith('/admin/customers/waitlist')
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  return normalized === item.path || normalized.startsWith(item.path + '/');
+}
+
+/** First path a user is allowed to open (for logo / fallback redirects). */
+export function firstAllowedAdminPath(
+  role: string | null | undefined,
+  permissions: string[] | null | undefined
+): string {
+  if (role === 'admin') return '/admin';
+  const perms = Array.isArray(permissions) ? permissions : [];
+  const match = ADMIN_PERMISSIONS.find((p) => perms.includes(p.key));
+  return match?.path || '/admin/login';
 }

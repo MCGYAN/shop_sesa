@@ -8,7 +8,9 @@ import { supabase } from '@/lib/supabase';
 import {
   ADMIN_PERMISSIONS,
   canAccessAdmin,
+  firstAllowedAdminPath,
   hasPermission,
+  isMenuPathActive,
   permissionForPath,
   type AdminPermissionKey,
 } from '@/lib/admin-permissions';
@@ -29,6 +31,7 @@ const MENU_ICONS: Record<string, string> = {
   team: 'ri-team-line',
   'customer-insights': 'ri-user-search-line',
   notifications: 'ri-notification-3-line',
+  'test-sms': 'ri-message-2-line',
   modules: 'ri-puzzle-line',
 };
 
@@ -93,15 +96,14 @@ export default function AdminLayout({
       setIsAuthenticated(true);
       setIsLoading(false);
 
-      // Redirect staff away from pages they cannot access
+      // Redirect away from pages they cannot access
       const needed = permissionForPath(pathname);
       if (needed && !hasPermission(profile.role, perms, needed)) {
-        const firstAllowed =
-          profile.role === 'admin'
-            ? '/admin'
-            : ADMIN_PERMISSIONS.find((p) => perms.includes(p.key))?.path || '/admin/login';
+        const firstAllowed = firstAllowedAdminPath(profile.role, perms);
         if (firstAllowed !== pathname) {
-          router.replace(firstAllowed === '/admin/login' ? '/admin/login?error=unauthorized' : firstAllowed);
+          router.replace(
+            firstAllowed === '/admin/login' ? '/admin/login?error=unauthorized' : firstAllowed
+          );
         }
       }
     }
@@ -146,7 +148,7 @@ export default function AdminLayout({
       }
     }
     fetchModules();
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (window.innerWidth < 1024) {
@@ -206,17 +208,20 @@ export default function AdminLayout({
           lg:translate-x-0`}
       >
         <div className="h-full px-4 py-6 overflow-y-auto">
-          <Link href="/admin" className="flex items-center gap-3 mb-10 px-2">
+          <Link
+            href={firstAllowedAdminPath(userRole, permissions)}
+            className="flex items-center gap-3 mb-10 px-2"
+          >
             <img src={LOGO_PATH} alt={SITE_NAME} className="h-9 w-auto max-w-[140px] object-contain" />
             <span className="text-[9px] uppercase tracking-[0.28em] text-brand-gold font-medium">Admin</span>
           </Link>
 
           <nav className="space-y-0.5">
             {visibleMenuItems.map((item) => {
-              const isActive = item.exact ? pathname === item.path : pathname.startsWith(item.path);
+              const isActive = isMenuPathActive(pathname, item);
               return (
                 <Link
-                  key={item.path}
+                  key={item.key}
                   href={item.path}
                   onClick={() => window.innerWidth < 1024 && setIsSidebarOpen(false)}
                   className={`flex items-center justify-between px-3 py-2.5 transition-colors ${
