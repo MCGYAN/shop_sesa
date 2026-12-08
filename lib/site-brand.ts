@@ -18,7 +18,7 @@ export const SITE_HERO_TAGLINE = 'Clothes for living, moving and becoming.';
 export const SITE_LOCATION_TAGLINE = 'Ghana';
 
 export const HERO_EYEBROW = 'New collection available';
-export const HERO_HEADLINE = 'Made for living.';
+export const HERO_HEADLINE = 'For every version of you.';
 export const HERO_SUBHEADLINE = 'Comfortable. Considered. Ready for your day.';
 export const HERO_CLOSER_HEADLINE = 'You are allowed to become.';
 export const HERO_CLOSER_BODY = 'Browse the collection.';
