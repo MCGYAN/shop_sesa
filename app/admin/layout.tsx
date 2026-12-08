@@ -172,6 +172,7 @@ export default function AdminLayout({
   }
 
   const visibleMenuItems = ADMIN_PERMISSIONS.filter((item) => {
+    if ('hidden' in item && item.hidden) return false;
     if ('moduleId' in item && item.moduleId && !enabledModules.includes(item.moduleId)) {
       return false;
     }

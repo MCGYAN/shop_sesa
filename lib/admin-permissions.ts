@@ -19,8 +19,9 @@ export const ADMIN_PERMISSIONS = [
   { key: 'team', label: 'Team access', path: '/admin/team' },
   { key: 'customer-insights', label: 'Customer Insights', path: '/admin/customer-insights', moduleId: 'customer-insights' },
   { key: 'notifications', label: 'Notifications', path: '/admin/notifications', moduleId: 'notifications' },
-  { key: 'test-sms', label: 'SMS Debugger', path: '/admin/test-sms' },
-  { key: 'modules', label: 'Modules', path: '/admin/modules' },
+  // Hidden for now — re-enable when needed
+  { key: 'test-sms', label: 'SMS Debugger', path: '/admin/test-sms', hidden: true },
+  { key: 'modules', label: 'Modules', path: '/admin/modules', hidden: true },
 ] as const;
 
 export type AdminPermissionKey = (typeof ADMIN_PERMISSIONS)[number]['key'];

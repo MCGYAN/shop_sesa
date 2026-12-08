@@ -223,7 +223,7 @@ export default function AdminTeamPage() {
               Choose what they can access
             </p>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-              {ADMIN_PERMISSIONS.map((perm) => (
+              {ADMIN_PERMISSIONS.filter((perm) => !('hidden' in perm && perm.hidden)).map((perm) => (
                 <label
                   key={perm.key}
                   className={`flex items-start gap-3 px-3 py-2.5 border cursor-pointer transition-colors ${

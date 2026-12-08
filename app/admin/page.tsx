@@ -213,21 +213,12 @@ export default function AdminDashboard() {
 
   const quickActions = [
     {
-      title: 'Feature Modules',
-      description: 'Manage 40+ store features',
-      icon: 'ri-puzzle-line',
-      color: 'purple',
-      link: '/admin/modules',
-      badge: '40 Features'
-    },
-    {
       title: 'Inventory Management',
       description: 'Track stock & manage reorders',
       icon: 'ri-stack-line',
       color: 'amber',
       link: '/admin/inventory'
     },
-    // ... reduced list for brevity or keep all if desired
   ];
 
   if (loading) {
