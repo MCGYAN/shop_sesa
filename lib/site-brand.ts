@@ -1,23 +1,27 @@
 /**
  * SESA brand identity & site copy
- * Concept: Editorial Luxury Boutique
- * Essence: Effortlessly You. Confidence in every moment.
+ * Concept: Editorial lifestyle fashion
+ * Meaning: Sesa (Twi) — change. Freedom to become.
+ * Primary tagline: For Every Version of You.
+ * Supporting feel: Effortlessly You. (product / everyday voice)
  */
 
 export const SITE_NAME = 'SESA';
 export const SITE_SHORT_NAME = 'SESA';
 export const SITE_DESCRIPTION =
-  'Premium activewear and loungewear for women who want to look beautifully put together, and feel comfortable in their own skin.';
-export const SITE_TAGLINE = 'Effortlessly You.';
-export const SITE_HERO_TAGLINE = 'Comfort in every move. Confidence in every moment.';
+  'SESA is a fashion and lifestyle brand for women free to grow, change, and dress for every version of themselves.';
+/** Primary brand line — philosophy */
+export const SITE_TAGLINE = 'For Every Version of You.';
+/** Supporting product feel — soft, everyday */
+export const SITE_SUPPORTING_LINE = 'Effortlessly You.';
+export const SITE_HERO_TAGLINE = 'Clothes for living, moving and becoming.';
 export const SITE_LOCATION_TAGLINE = 'Ghana';
 
 export const HERO_EYEBROW = 'New collection available';
-export const HERO_HEADLINE = 'Made for every moment.';
-export const HERO_SUBHEADLINE =
-  'Comfortable pieces. Beautifully considered. Made to move with you.';
-export const HERO_CLOSER_HEADLINE = 'Feel good. Look good. Be you.';
-export const HERO_CLOSER_BODY = 'Discover pieces designed to move with you.';
+export const HERO_HEADLINE = 'Made for living.';
+export const HERO_SUBHEADLINE = 'Comfortable. Considered. Ready for your day.';
+export const HERO_CLOSER_HEADLINE = 'You are allowed to become.';
+export const HERO_CLOSER_BODY = 'Browse the collection.';
 
 export const SITE_URL = 'https://sesa.store';
 export const CONTACT_EMAIL = 'hello@sesa.store';
@@ -92,10 +96,10 @@ export const DEFAULT_PRODUCT_BRAND = 'SESA';
 export const CATALOG_PDF_PREFIX = 'sesa-catalog';
 
 export const FEATURED_BENEFITS = [
-  { label: 'Move', title: 'Comfort In Every Move' },
-  { label: 'Feel', title: 'Confidence In Every Moment' },
-  { label: 'Live', title: 'Gym To Travel To Home' },
-  { label: 'You', title: 'Beautiful In The Body You Have' },
+  { label: 'Move', title: 'Comfort Through The Day' },
+  { label: 'Feel', title: 'Confidence Without Trying Too Hard' },
+  { label: 'Live', title: 'From Movement To Rest' },
+  { label: 'You', title: 'Every Version Welcome' },
 ] as const;
 
 /** Primary shop categories for editorial boutique */
@@ -161,9 +165,15 @@ export const CUSTOMER_REVIEWS = [
   },
 ] as const;
 
-export const ABOUT_HEADLINE = 'Effortlessly You.';
+export const ABOUT_HEADLINE = 'Sesa means change.';
+export const ABOUT_INTRO =
+  'In Twi, Sesa means change. For us, it is the courage to leave behind a version of yourself that no longer fits — and the freedom to explore who you are becoming.';
 export const ABOUT_BODY =
-  'sells the feeling of effortless confidence. Clothing that lets you look beautifully put together while staying comfortable in your own skin. Looking good should feel effortless.';
+  'is clothing for living. Soft strength for movement. Ease for home. Pieces that stay with you through different seasons of life, without asking you to pretend.';
+export const ABOUT_ORIGIN =
+  'SESA began with a personal journey. At nineteen, our founder started Laboratory Technology at university, following a path that felt expected more than chosen. Those years were hard and disconnecting. After graduating at twenty-four, she turned toward what she loved — first interior design, then a wider idea: creating something women could experience every day. That idea became SESA. A brand born from the courage to change direction, and to bring others along as it grows.';
+export const ABOUT_CLOSER =
+  'You are allowed to change. You are allowed to become.';
 
 export const SIZE_GUIDE = [
   { size: 'XS', bust: '78–82', waist: '60–64', hip: '84–88' },

@@ -6,9 +6,11 @@ import {
   LOGO_PATH,
   BUSINESS_ADDRESS,
   ABOUT_HEADLINE,
+  ABOUT_INTRO,
   ABOUT_BODY,
+  ABOUT_ORIGIN,
+  ABOUT_CLOSER,
   WHATSAPP_URL,
-  SITE_HERO_TAGLINE,
 } from '@/lib/site-brand';
 import Link from 'next/link';
 import { useCMS } from '@/context/CMSContext';
@@ -33,14 +35,11 @@ export default function AboutPage() {
                 {ABOUT_HEADLINE}
               </h2>
               <div className="space-y-4 text-base md:text-lg text-brand-plum/70 leading-relaxed font-light">
+                <p>{ABOUT_INTRO}</p>
                 <p>
                   <strong className="font-medium text-brand-plum">{siteName}</strong> {ABOUT_BODY}
                 </p>
-                <p className="text-brand-mocha">{SITE_HERO_TAGLINE}</p>
-                <p>
-                  Based in {BUSINESS_ADDRESS}. SESA doesn’t ask you to change your body to deserve
-                  beautiful clothing. It helps you feel good in the body you already have.
-                </p>
+                <p className="text-brand-mocha">Based in {BUSINESS_ADDRESS}.</p>
                 <div className="pt-4">
                   <Link
                     href="#our-story"
@@ -68,6 +67,17 @@ export default function AboutPage() {
         </div>
       </section>
 
+      <section className="bg-brand-latte/30 border-y border-brand-burgundy/10 py-16 md:py-20">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+          <span className="boutique-section-eyebrow">How we began</span>
+          <h2 className="boutique-section-title mb-6">A journey of becoming</h2>
+          <p className="text-brand-plum/70 text-base md:text-lg leading-relaxed font-light mb-6">
+            {ABOUT_ORIGIN}
+          </p>
+          <p className="font-serif text-xl md:text-2xl text-brand-burgundy italic">{ABOUT_CLOSER}</p>
+        </div>
+      </section>
+
       <section id="our-story" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-20">
         <div className="text-center mb-12">
           <span className="boutique-section-eyebrow">What We Offer</span>
@@ -82,8 +92,8 @@ export default function AboutPage() {
               Active &amp; Athleisure
             </h3>
             <p className="text-brand-plum/65 text-base leading-relaxed font-light">
-              Gym sets, sports bras and matching pieces that carry you from workout to errands to
-              travel, without changing who you are.
+              Pieces for movement and the day that follows — gym to errands to travel, without
+              changing who you are.
             </p>
           </div>
           <div className="bg-white/50 p-8 md:p-10 border border-brand-burgundy/10">
@@ -92,8 +102,7 @@ export default function AboutPage() {
             </div>
             <h3 className="font-serif text-2xl md:text-3xl text-brand-plum italic mb-4">Loungewear</h3>
             <p className="text-brand-plum/65 text-base leading-relaxed font-light">
-              Soft sets for home that still feel polished, because looking good should feel
-              effortless, even on slow mornings.
+              Soft sets for home that still feel polished — because looking good can be quiet too.
             </p>
           </div>
         </div>
@@ -101,7 +110,7 @@ export default function AboutPage() {
 
       <section className="py-16 md:py-24">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <h2 className="boutique-section-title mb-6">Ready to feel effortlessly you?</h2>
+          <h2 className="boutique-section-title mb-6">For every version of you</h2>
           <p className="text-brand-plum/60 mb-10 leading-relaxed font-light max-w-xl mx-auto">
             Browse the collection, or message us for sizing help and orders.
           </p>
