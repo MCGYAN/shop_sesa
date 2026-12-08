@@ -3,7 +3,7 @@ import { getSupabaseServerClient } from '@/lib/supabase';
 
 // Simple in-memory cache
 let cache: { data: Record<string, unknown>; timestamp: number } | null = null;
-const CACHE_TTL = 15 * 60 * 1000; // 15 minutes, products don't change frequently
+const CACHE_TTL = 2 * 60 * 1000; // 2 minutes so new uploads show quickly
 
 export async function GET(request: Request) {
     const supabase = getSupabaseServerClient();
@@ -28,7 +28,7 @@ export async function GET(request: Request) {
     if (featured && cache && cache.data?.[cacheKey] && Date.now() - cache.timestamp < CACHE_TTL) {
         return NextResponse.json(cache.data[cacheKey], {
             headers: {
-                'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=1800',
+                'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=600',
                 'X-Cache': 'HIT',
             },
         });
@@ -38,12 +38,13 @@ export async function GET(request: Request) {
         let query = supabase
             .from('products')
             .select(`
-                id, name, slug, price, compare_at_price, quantity, description, metadata,
+                id, name, slug, price, compare_at_price, quantity, description, metadata, featured,
                 categories(id, name, slug),
                 product_images(url, position),
                 product_variants(id, name, price, quantity)
             `)
-            .order('created_at', { ascending: false });
+            .order('created_at', { ascending: false })
+            .order('position', { referencedTable: 'product_images', ascending: true });
 
         // Always filter active products
         query = query.eq('status', 'active');
@@ -71,7 +72,7 @@ export async function GET(request: Request) {
 
         return NextResponse.json(data, {
             headers: {
-                'Cache-Control': 'public, s-maxage=900, stale-while-revalidate=1800',
+                'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=600',
                 'X-Cache': 'MISS',
             },
         });

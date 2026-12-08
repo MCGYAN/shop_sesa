@@ -9,15 +9,141 @@ import {
 } from '@/lib/site-brand';
 import { MOCK_SHOP_CATEGORIES, MOCK_FEATURED_PRODUCTS } from '@/lib/mock-catalog';
 import Link from 'next/link';
+import { useEffect, useState } from 'react';
 import MockProductCard from '@/components/MockProductCard';
 import AnimatedSection, { AnimatedGrid } from '@/components/AnimatedSection';
 import HeroSlider from '@/components/HeroSlider';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
+type HomeCategory = {
+  id: string;
+  label: string;
+  href: string;
+  image: string;
+};
+
+type HomeProduct = {
+  id: string;
+  slug: string;
+  name: string;
+  category: string;
+  price: number;
+  originalPrice?: number;
+  image: string;
+  tagline?: string;
+};
+
+const FALLBACK_CATEGORIES: HomeCategory[] = MOCK_SHOP_CATEGORIES.map((c) => ({
+  id: c.id,
+  label: c.label,
+  href: c.href,
+  image: c.image,
+}));
+
+const FALLBACK_PRODUCTS: HomeProduct[] = MOCK_FEATURED_PRODUCTS.slice(0, 6).map((p) => ({
+  id: p.id,
+  slug: p.slug,
+  name: p.name,
+  category: p.category,
+  price: p.price,
+  originalPrice: 'originalPrice' in p ? (p as { originalPrice?: number }).originalPrice : undefined,
+  image: p.image,
+  tagline: p.tagline,
+}));
+
 export default function Home() {
   usePageTitle('');
+  const [categories, setCategories] = useState<HomeCategory[]>(FALLBACK_CATEGORIES);
+  const [featured, setFeatured] = useState<HomeProduct[]>(FALLBACK_PRODUCTS);
 
-  const featured = MOCK_FEATURED_PRODUCTS.slice(0, 6);
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadHomeContent() {
+      try {
+        const [catRes, prodRes] = await Promise.all([
+          fetch('/api/storefront/categories'),
+          fetch('/api/storefront/products?featured=true&limit=8'),
+        ]);
+
+        if (catRes.ok) {
+          const raw = await catRes.json();
+          if (Array.isArray(raw) && raw.length > 0) {
+            const featuredCats = raw.filter(
+              (c: { metadata?: { featured?: boolean }; image_url?: string }) =>
+                c?.metadata?.featured === true
+            );
+            const source = featuredCats.length > 0 ? featuredCats : raw;
+            const nextCats: HomeCategory[] = source
+              .filter((c: { name?: string; slug?: string }) => c?.name && c?.slug)
+              .slice(0, 4)
+              .map((c: { id?: string; name: string; slug: string; image_url?: string }) => {
+                const fallback = FALLBACK_CATEGORIES.find(
+                  (f) => f.id === c.slug || f.label.toLowerCase() === c.name.toLowerCase()
+                );
+                return {
+                  id: c.id || c.slug,
+                  label: c.name,
+                  href: `/shop?category=${c.slug}`,
+                  image: c.image_url || fallback?.image || '',
+                };
+              });
+            if (!cancelled && nextCats.length > 0) setCategories(nextCats);
+          }
+        }
+
+        if (prodRes.ok) {
+          const raw = await prodRes.json();
+          if (Array.isArray(raw) && raw.length > 0) {
+            const nextProducts: HomeProduct[] = raw
+              .filter((p: { name?: string; slug?: string }) => p?.name && p?.slug)
+              .slice(0, 6)
+              .map(
+                (p: {
+                  id: string;
+                  slug: string;
+                  name: string;
+                  price: number;
+                  compare_at_price?: number | null;
+                  categories?: { name?: string } | { name?: string }[] | null;
+                  product_images?: { url?: string; position?: number }[] | null;
+                  metadata?: { tagline?: string } | null;
+                }) => {
+                  const images = Array.isArray(p.product_images)
+                    ? [...p.product_images].sort(
+                        (a, b) => (a.position ?? 0) - (b.position ?? 0)
+                      )
+                    : [];
+                  const categoryName = Array.isArray(p.categories)
+                    ? p.categories[0]?.name
+                    : p.categories?.name;
+                  return {
+                    id: p.id,
+                    slug: p.slug,
+                    name: p.name,
+                    category: categoryName || 'SESA',
+                    price: Number(p.price) || 0,
+                    originalPrice: p.compare_at_price
+                      ? Number(p.compare_at_price)
+                      : undefined,
+                    image: images[0]?.url || '',
+                    tagline: p.metadata?.tagline,
+                  };
+                }
+              );
+            if (!cancelled && nextProducts.length > 0) setFeatured(nextProducts);
+          }
+        }
+      } catch {
+        // Keep mock fallbacks
+      }
+    }
+
+    loadHomeContent();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   return (
     <main className="min-h-screen bg-brand-cream">
@@ -54,7 +180,6 @@ export default function Home() {
             <p className="hidden md:block text-brand-mocha/85 text-base leading-relaxed font-light mb-10 max-w-md">
               {HERO_SUBHEADLINE}
             </p>
-            {/* Desktop CTA stays with copy */}
             <Link
               href="/shop"
               className="mt-10 hidden md:inline-flex items-center justify-center px-10 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 hover:bg-[#6E2538]"
@@ -63,7 +188,6 @@ export default function Home() {
             </Link>
           </AnimatedSection>
 
-          {/* Mobile CTA — solid button, thumb-zone, clear of faces */}
           <div className="mt-auto w-full max-w-[16.5rem] sm:max-w-md md:hidden">
             <Link
               href="/shop"
@@ -75,7 +199,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Shop by category */}
+      {/* Shop by category — live featured categories from admin */}
       <section id="shop-by-category" className="py-20 md:py-28 bg-brand-cream scroll-mt-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <AnimatedSection className="mb-12 md:mb-16 text-center">
@@ -87,17 +211,18 @@ export default function Home() {
             </h2>
             <div className="sesa-burgundy-rule" />
           </AnimatedSection>
-          {/* Mobile — lookbook (label below) */}
           <div className="grid grid-cols-2 gap-x-3 gap-y-8 md:hidden">
-            {MOCK_SHOP_CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <Link key={cat.id} href={cat.href} className="group block text-center">
                 <div className="relative aspect-[3/4] overflow-hidden bg-brand-latte mb-4">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={cat.image}
-                    alt={cat.label}
-                    className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-boutique group-hover:scale-[1.02]"
-                  />
+                  {cat.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={cat.image}
+                      alt={cat.label}
+                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-boutique group-hover:scale-[1.02]"
+                    />
+                  ) : null}
                 </div>
                 <h3 className="font-serif text-xl text-brand-burgundy italic font-light mb-2">
                   {cat.label}
@@ -109,17 +234,18 @@ export default function Home() {
             ))}
           </div>
 
-          {/* Desktop — full image, label below (same language as mobile) */}
           <div className="hidden md:grid md:grid-cols-2 gap-x-8 gap-y-14">
-            {MOCK_SHOP_CATEGORIES.map((cat) => (
+            {categories.map((cat) => (
               <Link key={cat.id} href={cat.href} className="group block text-center">
                 <div className="mb-6 overflow-hidden bg-brand-cream">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={cat.image}
-                    alt={cat.label}
-                    className="mx-auto h-auto w-full max-h-[560px] object-contain transition-transform duration-700 ease-boutique group-hover:scale-[1.015]"
-                  />
+                  {cat.image ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={cat.image}
+                      alt={cat.label}
+                      className="mx-auto h-auto w-full max-h-[560px] object-contain transition-transform duration-700 ease-boutique group-hover:scale-[1.015]"
+                    />
+                  ) : null}
                 </div>
                 <h3 className="font-serif text-3xl text-brand-burgundy italic font-light mb-2">
                   {cat.label}
@@ -133,7 +259,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Featured products */}
+      {/* Featured products — live featured products from admin */}
       <section id="featured-products" className="py-20 md:py-28 bg-brand-ivory scroll-mt-24">
         <div className="max-w-6xl mx-auto px-5 sm:px-8">
           <AnimatedSection className="mb-12 md:mb-16 text-center">
@@ -150,7 +276,7 @@ export default function Home() {
                 name={product.name}
                 category={product.category}
                 price={product.price}
-                originalPrice={'originalPrice' in product ? product.originalPrice : undefined}
+                originalPrice={product.originalPrice}
                 image={product.image}
                 tagline={product.tagline}
               />
@@ -164,7 +290,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Closer */}
       <section className="py-24 md:py-32 bg-brand-cream">
         <div className="max-w-2xl mx-auto px-6 text-center">
           <AnimatedSection>
