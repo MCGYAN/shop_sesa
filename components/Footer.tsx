@@ -14,11 +14,20 @@ import {
   CONTACT_PHONE_DISPLAY,
 } from '@/lib/site-brand';
 import Link from 'next/link';
+import { useEffect, useMemo, useState } from 'react';
 import { useCMS } from '@/context/CMSContext';
 import FooterInstallButton from '@/components/FooterInstallButton';
 
+type CategoryLink = { label: string; href: string };
+
+const FALLBACK_CATEGORIES: CategoryLink[] = SHOP_CATEGORIES.map((c) => ({
+  label: c.label,
+  href: c.href,
+}));
+
 export default function Footer() {
   const { getSetting } = useCMS();
+  const [topCategories, setTopCategories] = useState<CategoryLink[]>(FALLBACK_CATEGORIES);
 
   const siteName = getSetting('site_name') || SITE_NAME;
   const contactEmail = getSetting('contact_email') || CONTACT_EMAIL;
@@ -26,15 +35,47 @@ export default function Footer() {
   const socialInstagram = getSetting('social_instagram') || SOCIAL_INSTAGRAM;
   const socialFacebook = getSetting('social_facebook') || SOCIAL_FACEBOOK;
 
-  const shopLinks = [
-    { label: 'Shop All', href: '/shop' },
-    { label: 'Activewear', href: '/shop?category=activewear' },
-    { label: 'Athleisure', href: '/shop?category=athleisure' },
-    { label: 'Loungewear', href: '/shop?category=loungewear' },
-    { label: 'Accessories', href: '/shop?category=accessories' },
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
-  ];
+  useEffect(() => {
+    let cancelled = false;
+
+    async function loadCategories() {
+      try {
+        const res = await fetch('/api/storefront/categories');
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!Array.isArray(data) || data.length === 0) return;
+
+        const next = data
+          .filter((c: { name?: string; slug?: string }) => c?.name && c?.slug)
+          .slice(0, 4)
+          .map((c: { name: string; slug: string }) => ({
+            label: c.name,
+            href: `/shop?category=${c.slug}`,
+          }));
+
+        if (!cancelled && next.length > 0) {
+          setTopCategories(next);
+        }
+      } catch {
+        // Keep fallback categories
+      }
+    }
+
+    loadCategories();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  const shopLinks = useMemo(
+    () => [
+      { label: 'Shop All', href: '/shop' },
+      ...topCategories,
+      { label: 'About', href: '/about' },
+      { label: 'Contact', href: '/contact' },
+    ],
+    [topCategories]
+  );
 
   const socialLinks = [
     { href: socialInstagram, icon: 'ri-instagram-line', label: 'Instagram' },
@@ -42,12 +83,15 @@ export default function Footer() {
     { href: WHATSAPP_URL, icon: 'ri-whatsapp-line', label: 'WhatsApp' },
   ].filter((s) => Boolean(s.href));
 
-  const mobileLinks = [
-    { label: 'Shop', href: '/shop' },
-    ...SHOP_CATEGORIES.map((c) => ({ label: c.label, href: c.href })),
-    { label: 'About', href: '/about' },
-    { label: 'Contact', href: '/contact' },
-  ];
+  const mobileLinks = useMemo(
+    () => [
+      { label: 'Shop', href: '/shop' },
+      ...topCategories,
+      { label: 'About', href: '/about' },
+      { label: 'Contact', href: '/contact' },
+    ],
+    [topCategories]
+  );
 
   return (
     <footer className="relative mt-6 md:mt-12 bg-brand-ivory text-brand-plum border-t border-brand-burgundy/15 md:rounded-t-[2.5rem]">
@@ -68,7 +112,7 @@ export default function Footer() {
           <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 mb-4">
             {mobileLinks.map((link) => (
               <Link
-                key={link.href}
+                key={`${link.href}-${link.label}`}
                 href={link.href}
                 className="text-[11px] uppercase tracking-[0.16em] text-brand-plum/70 hover:text-brand-burgundy transition-colors"
               >
@@ -144,7 +188,7 @@ export default function Footer() {
             <h4 className="font-serif text-lg mb-5 text-brand-burgundy italic">Quick Links</h4>
             <ul className="space-y-2.5 text-sm text-brand-plum/75">
               {shopLinks.map((link) => (
-                <li key={link.href}>
+                <li key={`${link.href}-${link.label}`}>
                   <Link href={link.href} className="hover:text-brand-burgundy transition-colors">
                     {link.label}
                   </Link>

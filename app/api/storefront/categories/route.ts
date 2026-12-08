@@ -3,7 +3,7 @@ import { getSupabaseServerClient } from '@/lib/supabase';
 
 // Simple in-memory cache
 let cache: { data: unknown; timestamp: number } | null = null;
-const CACHE_TTL = 30 * 60 * 1000; // 30 minutes, categories rarely change
+const CACHE_TTL = 2 * 60 * 1000; // 2 minutes so renames show up quickly
 
 export async function GET() {
     const supabase = getSupabaseServerClient();
@@ -20,7 +20,7 @@ export async function GET() {
     if (cache && Date.now() - cache.timestamp < CACHE_TTL) {
         return NextResponse.json(cache.data, {
             headers: {
-                'Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=3600',
+                'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=600',
                 'X-Cache': 'HIT',
             },
         });
@@ -29,9 +29,10 @@ export async function GET() {
     try {
         const { data, error } = await supabase
             .from('categories')
-            .select('id, name, slug, image_url, parent_id, metadata')
+            .select('id, name, slug, image_url, parent_id, position, metadata')
             .eq('status', 'active')
-            .order('name');
+            .order('position', { ascending: true })
+            .order('name', { ascending: true });
 
         if (error) {
             console.error('[Storefront API] Categories error:', error);
@@ -43,7 +44,7 @@ export async function GET() {
 
         return NextResponse.json(data, {
             headers: {
-                'Cache-Control': 'public, s-maxage=1800, stale-while-revalidate=3600',
+                'Cache-Control': 'public, s-maxage=120, stale-while-revalidate=600',
                 'X-Cache': 'MISS',
             },
         });
