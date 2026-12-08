@@ -36,17 +36,21 @@ export default function Home() {
           aria-hidden
         />
         <div className="relative z-10 flex min-h-[100svh] flex-col items-start px-6 pt-[max(4.25rem,5.5svh)] pb-[max(6.5rem,env(safe-area-inset-bottom))] text-left sm:px-8 md:justify-center md:px-12 md:pt-24 md:pb-16 lg:px-16 xl:px-24">
-          <AnimatedSection className="max-w-[16.5rem] sm:max-w-md md:max-w-lg lg:max-w-xl">
-            <p className="font-serif text-[clamp(2.55rem,11vw,6.5rem)] text-brand-burgundy leading-[0.88] tracking-[0.06em] mb-2 md:mb-3">
+          <AnimatedSection className="max-w-[19rem] sm:max-w-md md:max-w-lg lg:max-w-xl">
+            <p className="font-serif text-[clamp(2.55rem,11vw,6.5rem)] text-brand-burgundy leading-[0.88] tracking-[0.06em] mb-3 md:mb-4">
               {SITE_NAME}
             </p>
-            <div className="flex items-center justify-start gap-3 mb-2.5 md:mb-6">
-              <span className="h-px w-8 bg-brand-gold" />
-              <p className="text-[10px] md:text-[11px] uppercase tracking-[0.32em] text-brand-burgundy font-medium">
-                {SITE_TAGLINE}
+
+            {/* Tagline framed like before — gold rules outside the text so wraps stay clean */}
+            <div className="flex items-center gap-3 mb-3 md:mb-6">
+              <span className="h-px w-6 md:w-8 bg-brand-gold shrink-0" />
+              <p className="text-[9px] sm:text-[10px] md:text-[11px] uppercase tracking-[0.2em] md:tracking-[0.26em] text-brand-burgundy font-medium leading-[1.55]">
+                <span className="block whitespace-nowrap">For Every Version</span>
+                <span className="block whitespace-nowrap">Of You.</span>
               </p>
-              <span className="h-px w-8 bg-brand-gold" />
+              <span className="h-px w-6 md:w-8 bg-brand-gold shrink-0 self-center" />
             </div>
+
             <h1 className="font-serif text-[1.15rem] md:text-3xl text-brand-burgundy italic font-light leading-snug mb-0 md:mb-4">
               {HERO_HEADLINE}
             </h1>
@@ -63,7 +67,7 @@ export default function Home() {
           </AnimatedSection>
 
           {/* Mobile CTA — solid button, thumb-zone, clear of faces */}
-          <div className="mt-auto w-full max-w-[16.5rem] sm:max-w-md md:hidden">
+          <div className="mt-auto w-full max-w-[19rem] sm:max-w-md md:hidden">
             <Link
               href="/shop"
               className="inline-flex w-full items-center justify-center px-10 py-3.5 bg-brand-burgundy text-brand-cream text-[11px] font-medium uppercase tracking-[0.22em] transition-colors duration-500 hover:bg-[#6E2538]"
