@@ -72,13 +72,13 @@ export default function OrderHistory() {
       case 'delivered':
         return 'bg-green-100 text-green-700';
       case 'shipped':
-        return 'bg-blue-100 text-blue-700';
+        return 'bg-brand-latte/50 text-brand-burgundy';
       case 'processing':
         return 'bg-yellow-100 text-yellow-700';
       case 'cancelled':
         return 'bg-red-100 text-red-700';
       default: // pending
-        return 'bg-gray-100 text-gray-700';
+        return 'bg-brand-latte/40 text-gray-700';
     }
   };
 
@@ -96,21 +96,21 @@ export default function OrderHistory() {
   if (loading) {
     return (
       <div className="py-8 text-center">
-        <i className="ri-loader-4-line animate-spin text-3xl text-blue-700"></i>
-        <p className="mt-2 text-gray-500">Loading orders...</p>
+        <i className="ri-loader-4-line animate-spin text-3xl text-brand-burgundy"></i>
+        <p className="mt-2 text-brand-plum/50">Loading orders...</p>
       </div>
     );
   }
 
   if (orders.length === 0) {
     return (
-      <div className="py-12 text-center bg-white rounded-lg border border-gray-200">
-        <div className="w-16 h-16 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
-          <i className="ri-shopping-bag-line text-3xl text-gray-400"></i>
+      <div className="py-12 text-center bg-white rounded-lg border border-brand-burgundy/15">
+        <div className="w-16 h-16 bg-brand-latte/40 rounded-full flex items-center justify-center mx-auto mb-4">
+          <i className="ri-shopping-bag-line text-3xl text-brand-plum/35"></i>
         </div>
-        <h3 className="text-lg font-semibold text-gray-900 mb-1">No orders yet</h3>
-        <p className="text-gray-500 mb-6">Start shopping to see your orders here.</p>
-        <Link href="/shop" className="inline-block bg-blue-700 text-white px-6 py-2 rounded-lg font-medium hover:bg-blue-800 transition-colors">
+        <h3 className="font-serif text-lg italic text-brand-plum mb-1">No orders yet</h3>
+        <p className="text-brand-plum/50 mb-6">Start shopping to see your orders here.</p>
+        <Link href="/shop" className="boutique-btn-primary">
           Go to Shop
         </Link>
       </div>
@@ -120,25 +120,25 @@ export default function OrderHistory() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">Order History</h2>
-        <div className="text-sm text-gray-600">
-          Total Orders: <span className="font-bold text-gray-900">{orders.length}</span>
+        <h2 className="font-serif text-2xl italic text-brand-burgundy">Order History</h2>
+        <div className="text-sm text-brand-plum/60">
+          Total Orders: <span className="font-bold text-brand-plum">{orders.length}</span>
         </div>
       </div>
 
       <div className="space-y-6">
         {orders.map((order) => (
-          <div key={order.id} className="bg-white border-2 border-gray-200 rounded-lg overflow-hidden">
-            <div className="bg-gray-50 border-b border-gray-200 px-6 py-4">
+          <div key={order.id} className="bg-white border-2 border-brand-burgundy/15 rounded-lg overflow-hidden">
+            <div className="bg-gray-50 border-b border-brand-burgundy/15 px-6 py-4">
               <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center justify-between gap-4">
                 <div className="flex flex-col sm:flex-row flex-wrap items-start sm:items-center gap-4 sm:gap-6 w-full sm:w-auto">
                   <div className="w-full sm:w-auto">
-                    <p className="text-xs text-gray-600 mb-1">Order Number</p>
-                    <p className="font-bold text-gray-900">{order.orderNumber}</p>
+                    <p className="text-xs text-brand-plum/60 mb-1">Order Number</p>
+                    <p className="font-bold text-brand-plum">{order.orderNumber}</p>
                   </div>
                   <div className="w-full sm:w-auto">
-                    <p className="text-xs text-gray-600 mb-1">Date</p>
-                    <p className="font-semibold text-gray-900">
+                    <p className="text-xs text-brand-plum/60 mb-1">Date</p>
+                    <p className="font-semibold text-brand-plum">
                       {new Date(order.date).toLocaleDateString('en-GB', {
                         day: 'numeric',
                         month: 'short',
@@ -147,8 +147,8 @@ export default function OrderHistory() {
                     </p>
                   </div>
                   <div className="w-full sm:w-auto">
-                    <p className="text-xs text-gray-600 mb-1">Total</p>
-                    <p className="font-bold text-blue-700">GH₵{order.total.toFixed(2)}</p>
+                    <p className="text-xs text-brand-plum/60 mb-1">Total</p>
+                    <p className="font-bold text-brand-burgundy">GH₵{order.total.toFixed(2)}</p>
                   </div>
                 </div>
                 <div className="w-full sm:w-auto">
@@ -163,7 +163,7 @@ export default function OrderHistory() {
               <div className="space-y-4 mb-4">
                 {order.items.map((item) => (
                   <div key={item.id} className="flex space-x-4">
-                    <div className="w-20 h-20 bg-gray-100 rounded-lg overflow-hidden flex-shrink-0 border border-gray-200">
+                    <div className="w-20 h-20 bg-brand-latte/40 rounded-lg overflow-hidden flex-shrink-0 border border-brand-burgundy/15">
                       <img
                         src={item.image}
                         alt={item.name}
@@ -171,39 +171,39 @@ export default function OrderHistory() {
                       />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-gray-900 mb-1">{item.name}</h4>
-                      <p className="text-sm text-gray-600">Quantity: {item.quantity}</p>
-                      <p className="text-sm font-bold text-gray-900 mt-1">GH₵{item.price.toFixed(2)}</p>
+                      <h4 className="font-semibold text-brand-plum mb-1">{item.name}</h4>
+                      <p className="text-sm text-brand-plum/60">Quantity: {item.quantity}</p>
+                      <p className="text-sm font-bold text-brand-plum mt-1">GH₵{item.price.toFixed(2)}</p>
                     </div>
                   </div>
                 ))}
               </div>
 
-              <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-4 border-t border-gray-200">
+              <div className="flex flex-col sm:flex-row flex-wrap gap-3 pt-4 border-t border-brand-burgundy/15">
                 <Link
                   href={`/order-tracking?order=${order.orderNumber}`}
-                  className="flex-1 sm:flex-none text-center px-4 py-2 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors whitespace-nowrap"
+                  className="flex-1 sm:flex-none text-center boutique-btn-primary"
                 >
                   <i className="ri-map-pin-line mr-2"></i>
                   Track Order
                 </Link>
                 <button
                   onClick={() => handleReorder(order)}
-                  className="flex-1 sm:flex-none px-4 py-2 border-2 border-gray-300 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition-colors whitespace-nowrap"
+                  className="flex-1 sm:flex-none px-4 py-2 border-2 border-brand-burgundy/20 text-brand-plum font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
                 >
                   <i className="ri-refresh-line mr-2"></i>
                   Reorder
                 </button>
                 <button
                   onClick={() => handleDownloadInvoice(order.id)}
-                  className="flex-1 sm:flex-none px-4 py-2 border-2 border-gray-300 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition-colors whitespace-nowrap"
+                  className="flex-1 sm:flex-none px-4 py-2 border-2 border-brand-burgundy/20 text-brand-plum font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
                 >
                   <i className="ri-download-line mr-2"></i>
                   Invoice
                 </button>
                 <Link
                   href="/contact"
-                  className="flex-1 sm:flex-none text-center px-4 py-2 border-2 border-gray-300 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition-colors whitespace-nowrap"
+                  className="flex-1 sm:flex-none text-center px-4 py-2 border-2 border-brand-burgundy/20 text-brand-plum font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
                 >
                   <i className="ri-customer-service-line mr-2"></i>
                   Get Help

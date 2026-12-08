@@ -34,10 +34,10 @@ export default function AddressBook() {
   return (
     <div>
       <div className="flex items-center justify-between mb-6">
-        <h2 className="text-2xl font-bold text-gray-900">Address Book</h2>
+        <h2 className="font-serif text-2xl italic text-brand-burgundy">Address Book</h2>
         <button
           onClick={() => setShowForm(true)}
-          className="px-4 py-2 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors whitespace-nowrap"
+          className="boutique-btn-primary"
         >
           <i className="ri-add-line mr-2"></i>
           Add New Address
@@ -45,77 +45,77 @@ export default function AddressBook() {
       </div>
 
       {showForm && (
-        <div className="bg-white border-2 border-blue-700 rounded-lg p-6 mb-6">
-          <h3 className="text-xl font-bold text-gray-900 mb-4">
+        <div className="bg-white border-2 border-brand-burgundy rounded-lg p-6 mb-6">
+          <h3 className="font-serif text-xl italic text-brand-burgundy mb-4">
             {editingId ? 'Edit Address' : 'New Address'}
           </h3>
           <form className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">Full Name</label>
+              <label className="block text-sm font-semibold text-brand-plum mb-2">Full Name</label>
               <input
                 type="text"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
                 placeholder="John Doe"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">Phone Number</label>
+              <label className="block text-sm font-semibold text-brand-plum mb-2">Phone Number</label>
               <input
                 type="tel"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
                 placeholder="+233 24 123 4567"
               />
             </div>
             <div className="md:col-span-2">
-              <label className="block text-sm font-semibold text-gray-900 mb-2">Street Address</label>
+              <label className="block text-sm font-semibold text-brand-plum mb-2">Street Address</label>
               <input
                 type="text"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
                 placeholder="123 Oxford Street"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">City</label>
+              <label className="block text-sm font-semibold text-brand-plum mb-2">City</label>
               <input
                 type="text"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
                 placeholder="Accra"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">State / Region</label>
+              <label className="block text-sm font-semibold text-brand-plum mb-2">State / Region</label>
               <input
                 type="text"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
                 placeholder="Greater Accra"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">Zip Code</label>
+              <label className="block text-sm font-semibold text-brand-plum mb-2">Zip Code</label>
               <input
                 type="text"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
                 placeholder="00233"
               />
             </div>
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">Country</label>
+              <label className="block text-sm font-semibold text-brand-plum mb-2">Country</label>
               <input
                 type="text"
-                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-700 focus:border-transparent"
+                className="w-full px-4 py-3 border border-brand-burgundy/20 rounded-lg focus:ring-2 focus:ring-brand-gold/50 focus:border-transparent"
                 placeholder="Ghana"
               />
             </div>
             <div className="md:col-span-2">
               <label className="flex items-center">
-                <input type="checkbox" className="w-4 h-4 text-blue-700 border-gray-300 rounded focus:ring-blue-700" />
+                <input type="checkbox" className="w-4 h-4 text-brand-burgundy border-brand-burgundy/20 rounded focus:ring-brand-gold/50" />
                 <span className="ml-2 text-sm text-gray-700">Set as default address</span>
               </label>
             </div>
             <div className="md:col-span-2 flex flex-col sm:flex-row space-y-3 sm:space-y-0 sm:space-x-3">
               <button
                 type="submit"
-                className="flex-1 py-3 bg-blue-700 text-white rounded-lg font-semibold hover:bg-blue-800 transition-colors whitespace-nowrap"
+                className="boutique-btn-primary flex-1"
               >
                 Save Address
               </button>
@@ -125,7 +125,7 @@ export default function AddressBook() {
                   setShowForm(false);
                   setEditingId(null);
                 }}
-                className="flex-1 py-3 border-2 border-gray-300 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition-colors whitespace-nowrap"
+                className="flex-1 py-3 border-2 border-brand-burgundy/20 text-brand-plum font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
               >
                 Cancel
               </button>
@@ -138,20 +138,20 @@ export default function AddressBook() {
         {addresses.map((address) => (
           <div
             key={address.id}
-            className={`bg-white border-2 rounded-lg p-6 relative ${address.isDefault ? 'border-blue-700' : 'border-gray-200'
+            className={`bg-white border-2 rounded-lg p-6 relative ${address.isDefault ? 'border-brand-burgundy' : 'border-brand-burgundy/15'
               }`}
           >
             {address.isDefault && (
               <div className="absolute top-4 right-4">
-                <span className="px-3 py-1 bg-blue-700 text-white text-xs font-semibold rounded-full whitespace-nowrap">
+                <span className="px-3 py-1 bg-brand-burgundy text-white text-xs font-semibold rounded-full whitespace-nowrap">
                   Default
                 </span>
               </div>
             )}
 
             <div className="mb-4">
-              <h3 className="text-lg font-bold text-gray-900">{address.name}</h3>
-              <p className="text-gray-600">{address.phone}</p>
+              <h3 className="text-lg font-bold text-brand-plum">{address.name}</h3>
+              <p className="text-brand-plum/60">{address.phone}</p>
             </div>
 
             <div className="text-gray-700 space-y-1 mb-6">
@@ -166,21 +166,21 @@ export default function AddressBook() {
                   setEditingId(address.id);
                   setShowForm(true);
                 }}
-                className="flex-1 py-2 border border-gray-300 text-gray-900 rounded-lg font-semibold hover:bg-gray-50 transition-colors whitespace-nowrap"
+                className="flex-1 py-2 border border-brand-burgundy/20 text-brand-plum font-medium hover:bg-gray-50 transition-colors whitespace-nowrap"
               >
                 Edit
               </button>
               {!address.isDefault && (
                 <button
                   onClick={() => setDefault(address.id)}
-                  className="flex-1 py-2 border border-blue-700 text-blue-700 rounded-lg font-semibold hover:bg-blue-50 transition-colors whitespace-nowrap"
+                  className="flex-1 py-2 border border-brand-burgundy text-brand-burgundy font-medium hover:bg-brand-latte/40 transition-colors whitespace-nowrap"
                 >
                   Set Default
                 </button>
               )}
               <button
                 onClick={() => deleteAddress(address.id)}
-                className="px-4 py-2 border border-red-600 text-red-600 rounded-lg font-semibold hover:bg-red-50 transition-colors whitespace-nowrap"
+                className="px-4 py-2 border border-red-600 text-red-600 font-medium hover:bg-red-50 transition-colors whitespace-nowrap"
               >
                 <i className="ri-delete-bin-line"></i>
               </button>
