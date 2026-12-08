@@ -230,7 +230,7 @@ function ShopContent() {
       <PageHero
         eyebrow={`${SITE_NAME} Collection`}
         title="Shop"
-        subtitle="Comfortable pieces. Beautifully considered. Made to move with you."
+        subtitle="Comfortable. Considered. Ready for your day."
       />
 
       <div className="lg:hidden glass-cream border-b border-brand-rose/15 py-3 px-4 sticky top-16 z-30">
