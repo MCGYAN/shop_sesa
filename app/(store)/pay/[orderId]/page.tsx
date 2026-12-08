@@ -222,7 +222,7 @@ function PayOrderPageContent() {
   const customerName = order?.metadata?.first_name || shippingAddress.firstName || 'there';
 
   return (
-    <main className="min-h-screen bg-brand-cream py-12 px-4">
+    <main className="min-h-screen bg-brand-cream py-10 md:py-12 px-4 pb-28 md:pb-12">
       <div className="max-w-lg mx-auto">
         {/* Header */}
         <div className="text-center mb-8">

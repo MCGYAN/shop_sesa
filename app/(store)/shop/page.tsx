@@ -255,16 +255,18 @@ function ShopContent() {
         subtitle="Comfortable. Considered. Ready for your day."
       />
 
-      <div className="lg:hidden glass-cream border-b border-brand-rose/15 py-3 px-4 sticky top-16 z-30">
+      <div className="lg:hidden bg-brand-cream/95 backdrop-blur-sm border-b border-brand-burgundy/10 py-3 px-4 sticky top-14 z-30 safe-area-top">
         <div className="flex justify-between items-center max-w-7xl mx-auto">
           <button
             onClick={() => setIsFilterOpen(!isFilterOpen)}
-            className="flex items-center gap-2 text-brand-plum font-medium text-sm"
+            className="flex items-center gap-2 text-brand-burgundy text-[11px] uppercase tracking-[0.18em] font-medium"
           >
-            <i className="ri-filter-3-line text-lg text-brand-plum/70" />
-            Filters &amp; Sort
+            <i className="ri-equalizer-line text-base text-brand-burgundy/70" />
+            Filters
           </button>
-          <span className="text-sm text-brand-plum/60">{totalProducts} Products</span>
+          <span className="text-[11px] uppercase tracking-[0.14em] text-brand-plum/50">
+            {totalProducts} pieces
+          </span>
         </div>
       </div>
 
@@ -274,11 +276,15 @@ function ShopContent() {
             <aside className={`${isFilterOpen ? 'fixed inset-0 z-40 bg-brand-cream overflow-y-auto pb-24' : 'hidden'} lg:block lg:w-72 lg:flex-shrink-0`}>
               <div className="lg:sticky lg:top-28">
                 <div className="p-6 lg:p-0">
-                  <div className="flex items-center justify-between mb-6 lg:hidden">
-                    <h2 className="font-serif text-xl text-brand-plum">Filters</h2>
+                  <div className="flex items-center justify-between mb-8 lg:hidden border-b border-brand-burgundy/10 pb-4">
+                    <div>
+                      <p className="text-[10px] uppercase tracking-[0.28em] text-brand-gold mb-1">Shop</p>
+                      <h2 className="font-serif text-2xl italic text-brand-burgundy font-light">Filters</h2>
+                    </div>
                     <button
                       onClick={() => setIsFilterOpen(false)}
-                      className="w-10 h-10 flex items-center justify-center rounded-full text-brand-plum hover:bg-brand-latte/60"
+                      className="w-10 h-10 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy"
+                      aria-label="Close filters"
                     >
                       <i className="ri-close-line text-2xl" />
                     </button>

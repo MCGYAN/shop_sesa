@@ -255,15 +255,20 @@ export default function AdminLayout({
       </aside>
 
       <div className={`transition-all duration-300 ml-0 ${isSidebarOpen ? 'lg:ml-64' : 'lg:ml-0'}`}>
-        <header className="bg-brand-cream/95 border-b border-brand-burgundy/10 sticky top-0 z-30 backdrop-blur-sm">
-          <div className="px-4 py-3.5 lg:px-6 flex items-center justify-between">
-            <button
-              onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-              className="w-10 h-10 flex items-center justify-center text-brand-burgundy/70 hover:text-brand-burgundy transition-colors"
-              aria-label="Toggle menu"
-            >
-              <i className={`${isSidebarOpen ? 'ri-menu-fold-line' : 'ri-menu-unfold-line'} text-xl`} />
-            </button>
+        <header className="bg-brand-cream/95 border-b border-brand-burgundy/10 sticky top-0 z-30 backdrop-blur-sm safe-area-top">
+          <div className="px-3 sm:px-4 py-3 lg:px-6 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 min-w-0">
+              <button
+                onClick={() => setIsSidebarOpen(!isSidebarOpen)}
+                className="w-10 h-10 flex items-center justify-center text-brand-burgundy/70 hover:text-brand-burgundy transition-colors shrink-0"
+                aria-label="Toggle menu"
+              >
+                <i className={`${isSidebarOpen ? 'ri-menu-fold-line' : 'ri-menu-unfold-line'} text-xl`} />
+              </button>
+              <span className="lg:hidden font-serif italic text-brand-burgundy text-lg font-light truncate">
+                SESA
+              </span>
+            </div>
 
             <div className="flex items-center gap-2">
               <div className="relative user-menu-container">
@@ -299,7 +304,7 @@ export default function AdminLayout({
           </div>
         </header>
 
-        <main className="p-4 lg:p-8">{children}</main>
+        <main className="p-4 sm:p-5 lg:p-8 pb-10">{children}</main>
       </div>
     </div>
   );

@@ -73,24 +73,30 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-4 sm:px-6">
+    <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-5 sm:px-6 pb-28 md:pb-12">
       <div className="max-w-md w-full">
-        <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl sm:text-4xl italic text-brand-burgundy mb-2">Welcome Back</h1>
-          <p className="text-brand-plum/70">Sign in to your account to continue</p>
+        <div className="text-center mb-10">
+          <p className="text-[10px] uppercase tracking-[0.32em] text-brand-gold font-medium mb-3">
+            SESA
+          </p>
+          <h1 className="font-serif text-3xl sm:text-4xl italic text-brand-burgundy font-light mb-3">
+            Welcome back
+          </h1>
+          <div className="sesa-burgundy-rule mb-4" />
+          <p className="text-brand-plum/55 text-sm font-light">Sign in to your account</p>
         </div>
 
-        <div className="bg-white/90 backdrop-blur-sm rounded-xl shadow-sm border border-brand-burgundy/10 p-8">
+        <div className="bg-white/50 border border-brand-burgundy/15 p-6 sm:p-8">
           {authError && (
-            <div className="mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm">
+            <div className="mb-4 p-4 border border-brand-burgundy/25 bg-brand-rose/10 text-brand-burgundy text-sm">
               {authError}
             </div>
           )}
 
-          <form onSubmit={handleSubmit} className="space-y-6">
+          <form onSubmit={handleSubmit} className="space-y-5">
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">
-                Email Address
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
+                Email
               </label>
               <input
                 type="email"
@@ -105,7 +111,7 @@ export default function LoginPage() {
             </div>
 
             <div>
-              <label className="block text-sm font-semibold text-gray-900 mb-2">
+              <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
                 Password
               </label>
               <div className="relative">

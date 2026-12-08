@@ -512,7 +512,7 @@ export default function AdminOrdersPage() {
           </div>
         )}
 
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto admin-mobile-scroll -mx-1 px-1">
           <table className="w-full">
             <thead className="bg-brand-cream border-b border-brand-burgundy/10">
               <tr>

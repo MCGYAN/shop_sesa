@@ -314,7 +314,7 @@ export default function InventoryManagementPage() {
       </div>
 
       <div className={`${adminCard} overflow-hidden`}>
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto admin-mobile-scroll -mx-1 px-1">
           <table className="w-full">
             <thead>
               <tr className={adminTableHead}>

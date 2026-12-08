@@ -338,7 +338,7 @@ export default function CheckoutPage() {
 
   return (
     <main className="min-h-screen bg-brand-cream">
-      <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="max-w-7xl mx-auto px-4 py-8 pb-28 md:pb-8">
         <div className="mb-8">
           <Link href="/cart" className="text-brand-plum/60 hover:text-brand-burgundy font-medium inline-flex items-center whitespace-nowrap text-sm">
             <i className="ri-arrow-left-line mr-2"></i>

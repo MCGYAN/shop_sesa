@@ -59,8 +59,8 @@ export default function CartPage() {
 
   return (
     <div className="min-h-screen bg-brand-cream">
-      <PageHero title="Shopping Cart" />
-      <div className="py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <PageHero title="Bag" subtitle="Review your pieces before checkout." compact />
+      <div className="py-8 md:py-12 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-28 md:pb-12">
 
         <CartCountdown />
         {/* <FreeShippingBar currentAmount={subtotal} threshold={200} /> */}

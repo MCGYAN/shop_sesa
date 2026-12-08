@@ -7,50 +7,61 @@ interface PageHeroProps {
   subtitle?: string;
   backgroundImage?: string;
   eyebrow?: string;
+  /** Compact height for utility pages (cart, account-adjacent) on mobile */
+  compact?: boolean;
 }
 
-export default function PageHero({ title, subtitle, backgroundImage, eyebrow = SITE_NAME }: PageHeroProps) {
+export default function PageHero({
+  title,
+  subtitle,
+  backgroundImage,
+  eyebrow = SITE_NAME,
+  compact = false,
+}: PageHeroProps) {
   return (
-    <div className="relative overflow-hidden min-h-[34vh] md:min-h-[40vh] flex items-center justify-center bg-gradient-to-br from-brand-cream via-brand-latte to-brand-champagne/70">
+    <div
+      className={`relative overflow-hidden flex items-center justify-center bg-brand-cream ${
+        compact ? 'min-h-[22vh] md:min-h-[32vh]' : 'min-h-[28vh] md:min-h-[40vh]'
+      }`}
+    >
       {backgroundImage ? (
         <div className="absolute inset-0">
           <Image
             src={backgroundImage}
             alt={title}
             fill
-            className="object-cover opacity-50 scale-105"
+            className="object-cover opacity-45"
             priority
             sizes="100vw"
             quality={84}
           />
-          <div className="absolute inset-0 bg-gradient-to-b from-brand-cream/70 via-brand-latte/75 to-brand-champagne/85" />
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-cream/80 via-brand-cream/70 to-brand-cream" />
         </div>
       ) : (
-        <>
-          <div className="absolute -top-24 -right-16 h-80 w-80 rounded-full bg-brand-rose/10 blur-3xl" />
-          <div className="absolute -bottom-20 -left-10 h-72 w-72 rounded-full bg-brand-sage/20 blur-3xl" />
-        </>
+        <div className="absolute inset-x-0 bottom-0 h-px bg-brand-burgundy/10" />
       )}
 
-      <div className="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-14 md:py-18 text-center z-10 flex flex-col items-center">
-        <span className="inline-flex items-center text-brand-gold text-[10px] md:text-[11px] tracking-[0.32em] uppercase font-medium mb-5 animate-fade-in-up">
+      <div
+        className={`relative max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 text-center z-10 flex flex-col items-center ${
+          compact ? 'py-10 md:py-14' : 'py-12 md:py-18'
+        }`}
+      >
+        <span className="text-brand-gold text-[10px] md:text-[11px] tracking-[0.32em] uppercase font-medium mb-3 md:mb-5">
           {eyebrow}
         </span>
 
-        <h1 className="font-serif text-4xl sm:text-5xl lg:text-[3.5rem] text-brand-plum mb-4 md:mb-5 leading-[1.08] animate-fade-in-up animate-delay-100 px-2 italic font-medium">
+        <h1 className="font-serif text-3xl sm:text-4xl md:text-5xl lg:text-[3.5rem] text-brand-burgundy mb-3 md:mb-5 leading-[1.1] px-2 italic font-light">
           {title}
         </h1>
 
-        <div className="sesa-gold-rule mb-5 animate-fade-in-up animate-delay-100" />
+        <div className="sesa-burgundy-rule mb-3 md:mb-5" />
 
         {subtitle && (
-          <p className="text-sm sm:text-base md:text-lg text-brand-plum/55 max-w-2xl mx-auto leading-relaxed font-light animate-fade-in-up animate-delay-200 px-4">
+          <p className="text-sm md:text-base text-brand-plum/55 max-w-xl mx-auto leading-relaxed font-light px-2">
             {subtitle}
           </p>
         )}
       </div>
-
-      <div className="absolute bottom-0 left-0 w-full boutique-divider opacity-60" />
     </div>
   );
 }

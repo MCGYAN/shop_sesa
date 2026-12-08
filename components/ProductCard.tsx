@@ -215,14 +215,14 @@ export default function ProductCard({
           {availability === 'waitlist' ? (
             <Link
               href={`/product/${slug}`}
-              className="w-full border border-brand-burgundy/25 text-brand-burgundy py-2.5 text-sm font-medium hover:bg-brand-latte/50 transition-colors flex items-center justify-center gap-1"
+              className="w-full border border-brand-burgundy/25 text-brand-burgundy py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium hover:bg-brand-latte/50 transition-colors flex items-center justify-center gap-1"
             >
               Join waitlist
             </Link>
           ) : hasVariants ? (
             <Link
               href={`/product/${slug}`}
-              className="w-full border border-brand-burgundy/25 text-brand-plum py-2.5 text-sm font-medium hover:bg-brand-latte/50 transition-colors flex items-center justify-center gap-1"
+              className="w-full border border-brand-burgundy/25 text-brand-plum py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium hover:bg-brand-latte/50 transition-colors flex items-center justify-center gap-1"
             >
               View options
             </Link>
@@ -230,7 +230,7 @@ export default function ProductCard({
             <button
               onClick={() => addToCart({ id, name, price, image, quantity: moq, slug, maxStock, moq })}
               disabled={!canQuickAdd}
-              className="w-full bg-brand-burgundy text-brand-cream py-2.5 text-sm font-medium hover:bg-brand-plum transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-brand-burgundy text-brand-cream py-2.5 text-[11px] uppercase tracking-[0.16em] font-medium hover:bg-brand-plum transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               {availability === 'preorder'
                 ? 'Pre-order'

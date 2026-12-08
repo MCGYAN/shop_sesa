@@ -391,7 +391,7 @@ export default function ProductsPage() {
             <p className="text-sm text-brand-burgundy/35 mt-1">Try adjusting your search or filters</p>
           </div>
         ) : viewMode === 'list' ? (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto admin-mobile-scroll -mx-1 px-1">
             <table className="w-full">
               <thead className="bg-brand-cream border-b border-brand-burgundy/10">
                 <tr>

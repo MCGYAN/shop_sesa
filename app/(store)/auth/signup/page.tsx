@@ -146,18 +146,20 @@ export default function SignupPage() {
 
   if (success) {
     return (
-      <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-4 sm:px-6">
+      <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-5 sm:px-6 pb-28 md:pb-12">
         <div className="max-w-md w-full text-center">
-          <div className="w-20 h-20 bg-brand-latte/50 rounded-full flex items-center justify-center mx-auto mb-6">
-            <i className="ri-mail-send-line text-4xl text-brand-burgundy"></i>
+          <div className="w-16 h-16 border border-brand-burgundy/15 bg-brand-latte/40 flex items-center justify-center mx-auto mb-6">
+            <i className="ri-mail-send-line text-3xl text-brand-burgundy"></i>
           </div>
-          <h1 className="font-serif text-3xl italic text-brand-burgundy mb-4">Check Your Email</h1>
-          <p className="text-gray-600 mb-8">
-            We've sent a confirmation link to <strong>{formData.email}</strong>.<br />
-            Please check your inbox to activate your account.
+          <h1 className="font-serif text-3xl italic text-brand-burgundy font-light mb-3">Check your email</h1>
+          <div className="sesa-burgundy-rule mb-5" />
+          <p className="text-brand-plum/60 mb-8 font-light text-sm leading-relaxed">
+            We&apos;ve sent a confirmation link to <strong className="text-brand-plum font-medium">{formData.email}</strong>.
+            <br />
+            Open it to activate your account.
           </p>
           <Link href="/auth/login" className="boutique-btn-primary">
-            Back to Login
+            Back to sign in
           </Link>
         </div>
       </main>
@@ -165,17 +167,19 @@ export default function SignupPage() {
   }
 
   return (
-    <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-4 sm:px-6">
+    <main className="min-h-screen bg-brand-cream flex items-center justify-center py-12 px-5 sm:px-6 pb-28 md:pb-12">
       <div className="max-w-md w-full">
-        <div className="text-center mb-8">
-          <h1 className="font-serif text-3xl sm:text-4xl italic text-brand-burgundy mb-2">Create Account</h1>
-          <p className="text-brand-plum/70">Join us and start shopping today</p>
+        <div className="text-center mb-10">
+          <p className="text-[10px] uppercase tracking-[0.32em] text-brand-gold font-medium mb-3">SESA</p>
+          <h1 className="font-serif text-3xl sm:text-4xl italic text-brand-burgundy font-light mb-3">Create account</h1>
+          <div className="sesa-burgundy-rule mb-4" />
+          <p className="text-brand-plum/55 text-sm font-light">Join SESA and shop with ease</p>
         </div>
 
-        <div className="bg-white/90 backdrop-blur-sm rounded-xl shadow-sm border border-brand-burgundy/10 p-8">
+        <div className="bg-white/50 border border-brand-burgundy/15 p-6 sm:p-8">
           {authError && (
-            <div ref={errorRef} className="mb-4 p-4 bg-red-50 border border-red-200 text-red-700 rounded-lg text-sm flex items-start gap-3">
-              <i className="ri-error-warning-line text-red-500 text-lg flex-shrink-0 mt-0.5"></i>
+            <div ref={errorRef} className="mb-4 p-4 border border-brand-burgundy/25 bg-brand-rose/10 text-brand-burgundy text-sm flex items-start gap-3">
+              <i className="ri-error-warning-line text-brand-burgundy text-lg flex-shrink-0 mt-0.5"></i>
               <span>{authError}</span>
             </div>
           )}

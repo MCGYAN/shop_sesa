@@ -44,8 +44,8 @@ export default function MobileBottomNav() {
 
   const nav = (
     <nav className="lg:hidden mobile-bottom-nav-fixed" aria-label="Mobile navigation">
-      <div className="border-t border-brand-burgundy/10 bg-brand-cream/95 backdrop-blur-md px-2 pb-[max(0.4rem,env(safe-area-inset-bottom))] pt-1">
-        <div className="grid grid-cols-5">
+      <div className="border-t border-brand-burgundy/10 bg-brand-cream/95 backdrop-blur-md px-1 pt-1.5 pb-[max(0.55rem,env(safe-area-inset-bottom))]">
+        <div className="grid grid-cols-5 max-w-lg mx-auto">
           {NAV_ITEMS.map((item) => {
             const active = isActive(item.href);
             const badge =
@@ -55,15 +55,18 @@ export default function MobileBottomNav() {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative flex flex-col items-center justify-center min-h-[48px] transition-colors duration-300 ${
-                  active ? 'text-brand-burgundy' : 'text-brand-burgundy/35'
+                className={`relative flex flex-col items-center justify-center min-h-[52px] transition-colors duration-300 ${
+                  active ? 'text-brand-burgundy' : 'text-brand-burgundy/40'
                 }`}
                 aria-label={item.label}
                 aria-current={active ? 'page' : undefined}
               >
+                {active && (
+                  <span className="absolute top-0 left-1/2 -translate-x-1/2 h-px w-6 bg-brand-burgundy" />
+                )}
                 <div className="relative flex items-center justify-center w-8 h-8">
                   <i
-                    className={`${active ? item.iconActive : item.iconInactive} text-[20px] leading-none`}
+                    className={`${active ? item.iconActive : item.iconInactive} text-[19px] leading-none`}
                   />
                   {badge > 0 && (
                     <span className="absolute -top-0.5 -right-1.5 min-w-[14px] h-[14px] bg-brand-burgundy text-brand-cream text-[8px] font-medium flex items-center justify-center px-0.5">
@@ -71,7 +74,7 @@ export default function MobileBottomNav() {
                     </span>
                   )}
                 </div>
-                <span className="text-[9px] mt-0.5 tracking-[0.08em] uppercase">
+                <span className="text-[8px] mt-0.5 tracking-[0.14em] uppercase font-medium">
                   {item.label}
                 </span>
               </Link>

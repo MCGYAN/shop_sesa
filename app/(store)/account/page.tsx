@@ -174,7 +174,7 @@ function AccountContent() {
               ))}
             </nav>
 
-            <div className="lg:hidden flex gap-2 overflow-x-auto pb-1 -mx-1 px-1">
+            <div className="lg:hidden flex gap-0 overflow-x-auto border-b border-brand-burgundy/10 -mx-1 px-1 scrollbar-none">
               {tabs.map((tab) => (
                 <button
                   key={tab.id}
@@ -182,13 +182,13 @@ function AccountContent() {
                     setActiveTab(tab.id);
                     router.replace(`/account?tab=${tab.id}`);
                   }}
-                  className={`flex items-center gap-2 px-4 py-2.5 whitespace-nowrap text-[11px] uppercase tracking-[0.16em] border transition-colors ${
+                  className={`flex items-center gap-2 px-4 py-3 whitespace-nowrap text-[11px] uppercase tracking-[0.18em] transition-colors border-b-2 -mb-px ${
                     activeTab === tab.id
-                      ? 'bg-brand-burgundy text-brand-cream border-brand-burgundy'
-                      : 'bg-transparent text-brand-plum/60 border-brand-burgundy/20'
+                      ? 'text-brand-burgundy border-brand-burgundy'
+                      : 'text-brand-plum/45 border-transparent'
                   }`}
                 >
-                  <i className={tab.icon} />
+                  <i className={`${tab.icon} text-sm`} />
                   {tab.label}
                 </button>
               ))}
