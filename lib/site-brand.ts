@@ -21,12 +21,12 @@ export const HERO_CLOSER_BODY = 'Discover pieces designed to move with you.';
 
 export const SITE_URL = 'https://sesa.store';
 export const CONTACT_EMAIL = 'hello@sesa.store';
-export const CONTACT_PHONE = '';
-export const CONTACT_PHONE_DISPLAY = 'WhatsApp to order';
+export const CONTACT_PHONE = '+233597558398';
+export const CONTACT_PHONE_DISPLAY = '059 755 8398';
 export const CONTACT_PHONE_SECONDARY = '';
 export const CONTACT_PHONE_SECONDARY_DISPLAY = '';
-/** Set your WhatsApp number (country code, no +) e.g. 233XXXXXXXXX */
-export const WHATSAPP_URL = 'https://wa.me/';
+/** WhatsApp number with country code, no + (Ghana 059… → 23359…) */
+export const WHATSAPP_URL = 'https://wa.me/233597558398';
 export const BUSINESS_ADDRESS = 'Ghana';
 export const BUSINESS_CITY = 'Accra';
 export const BUSINESS_COUNTRY = 'Ghana';
