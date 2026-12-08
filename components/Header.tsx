@@ -3,18 +3,25 @@
 import { SITE_NAME, LOGO_PATH } from '@/lib/site-brand';
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { createPortal } from 'react-dom';
 import MiniCart from './MiniCart';
 import { useCart } from '@/context/CartContext';
 import { useCMS } from '@/context/CMSContext';
+import { supabase } from '@/lib/supabase';
 
-const NAV_LINKS = [{ label: 'Shop', href: '/shop' }];
+const DESKTOP_NAV = [
+  { label: 'Home', href: '/' },
+  { label: 'Shop', href: '/shop' },
+];
 
 export default function Header() {
+  const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [scrolled, setScrolled] = useState(false);
+  const [userEmail, setUserEmail] = useState<string | null>(null);
 
   const { cartCount, isCartOpen, setIsCartOpen } = useCart();
   const { getSetting } = useCMS();
@@ -23,6 +30,27 @@ export default function Header() {
 
   useEffect(() => {
     setMounted(true);
+  }, []);
+
+  useEffect(() => {
+    let active = true;
+
+    async function loadUser() {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!active) return;
+      setUserEmail(session?.user?.email ?? null);
+    }
+
+    loadUser();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setUserEmail(session?.user?.email ?? null);
+    });
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   useEffect(() => {
@@ -46,6 +74,11 @@ export default function Header() {
     }
   };
 
+  const isNavActive = (href: string) => {
+    if (href === '/') return pathname === '/';
+    return pathname.startsWith(href);
+  };
+
   const iconBtn =
     'h-10 w-10 flex items-center justify-center text-brand-burgundy/80 transition-colors duration-300 hover:text-brand-burgundy';
 
@@ -61,7 +94,7 @@ export default function Header() {
       >
         <nav aria-label="Main navigation" className="relative">
           <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-            {/* Mobile: logo left | search + cart right */}
+            {/* Mobile: logo left | search + cart right — Home stays in bottom nav */}
             <div className="lg:hidden flex items-center justify-between h-14 gap-3">
               <Link href="/" className="flex shrink-0 select-none" aria-label="Go to homepage">
                 <img
@@ -90,41 +123,71 @@ export default function Header() {
 
             {/* Desktop */}
             <div
-              className={`hidden lg:grid lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-4 lg:transition-all lg:duration-500 ${
+              className={`hidden lg:grid lg:grid-cols-[auto_1fr_auto] lg:items-center lg:gap-8 lg:transition-all lg:duration-500 ${
                 scrolled ? 'lg:h-[4.75rem]' : 'lg:h-24'
               }`}
             >
-              <div className="flex items-center gap-3">
-                <Link href="/" className="flex items-center select-none" aria-label="Go to homepage">
-                  <img
-                    src={LOGO_PATH}
-                    alt={siteName}
-                    className={`w-auto object-contain transition-all duration-500 ${
-                      scrolled ? 'h-14 sm:h-16' : 'h-16 sm:h-[4.5rem] max-w-[300px]'
-                    }`}
-                  />
-                </Link>
+              {/* Logo only — not a link */}
+              <div className="flex items-center select-none" aria-hidden={false}>
+                <img
+                  src={LOGO_PATH}
+                  alt={siteName}
+                  className={`w-auto object-contain pointer-events-none transition-all duration-500 ${
+                    scrolled ? 'h-14 sm:h-16' : 'h-16 sm:h-[4.5rem] max-w-[300px]'
+                  }`}
+                />
               </div>
 
               <div className="hidden lg:flex items-center justify-center">
-                <div className="flex items-center gap-1">
-                  {NAV_LINKS.map((link) => (
-                    <Link
-                      key={link.href}
-                      href={link.href}
-                      className="group relative px-3.5 py-2 text-[10px] uppercase tracking-[0.26em] font-medium text-brand-plum/70 transition-colors hover:text-brand-burgundy"
-                    >
-                      {link.label}
-                      <span className="absolute left-3 right-3 -bottom-0.5 h-px scale-x-0 bg-brand-burgundy transition-transform duration-500 ease-boutique group-hover:scale-x-100" />
-                    </Link>
-                  ))}
+                <div className="flex items-center gap-10">
+                  {DESKTOP_NAV.map((link) => {
+                    const active = isNavActive(link.href);
+                    return (
+                      <Link
+                        key={link.href}
+                        href={link.href}
+                        className={`group relative py-2 text-[11px] uppercase tracking-[0.28em] font-medium transition-colors ${
+                          active
+                            ? 'text-brand-burgundy'
+                            : 'text-brand-plum/65 hover:text-brand-burgundy'
+                        }`}
+                      >
+                        {link.label}
+                        <span
+                          className={`absolute left-0 right-0 -bottom-0.5 h-px bg-brand-burgundy transition-transform duration-500 ease-boutique ${
+                            active ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                          }`}
+                        />
+                      </Link>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-1 sm:gap-2">
+              <div className="flex items-center justify-end gap-3">
                 <button className={iconBtn} onClick={() => setIsSearchOpen(true)} aria-label="Search">
                   <i className="ri-search-line text-xl" />
                 </button>
+
+                {userEmail ? (
+                  <Link
+                    href="/account"
+                    className="group relative px-1 py-2 text-[11px] uppercase tracking-[0.22em] font-medium text-brand-plum/65 transition-colors hover:text-brand-burgundy"
+                    aria-label="Account"
+                  >
+                    Account
+                    <span className="absolute left-1 right-1 -bottom-0.5 h-px scale-x-0 bg-brand-burgundy transition-transform duration-500 ease-boutique group-hover:scale-x-100" />
+                  </Link>
+                ) : (
+                  <Link
+                    href="/auth/login"
+                    className="group relative px-1 py-2 text-[11px] uppercase tracking-[0.22em] font-medium text-brand-plum/65 transition-colors hover:text-brand-burgundy"
+                    aria-label="Sign in"
+                  >
+                    Sign in
+                    <span className="absolute left-1 right-1 -bottom-0.5 h-px scale-x-0 bg-brand-burgundy transition-transform duration-500 ease-boutique group-hover:scale-x-100" />
+                  </Link>
+                )}
 
                 <div className="relative">
                   <button className={iconBtn} onClick={() => setIsCartOpen(!isCartOpen)} aria-label="Bag">
