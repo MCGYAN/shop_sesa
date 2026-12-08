@@ -61,12 +61,16 @@ export default function InventoryManagementPage() {
           if (stock === 0) status = 'out';
           else if (stock < 10) status = 'low';
 
-          const categoryData = p.categories as { name: string }[] | null;
+          // products.category_id → categories is many-to-one: object, not array
+          const categoryData = p.categories as { name: string } | { name: string }[] | null;
+          const categoryName = Array.isArray(categoryData)
+            ? categoryData[0]?.name
+            : categoryData?.name;
           return {
             id: p.id,
             name: p.name,
             sku: p.sku || 'N/A',
-            category: categoryData?.[0]?.name || 'Uncategorized',
+            category: categoryName || 'Uncategorized',
             currentStock: stock,
             reorderLevel: 10,
             reorderQuantity: 50,
