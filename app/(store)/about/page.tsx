@@ -92,7 +92,7 @@ export default function AboutPage() {
               Active &amp; Athleisure
             </h3>
             <p className="text-brand-plum/65 text-base leading-relaxed font-light">
-              Pieces for movement and the day that follows — gym to errands to travel, without
+              Pieces for movement and the day that follows: gym to errands to travel, without
               changing who you are.
             </p>
           </div>
@@ -102,7 +102,7 @@ export default function AboutPage() {
             </div>
             <h3 className="font-serif text-2xl md:text-3xl text-brand-plum italic mb-4">Loungewear</h3>
             <p className="text-brand-plum/65 text-base leading-relaxed font-light">
-              Soft sets for home that still feel polished — because looking good can be quiet too.
+              Soft sets for home that still feel polished, because looking good can be quiet too.
             </p>
           </div>
         </div>

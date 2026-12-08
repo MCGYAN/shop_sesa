@@ -167,11 +167,11 @@ export const CUSTOMER_REVIEWS = [
 
 export const ABOUT_HEADLINE = 'Sesa means change.';
 export const ABOUT_INTRO =
-  'In Twi, Sesa means change. For us, it is the courage to leave behind a version of yourself that no longer fits — and the freedom to explore who you are becoming.';
+  'In Twi, Sesa means change. For us, it is the courage to leave behind a version of yourself that no longer fits, and the freedom to explore who you are becoming.';
 export const ABOUT_BODY =
   'is clothing for living. Soft strength for movement. Ease for home. Pieces that stay with you through different seasons of life, without asking you to pretend.';
 export const ABOUT_ORIGIN =
-  'SESA began with a personal journey. At nineteen, our founder started Laboratory Technology at university, following a path that felt expected more than chosen. Those years were hard and disconnecting. After graduating at twenty-four, she turned toward what she loved — first interior design, then a wider idea: creating something women could experience every day. That idea became SESA. A brand born from the courage to change direction, and to bring others along as it grows.';
+  'SESA began with a personal journey. At nineteen, our founder started Laboratory Technology at university, following a path that felt expected more than chosen. Those years were hard and disconnecting. After graduating at twenty-four, she turned toward what she loved: first interior design, then a wider idea of creating something women could experience every day. That idea became SESA. A brand born from the courage to change direction, and to bring others along as it grows.';
 export const ABOUT_CLOSER =
   'You are allowed to change. You are allowed to become.';
 
