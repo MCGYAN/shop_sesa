@@ -133,16 +133,6 @@ export default function Footer() {
               <p className="font-medium text-brand-burgundy">{siteName}</p>
               <p>{contactAddress}</p>
               <p>
-                <a
-                  href={WHATSAPP_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-brand-burgundy transition-colors"
-                >
-                  WhatsApp {CONTACT_PHONE_DISPLAY}
-                </a>
-              </p>
-              <p>
                 <a href={`mailto:${contactEmail}`} className="hover:text-brand-burgundy transition-colors">
                   {contactEmail}
                 </a>
@@ -165,7 +155,7 @@ export default function Footer() {
 
           <div>
             <h4 className="font-serif text-lg mb-5 text-brand-burgundy italic">Follow Us</h4>
-            <div className="flex gap-3 mb-3">
+            <div className="flex gap-3">
               {socialLinks.map((social) => (
                 <a
                   key={social.label}
@@ -179,16 +169,6 @@ export default function Footer() {
                 </a>
               ))}
             </div>
-            {WHATSAPP_URL && (
-              <a
-                href={WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-sm text-brand-plum/70 hover:text-brand-burgundy transition-colors"
-              >
-                WhatsApp {CONTACT_PHONE_DISPLAY}
-              </a>
-            )}
           </div>
         </div>
 
