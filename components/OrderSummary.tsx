@@ -13,9 +13,19 @@ interface OrderSummaryProps {
   shipping: number;
   tax: number;
   total: number;
+  discount?: number;
+  discountLabel?: string;
 }
 
-export default function OrderSummary({ items, subtotal, shipping, tax, total }: OrderSummaryProps) {
+export default function OrderSummary({
+  items,
+  subtotal,
+  shipping,
+  tax,
+  total,
+  discount = 0,
+  discountLabel = 'Discounts',
+}: OrderSummaryProps) {
   return (
     <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 sticky top-4">
       <h2 className="font-serif italic text-xl text-brand-burgundy mb-6">Order Summary</h2>
@@ -47,6 +57,12 @@ export default function OrderSummary({ items, subtotal, shipping, tax, total }: 
           <span>Subtotal</span>
           <span className="font-medium text-brand-plum">GH₵ {subtotal.toFixed(2)}</span>
         </div>
+        {discount > 0 && (
+          <div className="flex justify-between text-brand-burgundy">
+            <span>{discountLabel}</span>
+            <span className="font-medium">−GH₵ {discount.toFixed(2)}</span>
+          </div>
+        )}
         <div className="flex justify-between text-brand-plum/70">
           <span>Shipping</span>
           <span className="font-medium text-brand-plum">

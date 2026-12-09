@@ -14,7 +14,7 @@ export const ADMIN_PERMISSIONS = [
   { key: 'reviews', label: 'Reviews', path: '/admin/reviews' },
   { key: 'inventory', label: 'Inventory', path: '/admin/inventory' },
   { key: 'analytics', label: 'Analytics', path: '/admin/analytics' },
-  { key: 'coupons', label: 'Coupons', path: '/admin/coupons' },
+  { key: 'coupons', label: 'Promotions', path: '/admin/coupons' },
   { key: 'payments', label: 'Payment details', path: '/admin/payments' },
   { key: 'team', label: 'Team access', path: '/admin/team' },
   { key: 'customer-insights', label: 'Customer Insights', path: '/admin/customer-insights', moduleId: 'customer-insights' },

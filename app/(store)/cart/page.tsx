@@ -11,51 +11,38 @@ import { usePageTitle } from '@/hooks/usePageTitle';
 
 export default function CartPage() {
   usePageTitle('Shopping Cart');
-  const { cart: cartItems, removeFromCart, updateQuantity, subtotal, addToCart } = useCart();
-  const [appliedCoupon, setAppliedCoupon] = useState<any>(null);
+  const {
+    cart: cartItems,
+    removeFromCart,
+    updateQuantity,
+    subtotal,
+    addToCart,
+    appliedCouponCode,
+    setAppliedCouponCode,
+  } = useCart();
   const [savedItems, setSavedItems] = useState<any[]>([]);
+  const [promoQuote, setPromoQuote] = useState<any>(null);
 
-  // Function to move item to saved for later (local state only for now)
   const saveForLater = (id: string) => {
     const item = cartItems.find(item => item.id === id);
     if (item) {
       setSavedItems([...savedItems, item]);
-      removeFromCart(item.id, item.variant); // Use context's removeFromCart
+      removeFromCart(item.id, item.variant);
     }
   };
 
   const moveToCart = (id: string) => {
     const item = savedItems.find(item => item.id === id);
     if (item) {
-      // addToCart expects a CartItem object which already includes quantity
       addToCart(item);
       setSavedItems(savedItems.filter(item => item.id !== id));
     }
   };
 
-  const applyCoupon = (coupon: any) => {
-    setAppliedCoupon(coupon);
-  };
-
-  const removeCoupon = () => {
-    setAppliedCoupon(null);
-  };
-
-  // Savings calculation is tricky without originalPrice in Context.
-  // Assuming 0 for now unless we update Context.
-  const savings = 0;
-
-  let couponDiscount = 0;
-  if (appliedCoupon) {
-    if (appliedCoupon.type === 'percentage') {
-      couponDiscount = subtotal * (appliedCoupon.discount / 100);
-    } else {
-      couponDiscount = appliedCoupon.discount;
-    }
-  }
-
-  const shipping = subtotal >= 200 ? 0 : 15;
-  const total = subtotal - couponDiscount + shipping;
+  const discountTotal = promoQuote?.discountTotal || 0;
+  const freeShippingFromCoupon = Boolean(promoQuote?.coupon?.freeShipping);
+  const shipping = freeShippingFromCoupon || subtotal >= 200 ? 0 : 15;
+  const total = Math.max(0, subtotal - discountTotal + shipping);
 
   return (
     <div className="min-h-screen bg-brand-cream">
@@ -206,12 +193,10 @@ export default function CartPage() {
                         <span className="font-medium text-brand-plum">GH₵{subtotal.toFixed(2)}</span>
                       </div>
 
-                      {appliedCoupon && (
+                      {discountTotal > 0 && (
                         <div className="flex justify-between text-brand-burgundy">
-                          <div className="flex items-center space-x-2">
-                            <span>Coupon ({appliedCoupon.code})</span>
-                          </div>
-                          <span className="font-medium">-GH₵{couponDiscount.toFixed(2)}</span>
+                          <span>Discounts</span>
+                          <span className="font-medium">−GH₵{discountTotal.toFixed(2)}</span>
                         </div>
                       )}
 
@@ -235,10 +220,12 @@ export default function CartPage() {
                     </div>
 
                     <AdvancedCouponSystem
+                      items={cartItems}
                       subtotal={subtotal}
-                      onApply={applyCoupon}
-                      onRemove={removeCoupon}
-                      appliedCoupon={appliedCoupon}
+                      couponCode={appliedCouponCode}
+                      onApplyCode={(code) => setAppliedCouponCode(code)}
+                      onRemoveCode={() => setAppliedCouponCode(null)}
+                      onQuote={setPromoQuote}
                     />
 
                     <Link

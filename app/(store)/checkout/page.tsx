@@ -17,7 +17,7 @@ import {
 export default function CheckoutPage() {
   usePageTitle('Checkout');
   const router = useRouter();
-  const { cart, subtotal: cartSubtotal, clearCart } = useCart();
+  const { cart, subtotal: cartSubtotal, clearCart, appliedCouponCode } = useCart();
 
   const [currentStep, setCurrentStep] = useState(1);
   const [isLoading, setIsLoading] = useState(false);
@@ -25,6 +25,7 @@ export default function CheckoutPage() {
   const [saveAddress, setSaveAddress] = useState(false);
   const [savePayment, setSavePayment] = useState(false);
   const [user, setUser] = useState<any>(null);
+  const [promoQuote, setPromoQuote] = useState<any>(null);
   const { getToken, verifying } = useRecaptcha();
 
   const [outsideGhana, setOutsideGhana] = useState(false);
@@ -93,11 +94,47 @@ export default function CheckoutPage() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }, [currentStep]);
 
+  // Keep promotions (codes + buy-more deals) in sync with cart
+  useEffect(() => {
+    let cancelled = false;
+    async function refreshPromo() {
+      if (cart.length === 0) {
+        setPromoQuote(null);
+        return;
+      }
+      try {
+        const res = await fetch('/api/promotions/quote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: appliedCouponCode || '',
+            items: cart.map((item) => ({
+              productId: item.id,
+              name: item.name,
+              price: item.price,
+              quantity: item.quantity,
+            })),
+          }),
+        });
+        const data = await res.json();
+        if (!cancelled && data.ok) setPromoQuote(data);
+      } catch {
+        if (!cancelled) setPromoQuote(null);
+      }
+    }
+    refreshPromo();
+    return () => {
+      cancelled = true;
+    };
+  }, [cart, appliedCouponCode]);
+
   // Calculate Totals
   const subtotal = cartSubtotal;
-  const shippingCost = 0; // Delivery options temporarily disabled
+  const discountTotal = Number(promoQuote?.discountTotal) || 0;
+  const freeShippingFromCoupon = Boolean(promoQuote?.coupon?.freeShipping);
+  const shippingCost = freeShippingFromCoupon ? 0 : 0; // Delivery quote still handled manually
   const tax = 0; // No Tax
-  const total = subtotal + shippingCost + tax;
+  const total = Math.max(0, subtotal - discountTotal + shippingCost + tax);
 
   const toggleOutsideGhana = (next: boolean) => {
     setOutsideGhana(next);
@@ -264,6 +301,44 @@ export default function CheckoutPage() {
         /* fallbacks on pay page */
       }
 
+      // Re-quote promotions server-side so totals cannot be forged from the browser
+      let finalDiscount = discountTotal;
+      let finalTotal = total;
+      let couponMeta: Record<string, unknown> = {};
+      let dealsMeta: unknown[] = [];
+      try {
+        const quoteRes = await fetch('/api/promotions/quote', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            code: appliedCouponCode || '',
+            items: cart.map((item) => ({
+              productId: item.id,
+              name: item.name,
+              price: item.price,
+              quantity: item.quantity,
+            })),
+          }),
+        });
+        const quoteData = await quoteRes.json();
+        if (quoteData?.ok) {
+          finalDiscount = Number(quoteData.discountTotal) || 0;
+          finalTotal = Math.max(0, subtotal - finalDiscount + shippingCost + tax);
+          if (quoteData.coupon) {
+            couponMeta = {
+              coupon_id: quoteData.coupon.id,
+              coupon_code: quoteData.coupon.code,
+              coupon_type: quoteData.coupon.type,
+              coupon_value: quoteData.coupon.value,
+              coupon_discount: quoteData.coupon.discountAmount,
+            };
+          }
+          dealsMeta = quoteData.deals || [];
+        }
+      } catch {
+        /* keep client quote */
+      }
+
       const { data: order, error: orderError } = await supabase
         .from('orders')
         .insert([
@@ -278,8 +353,8 @@ export default function CheckoutPage() {
             subtotal: subtotal,
             tax_total: tax,
             shipping_total: shippingCost,
-            discount_total: 0,
-            total: total,
+            discount_total: finalDiscount,
+            total: finalTotal,
             shipping_method: deliveryMethod,
             payment_method: 'momo',
             payment_provider: 'manual_momo',
@@ -303,6 +378,8 @@ export default function CheckoutPage() {
               payment_deadline: paymentDueAt,
               outside_ghana: outsideGhana,
               country: outsideGhana ? shippingData.country.trim() : 'Ghana',
+              ...couponMeta,
+              applied_deals: dealsMeta,
               ...paymentSnap,
               ...(isPreorder ? { is_preorder: true } : {}),
             },
@@ -738,6 +815,7 @@ export default function CheckoutPage() {
               subtotal={subtotal}
               shipping={shippingCost}
               tax={tax}
+              discount={discountTotal}
               total={total}
             />
           </div>

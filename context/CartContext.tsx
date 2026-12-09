@@ -11,7 +11,7 @@ export type CartItem = {
     variant?: string;
     slug: string;
     maxStock: number;
-    moq?: number; // Minimum Order Quantity
+    moq?: number;
 };
 
 type CartContextType = {
@@ -24,40 +24,36 @@ type CartContextType = {
     subtotal: number;
     isCartOpen: boolean;
     setIsCartOpen: (isOpen: boolean) => void;
+    appliedCouponCode: string | null;
+    setAppliedCouponCode: (code: string | null) => void;
 };
 
 const CartContext = createContext<CartContextType | undefined>(undefined);
+const COUPON_STORAGE_KEY = 'sesa_coupon_code';
 
 export function CartProvider({ children }: { children: ReactNode }) {
     const [cart, setCart] = useState<CartItem[]>([]);
     const [isCartOpen, setIsCartOpen] = useState(false);
     const [isInitialized, setIsInitialized] = useState(false);
+    const [appliedCouponCode, setAppliedCouponCodeState] = useState<string | null>(null);
 
-    // Load cart from localStorage on mount, with migration for legacy items
     useEffect(() => {
         const savedCart = localStorage.getItem('cart');
         if (savedCart) {
             try {
                 const parsed: CartItem[] = JSON.parse(savedCart);
-                // Migrate legacy cart items: if `id` is not a UUID, it's likely a slug
-                const isValidUUID = (str: string) => /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
-                const migratedCart = parsed.filter(item => {
-                    if (!item.id || !item.name || !item.price) return false; // Remove corrupted items
+                const isValidUUID = (str: string) =>
+                    /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
+                const migratedCart = parsed.filter((item) => {
+                    if (!item.id || !item.name || !item.price) return false;
                     if (!isValidUUID(item.id)) {
-                        // Legacy item with slug as id - ensure slug is set, then clear
-                        // These items will be resolved at checkout via the slug fallback
-                        // But best to remove them so users re-add with correct UUIDs
                         console.warn(`Removing legacy cart item with non-UUID id: ${item.id}`);
                         return false;
                     }
-                    // Ensure slug field exists
-                    if (!item.slug) {
-                        item.slug = item.id;
-                    }
+                    if (!item.slug) item.slug = item.id;
                     return true;
                 });
                 setCart(migratedCart);
-                // If items were removed, update localStorage immediately
                 if (migratedCart.length !== parsed.length) {
                     localStorage.setItem('cart', JSON.stringify(migratedCart));
                 }
@@ -66,16 +62,26 @@ export function CartProvider({ children }: { children: ReactNode }) {
                 localStorage.removeItem('cart');
             }
         }
+
+        const savedCoupon = localStorage.getItem(COUPON_STORAGE_KEY);
+        if (savedCoupon) setAppliedCouponCodeState(savedCoupon);
+
         setIsInitialized(true);
     }, []);
 
-    // Save cart to localStorage whenever it changes
     useEffect(() => {
         if (isInitialized) {
             localStorage.setItem('cart', JSON.stringify(cart));
-            window.dispatchEvent(new Event('cartUpdated')); // Keep compatibility with legacy listeners if any
+            window.dispatchEvent(new Event('cartUpdated'));
         }
     }, [cart, isInitialized]);
+
+    const setAppliedCouponCode = (code: string | null) => {
+        const next = code?.trim() ? code.trim().toUpperCase() : null;
+        setAppliedCouponCodeState(next);
+        if (next) localStorage.setItem(COUPON_STORAGE_KEY, next);
+        else localStorage.removeItem(COUPON_STORAGE_KEY);
+    };
 
     const addToCart = (newItem: CartItem) => {
         setCart((prevCart) => {
@@ -86,19 +92,17 @@ export function CartProvider({ children }: { children: ReactNode }) {
             if (existingItemIndex > -1) {
                 const newCart = [...prevCart];
                 const existingItem = newCart[existingItemIndex];
-                // Ensure we don't exceed max stock
                 const newQuantity = Math.min(
                     existingItem.quantity + newItem.quantity,
                     existingItem.maxStock
                 );
                 newCart[existingItemIndex] = { ...existingItem, quantity: newQuantity };
                 return newCart;
-            } else {
-                return [...prevCart, newItem];
             }
+            return [...prevCart, newItem];
         });
 
-        setIsCartOpen(true); // Open cart when item is added
+        setIsCartOpen(true);
     };
 
     const removeFromCart = (itemId: string, variant?: string) => {
@@ -109,46 +113,47 @@ export function CartProvider({ children }: { children: ReactNode }) {
 
     const updateQuantity = (itemId: string, quantity: number, variant?: string) => {
         setCart((prevCart) => {
-            const item = prevCart.find(i => i.id === itemId && i.variant === variant);
+            const item = prevCart.find((i) => i.id === itemId && i.variant === variant);
             if (!item) return prevCart;
 
             const minQty = item.moq || 1;
-            
-            // If trying to reduce below MOQ, remove the item
+
             if (quantity < minQty) {
-                return prevCart.filter(i => !(i.id === itemId && i.variant === variant));
+                return prevCart.filter((i) => !(i.id === itemId && i.variant === variant));
             }
 
-            // Clamp quantity between MOQ and maxStock
             const clampedQty = Math.min(Math.max(quantity, minQty), item.maxStock);
 
             return prevCart.map((i) =>
-                i.id === itemId && i.variant === variant
-                    ? { ...i, quantity: clampedQty }
-                    : i
+                i.id === itemId && i.variant === variant ? { ...i, quantity: clampedQty } : i
             );
         });
     };
 
     const clearCart = () => {
         setCart([]);
+        setAppliedCouponCode(null);
     };
 
     const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
-    const subtotal = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 
     return (
-        <CartContext.Provider value={{
-            cart,
-            addToCart,
-            removeFromCart,
-            updateQuantity,
-            clearCart,
-            cartCount,
-            subtotal,
-            isCartOpen,
-            setIsCartOpen
-        }}>
+        <CartContext.Provider
+            value={{
+                cart,
+                addToCart,
+                removeFromCart,
+                updateQuantity,
+                clearCart,
+                cartCount,
+                subtotal,
+                isCartOpen,
+                setIsCartOpen,
+                appliedCouponCode,
+                setAppliedCouponCode,
+            }}
+        >
             {children}
         </CartContext.Provider>
     );
