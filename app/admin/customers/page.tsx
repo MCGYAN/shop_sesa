@@ -11,6 +11,49 @@ export default function AdminCustomersPage() {
   const [loading, setLoading] = useState(true);
   const [sortOption, setSortOption] = useState('Sort by Join Date');
   const [filterStatus, setFilterStatus] = useState('All Customers');
+  const [actionError, setActionError] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
+
+  const isUsableEmail = (email?: string | null) => {
+    if (!email) return false;
+    const lower = email.toLowerCase();
+    if (lower.endsWith('@pos.local') || lower.endsWith('@store.local')) return false;
+    if (lower === 'pos-walkin@store.local') return false;
+    return true;
+  };
+
+  const handleEmailCustomer = (email: string) => {
+    if (!isUsableEmail(email)) {
+      setActionError('This customer has no real email on file.');
+      return;
+    }
+    window.location.href = `mailto:${encodeURIComponent(email)}`;
+  };
+
+  const handleDeleteCustomer = async (customer: { id: string; name: string; email: string }) => {
+    if (String(customer.id).startsWith('guest-')) {
+      setActionError('This guest record cannot be deleted from here.');
+      return;
+    }
+    const ok = window.confirm(
+      `Remove ${customer.name || customer.email} from the customer list?\n\nTheir past orders will stay in Orders.`
+    );
+    if (!ok) return;
+
+    try {
+      setDeletingId(customer.id);
+      setActionError(null);
+      const { error } = await supabase.from('customers').delete().eq('id', customer.id);
+      if (error) throw error;
+      setCustomers((prev) => prev.filter((c) => c.id !== customer.id));
+      setSelectedCustomers((prev) => prev.filter((id) => id !== customer.id));
+    } catch (err: any) {
+      console.error('Delete customer failed:', err);
+      setActionError(err?.message || 'Could not delete customer.');
+    } finally {
+      setDeletingId(null);
+    }
+  };
 
   useEffect(() => {
     fetchCustomers();
@@ -377,6 +420,20 @@ export default function AdminCustomersPage() {
           </div>
         )}
 
+        {actionError && (
+          <div className="mx-6 mt-4 mb-0 bg-brand-burgundy/5 border border-brand-burgundy/20 rounded-lg p-3 flex items-start justify-between gap-3">
+            <p className="text-sm text-brand-burgundy/70">{actionError}</p>
+            <button
+              type="button"
+              onClick={() => setActionError(null)}
+              className="text-brand-burgundy/45 hover:text-brand-burgundy shrink-0"
+              aria-label="Dismiss"
+            >
+              <i className="ri-close-line text-lg"></i>
+            </button>
+          </div>
+        )}
+
         <div className="overflow-x-auto admin-mobile-scroll -mx-1 px-1">
           <table className="w-full">
             <thead className="bg-brand-cream border-b border-brand-burgundy/10">
@@ -450,15 +507,28 @@ export default function AdminCustomersPage() {
                       <div className="flex items-center space-x-2">
                         <Link
                           href={`/admin/customers/${customer.id}`}
+                          title="View customer"
                           className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors"
                         >
                           <i className="ri-eye-line text-lg"></i>
                         </Link>
-                        <button className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer">
+                        <button
+                          type="button"
+                          title={isUsableEmail(customer.email) ? 'Email customer' : 'No real email on file'}
+                          onClick={() => handleEmailCustomer(customer.email)}
+                          disabled={!isUsableEmail(customer.email)}
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+                        >
                           <i className="ri-mail-line text-lg"></i>
                         </button>
-                        <button className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy/70 hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer">
-                          <i className="ri-delete-bin-line text-lg"></i>
+                        <button
+                          type="button"
+                          title="Remove from customer list"
+                          onClick={() => handleDeleteCustomer(customer)}
+                          disabled={deletingId === customer.id}
+                          className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:text-brand-burgundy/70 hover:bg-brand-burgundy/5 rounded-lg transition-colors cursor-pointer disabled:opacity-40"
+                        >
+                          <i className={`${deletingId === customer.id ? 'ri-loader-4-line animate-spin' : 'ri-delete-bin-line'} text-lg`}></i>
                         </button>
                       </div>
                     </td>
