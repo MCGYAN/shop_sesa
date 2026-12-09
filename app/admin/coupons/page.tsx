@@ -341,19 +341,19 @@ export default function AdminCouponsPage() {
         {loading ? (
           <p className="p-10 text-center text-brand-burgundy/45">Loading promotions…</p>
         ) : tab === 'codes' ? (
-          <div className="overflow-x-auto">
-            <table className="w-full">
-              <thead className="bg-brand-cream border-b border-brand-burgundy/10">
-                <tr>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead className="bg-brand-cream border-b border-brand-burgundy/10">
+              <tr>
                   <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Code</th>
                   <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Discount</th>
                   <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Min spend</th>
                   <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Uses</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Status</th>
-                  <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Actions</th>
-                </tr>
-              </thead>
-              <tbody>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Status</th>
+                <th className="text-left py-4 px-4 text-sm font-semibold text-brand-burgundy/80">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
                 {coupons.length === 0 ? (
                   <tr>
                     <td colSpan={6} className="p-10 text-center text-brand-burgundy/45">
@@ -399,8 +399,8 @@ export default function AdminCouponsPage() {
                         >
                           {isActiveWindow(c) ? 'Active' : c.is_active ? 'Inactive window' : 'Off'}
                         </button>
-                      </td>
-                      <td className="py-4 px-4">
+                    </td>
+                    <td className="py-4 px-4">
                         <div className="flex items-center gap-2">
                           <button
                             type="button"
@@ -452,8 +452,8 @@ export default function AdminCouponsPage() {
                       <td className="py-4 px-4 text-brand-burgundy/80">{d.products?.name || '—'}</td>
                       <td className="py-4 px-4 text-brand-burgundy/80">
                         Buy {d.buy_quantity}+ → {d.discount_percent}% off
-                      </td>
-                      <td className="py-4 px-4">
+                    </td>
+                    <td className="py-4 px-4">
                         <button
                           type="button"
                           onClick={() => toggleDealActive(d)}
@@ -480,16 +480,16 @@ export default function AdminCouponsPage() {
                             onClick={() => deleteDeal(d.id, d.name)}
                             className="w-8 h-8 flex items-center justify-center text-brand-burgundy/60 hover:bg-brand-burgundy/5 rounded-lg"
                           >
-                            <i className="ri-delete-bin-line text-lg"></i>
-                          </button>
-                        </div>
-                      </td>
-                    </tr>
-                  ))
-                )}
-              </tbody>
-            </table>
-          </div>
+                          <i className="ri-delete-bin-line text-lg"></i>
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
         )}
       </div>
 
@@ -737,14 +737,14 @@ export default function AdminCouponsPage() {
               >
                 Cancel
               </button>
-              <button
+            <button
                 type="button"
                 onClick={saveDeal}
                 disabled={saving}
                 className="flex-1 py-3 bg-brand-burgundy text-brand-cream rounded-xl font-semibold disabled:opacity-50"
               >
                 {saving ? 'Saving…' : 'Save deal'}
-              </button>
+            </button>
             </div>
           </div>
         </div>
