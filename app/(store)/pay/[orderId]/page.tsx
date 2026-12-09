@@ -325,6 +325,15 @@ function PayOrderPageContent() {
                 Send exactly <span className="font-medium text-brand-plum">GH₵ {Number(order.total).toFixed(2)}</span> to the number above,
                 using your order number <span className="font-medium text-brand-plum">{order.order_number}</span> as the reference or note.
               </p>
+
+              <div className="mt-4 border border-brand-gold/25 bg-brand-latte/30 px-4 py-3 rounded-sm">
+                <p className="text-[10px] uppercase tracking-[0.18em] text-brand-gold mb-1">Outside Ghana?</p>
+                <p className="text-xs text-brand-plum/65 leading-relaxed">
+                  You can pay this MoMo number through <span className="font-medium text-brand-plum">TapTap Send</span> or another
+                  cross-border transfer app. Send the <span className="font-medium text-brand-plum">GHS amount</span>, use your
+                  order number as the reference, then confirm below once sent.
+                </p>
+              </div>
             </div>
 
             {/* I've Paid */}

@@ -27,6 +27,7 @@ export default function CheckoutPage() {
   const [user, setUser] = useState<any>(null);
   const { getToken, verifying } = useRecaptcha();
 
+  const [outsideGhana, setOutsideGhana] = useState(false);
   const [shippingData, setShippingData] = useState({
     firstName: '',
     lastName: '',
@@ -34,7 +35,8 @@ export default function CheckoutPage() {
     phone: '',
     address: '',
     city: '',
-    region: ''
+    region: '',
+    country: 'Ghana',
   });
 
   // Ghana Regions for dropdown
@@ -97,6 +99,27 @@ export default function CheckoutPage() {
   const tax = 0; // No Tax
   const total = subtotal + shippingCost + tax;
 
+  const toggleOutsideGhana = (next: boolean) => {
+    setOutsideGhana(next);
+    setErrors((prev: any) => {
+      const { country: _c, region: _r, ...rest } = prev || {};
+      return rest;
+    });
+    if (next) {
+      setShippingData((prev) => ({
+        ...prev,
+        country: prev.country === 'Ghana' ? '' : prev.country,
+        region: ghanaRegions.includes(prev.region) ? '' : prev.region,
+      }));
+    } else {
+      setShippingData((prev) => ({
+        ...prev,
+        country: 'Ghana',
+        region: ghanaRegions.includes(prev.region) ? prev.region : '',
+      }));
+    }
+  };
+
   const validateShipping = () => {
     const newErrors: any = {};
     if (!shippingData.firstName) newErrors.firstName = 'First name is required';
@@ -106,7 +129,12 @@ export default function CheckoutPage() {
     if (!shippingData.phone) newErrors.phone = 'Phone is required';
     if (!shippingData.address) newErrors.address = 'Address is required';
     if (!shippingData.city) newErrors.city = 'City is required';
-    if (!shippingData.region) newErrors.region = 'Region is required';
+    if (!shippingData.region) {
+      newErrors.region = outsideGhana ? 'State / province is required' : 'Region is required';
+    }
+    if (outsideGhana && !shippingData.country.trim()) {
+      newErrors.country = 'Country is required';
+    }
 
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -255,8 +283,16 @@ export default function CheckoutPage() {
             shipping_method: deliveryMethod,
             payment_method: 'momo',
             payment_provider: 'manual_momo',
-            shipping_address: shippingData,
-            billing_address: shippingData,
+            shipping_address: {
+              ...shippingData,
+              country: outsideGhana ? shippingData.country.trim() : 'Ghana',
+              outside_ghana: outsideGhana,
+            },
+            billing_address: {
+              ...shippingData,
+              country: outsideGhana ? shippingData.country.trim() : 'Ghana',
+              outside_ghana: outsideGhana,
+            },
             metadata: {
               guest_checkout: !user,
               first_name: shippingData.firstName,
@@ -265,6 +301,8 @@ export default function CheckoutPage() {
               pay_token: payToken,
               payment_due_at: paymentDueAt,
               payment_deadline: paymentDueAt,
+              outside_ghana: outsideGhana,
+              country: outsideGhana ? shippingData.country.trim() : 'Ghana',
               ...paymentSnap,
               ...(isPreorder ? { is_preorder: true } : {}),
             },
@@ -285,6 +323,11 @@ export default function CheckoutPage() {
 
       // 3. Upsert Customer Record (for both guest and registered users)
       const fullName = `${shippingData.firstName} ${shippingData.lastName}`.trim();
+      const addressForSave = {
+        ...shippingData,
+        country: outsideGhana ? shippingData.country.trim() : 'Ghana',
+        outside_ghana: outsideGhana,
+      };
       await supabase.rpc('upsert_customer_from_order', {
         p_email: shippingData.email,
         p_phone: shippingData.phone,
@@ -292,7 +335,7 @@ export default function CheckoutPage() {
         p_first_name: shippingData.firstName,
         p_last_name: shippingData.lastName,
         p_user_id: user?.id || null,
-        p_address: shippingData
+        p_address: addressForSave,
       });
 
       const payPath = `/pay/${order.id}?key=${encodeURIComponent(payToken)}`;
@@ -458,7 +501,7 @@ export default function CheckoutPage() {
                         value={shippingData.phone}
                         onChange={(e) => setShippingData({ ...shippingData, phone: e.target.value })}
                         className={`boutique-input ${errors.phone ? 'border-red-500' : ''}`}
-                        placeholder="+233 XX XXX XXXX"
+                        placeholder={outsideGhana ? '+44 / +1 / your country code' : '+233 XX XXX XXXX'}
                       />
                       {errors.phone && <p className="text-sm text-red-600 mt-1">{errors.phone}</p>}
                     </div>
@@ -487,26 +530,66 @@ export default function CheckoutPage() {
                           value={shippingData.city}
                           onChange={(e) => setShippingData({ ...shippingData, city: e.target.value })}
                           className={`boutique-input ${errors.city ? 'border-red-500' : ''}`}
-                          placeholder="Accra"
+                          placeholder={outsideGhana ? 'City' : 'Accra'}
                         />
                         {errors.city && <p className="text-sm text-red-600 mt-1">{errors.city}</p>}
                       </div>
                       <div>
                         <label className="block text-sm font-medium text-brand-plum mb-2">
-                          Region *
+                          {outsideGhana ? 'State / Province *' : 'Region *'}
                         </label>
-                        <select
-                          value={shippingData.region}
-                          onChange={(e) => setShippingData({ ...shippingData, region: e.target.value })}
-                          className={`boutique-input ${errors.region ? 'border-red-500' : ''}`}
-                        >
-                          <option value="">Select Region</option>
-                          {ghanaRegions.map((region) => (
-                            <option key={region} value={region}>{region}</option>
-                          ))}
-                        </select>
+                        {outsideGhana ? (
+                          <input
+                            type="text"
+                            value={shippingData.region}
+                            onChange={(e) => setShippingData({ ...shippingData, region: e.target.value })}
+                            className={`boutique-input ${errors.region ? 'border-red-500' : ''}`}
+                            placeholder="State, province, or region"
+                          />
+                        ) : (
+                          <select
+                            value={shippingData.region}
+                            onChange={(e) => setShippingData({ ...shippingData, region: e.target.value })}
+                            className={`boutique-input ${errors.region ? 'border-red-500' : ''}`}
+                          >
+                            <option value="">Select Region</option>
+                            {ghanaRegions.map((region) => (
+                              <option key={region} value={region}>{region}</option>
+                            ))}
+                          </select>
+                        )}
                         {errors.region && <p className="text-sm text-red-600 mt-1">{errors.region}</p>}
                       </div>
+                    </div>
+
+                    <div className="pt-1">
+                      <button
+                        type="button"
+                        onClick={() => toggleOutsideGhana(!outsideGhana)}
+                        className="text-sm text-brand-burgundy/70 hover:text-brand-burgundy underline underline-offset-4 transition-colors"
+                      >
+                        {outsideGhana ? 'Ordering from Ghana instead?' : 'Ordering from outside Ghana?'}
+                      </button>
+                      {outsideGhana && (
+                        <div className="mt-3 space-y-3 border border-brand-burgundy/10 bg-brand-latte/20 rounded-sm p-4">
+                          <p className="text-xs text-brand-plum/55 leading-relaxed">
+                            You&apos;ll still pay in Ghana cedis (GH₵). Outside Ghana, TapTap Send or a similar app can send to our MoMo number.
+                          </p>
+                          <div>
+                            <label className="block text-sm font-medium text-brand-plum mb-2">
+                              Country *
+                            </label>
+                            <input
+                              type="text"
+                              value={shippingData.country}
+                              onChange={(e) => setShippingData({ ...shippingData, country: e.target.value })}
+                              className={`boutique-input ${errors.country ? 'border-red-500' : ''}`}
+                              placeholder="e.g. United Kingdom, United States, Canada"
+                            />
+                            {errors.country && <p className="text-sm text-red-600 mt-1">{errors.country}</p>}
+                          </div>
+                        </div>
+                      )}
                     </div>
 
                     {checkoutType === 'account' && (
@@ -538,8 +621,12 @@ export default function CheckoutPage() {
               <>
                 <div className="bg-white/50 border border-brand-burgundy/15 rounded-sm p-6 mb-6">
                   <h2 className="font-serif italic text-xl text-brand-burgundy mb-2">Delivery Method</h2>
-                  <p className="text-sm text-brand-plum/60 mb-6">
-                    Next you&apos;ll pay via MTN MoMo to {MOMO_NUMBER_DISPLAY} — you have {MOMO_PAYMENT_WINDOW_MINUTES} minutes to complete transfer.
+                  <p className="text-sm text-brand-plum/60 mb-6 leading-relaxed">
+                    Next you&apos;ll pay via MoMo to {MOMO_NUMBER_DISPLAY}
+                    {outsideGhana
+                      ? ' — guests abroad can use TapTap Send (or similar) to that same number. '
+                      : ' — '}
+                    You have {MOMO_PAYMENT_WINDOW_MINUTES} minutes to complete transfer.
                   </p>
                   <div className="space-y-4">
                     <label className={`flex items-center justify-between p-4 border rounded-sm cursor-pointer transition-colors ${deliveryMethod === 'pickup' ? 'border-brand-burgundy bg-brand-latte/30' : 'border-brand-burgundy/15 hover:border-brand-burgundy/40'
@@ -574,7 +661,11 @@ export default function CheckoutPage() {
                         />
                         <div>
                           <p className="font-medium text-brand-plum">Doorstep Delivery</p>
-                          <p className="text-sm text-brand-plum/60">We will contact you with the delivery cost</p>
+                          <p className="text-sm text-brand-plum/60">
+                            {outsideGhana
+                              ? 'We will contact you about international delivery options and cost'
+                              : 'We will contact you with the delivery cost'}
+                          </p>
                         </div>
                       </div>
                       <p className="font-semibold text-brand-gold text-sm">At a Cost</p>
