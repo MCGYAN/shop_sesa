@@ -697,11 +697,16 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                     <p className="text-sm text-brand-plum/70 font-light">
                       {isWaitlistOnly
                         ? 'This piece is not for sale yet. Join the waitlist and we will notify you.'
-                        : product.preorderShipping || 'Ships in 2–3 weeks after payment confirmation.'}
+                        : `Pay now. ${product.preorderShipping || 'Ships in 2–3 weeks after payment confirmation.'}`}
                     </p>
-                    {product.launchDate && (
+                    {isWaitlistOnly && product.launchDate && (
                       <p className="text-xs text-brand-plum/45 mt-1">
-                        Expected {new Date(product.launchDate).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}
+                        Expected{' '}
+                        {new Date(product.launchDate).toLocaleDateString('en-GB', {
+                          day: 'numeric',
+                          month: 'long',
+                          year: 'numeric',
+                        })}
                       </p>
                     )}
                   </div>

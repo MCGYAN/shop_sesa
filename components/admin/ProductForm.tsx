@@ -303,7 +303,8 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                     availability,
                     preorder_shipping:
                         availability === 'preorder' ? (preorderShipping.trim() || 'Ships in 2–3 weeks') : null,
-                    launch_date: availability !== 'instock' && launchDate ? launchDate : null,
+                    // Launch date is waitlist-only (notify / open-sales target). Not used for pre-order timing.
+                    launch_date: availability === 'waitlist' && launchDate ? launchDate : null,
                     preorder_payment: availability === 'preorder' ? 'full' : null,
                 }
             };
@@ -577,15 +578,15 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                         className="w-full px-4 py-3 border border-brand-burgundy/10 rounded-xl focus:outline-none focus:border-brand-burgundy/40 transition-all"
                                     />
                                     <p className="text-xs text-brand-burgundy/45 mt-1">
-                                        Customers pay in full now. Show when it ships.
+                                        Customers pay in full now. This is the only timing they see — how long from order until it ships.
                                     </p>
                                 </div>
                             )}
 
-                            {availability !== 'instock' && (
+                            {availability === 'waitlist' && (
                                 <div>
                                     <label className="block text-sm font-semibold text-brand-burgundy mb-2">
-                                        Launch / remind date (optional)
+                                        Expected launch date (optional)
                                     </label>
                                     <input
                                         type="date"
@@ -594,7 +595,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                         className="w-full px-4 py-3 border border-brand-burgundy/10 rounded-xl focus:outline-none focus:border-brand-burgundy/40 transition-all"
                                     />
                                     <p className="text-xs text-brand-burgundy/45 mt-1">
-                                        Used for waitlist notify timing. You can change it if delayed.
+                                        Shown on the waitlist page as when you expect to open sales. Change it if delayed.
                                     </p>
                                 </div>
                             )}
