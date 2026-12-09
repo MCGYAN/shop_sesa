@@ -1,8 +1,22 @@
 'use client';
 
-import { SITE_NAME, SITE_TAGLINE, LOGO_PATH, CONTACT_EMAIL, CONTACT_PHONE, BUSINESS_ADDRESS, SOCIAL_INSTAGRAM, SOCIAL_TIKTOK, CATALOG_PDF_PREFIX, OG_IMAGE_PATH, HERO_IMAGE_PATH, DEFAULT_PRODUCT_BRAND } from '@/lib/site-brand';
+import {
+    LOGO_PATH,
+    MOMO_NETWORK,
+    MOMO_NUMBER,
+    MOMO_NUMBER_DISPLAY,
+    MOMO_ACCOUNT_NAME,
+    MOMO_PAYMENT_WINDOW_MINUTES,
+} from '@/lib/site-brand';
 import { useState, useEffect, useMemo } from 'react';
 import { supabase } from '@/lib/supabase';
+
+type MomoPaymentDetails = {
+    momo_network: string;
+    momo_number: string;
+    momo_number_display: string;
+    momo_account_name: string;
+};
 
 interface Product {
     id: string;
@@ -54,6 +68,13 @@ export default function POSPage() {
         city: '',
         region: ''
     });
+    const [momoDetails, setMomoDetails] = useState<MomoPaymentDetails>({
+        momo_network: MOMO_NETWORK,
+        momo_number: MOMO_NUMBER,
+        momo_number_display: MOMO_NUMBER_DISPLAY,
+        momo_account_name: MOMO_ACCOUNT_NAME,
+    });
+    const [copiedField, setCopiedField] = useState<string | null>(null);
 
     const ghanaRegions = [
         'Greater Accra', 'Ashanti', 'Western', 'Central', 'Eastern',
@@ -63,7 +84,34 @@ export default function POSPage() {
 
     useEffect(() => {
         fetchData();
+        fetchMomoDetails();
     }, []);
+
+    const fetchMomoDetails = async () => {
+        try {
+            const res = await fetch('/api/storefront/payment-details');
+            if (!res.ok) return;
+            const pay = await res.json();
+            setMomoDetails({
+                momo_network: pay.momo_network || MOMO_NETWORK,
+                momo_number: pay.momo_number || MOMO_NUMBER,
+                momo_number_display: pay.momo_number_display || MOMO_NUMBER_DISPLAY,
+                momo_account_name: pay.momo_account_name || MOMO_ACCOUNT_NAME,
+            });
+        } catch {
+            /* keep defaults */
+        }
+    };
+
+    const copyText = async (value: string, field: string) => {
+        try {
+            await navigator.clipboard.writeText(value);
+            setCopiedField(field);
+            setTimeout(() => setCopiedField(null), 2000);
+        } catch {
+            setCheckoutError('Could not copy. Please copy manually.');
+        }
+    };
 
     const fetchData = async () => {
         try {
@@ -188,11 +236,6 @@ export default function POSPage() {
     const validateCheckout = (): string | null => {
         if (cart.length === 0) return 'Cart is empty';
 
-        if (paymentMethod === 'momo') {
-            const phone = getOrderPhone();
-            if (!phone) return 'Phone number is required for Mobile Money payment';
-        }
-
         if (paymentMethod === 'cash') {
             const tendered = parseFloat(amountTendered || '0');
             if (tendered < grandTotal) return 'Insufficient amount tendered';
@@ -233,6 +276,16 @@ export default function POSPage() {
             const customerPhone = getOrderPhone();
 
             const isCashOrCard = paymentMethod === 'cash' || paymentMethod === 'card';
+            const isMomo = paymentMethod === 'momo';
+
+            const payToken = isMomo
+                ? (typeof crypto !== 'undefined' && 'randomUUID' in crypto
+                    ? crypto.randomUUID()
+                    : `${Date.now()}-${Math.random().toString(36).slice(2)}`)
+                : null;
+            const paymentDueAt = isMomo
+                ? new Date(Date.now() + MOMO_PAYMENT_WINDOW_MINUTES * 60 * 1000).toISOString()
+                : null;
 
             // Build shipping/billing address
             const addressData = selectedCustomer ? {
@@ -263,7 +316,7 @@ export default function POSPage() {
                     user_id: null,
                     email: customerEmail,
                     phone: customerPhone,
-                    status: isCashOrCard ? 'processing' : 'pending',
+                    status: isCashOrCard ? 'processing' : 'awaiting_payment',
                     payment_status: isCashOrCard ? 'paid' : 'pending',
                     currency: 'GHS',
                     subtotal: cartTotal,
@@ -272,14 +325,24 @@ export default function POSPage() {
                     discount_total: 0,
                     total: grandTotal,
                     shipping_method: deliveryMethod,
-                    payment_method: paymentMethod === 'momo' ? 'moolre' : paymentMethod,
+                    payment_method: paymentMethod,
+                    payment_provider: isMomo ? 'manual_momo' : paymentMethod,
                     shipping_address: addressData,
                     billing_address: addressData,
                     metadata: {
                         pos_sale: true,
                         first_name: addressData.firstName,
                         last_name: addressData.lastName,
-                        phone: customerPhone
+                        phone: customerPhone,
+                        ...(isMomo && payToken ? {
+                            pay_token: payToken,
+                            payment_due_at: paymentDueAt,
+                            payment_deadline: paymentDueAt,
+                            momo_network: momoDetails.momo_network,
+                            momo_number: momoDetails.momo_number,
+                            momo_number_display: momoDetails.momo_number_display,
+                            momo_account_name: momoDetails.momo_account_name,
+                        } : {}),
                     }
                 }])
                 .select()
@@ -369,34 +432,47 @@ export default function POSPage() {
                 }
             }
 
-            // 5. If Momo, initiate Moolre payment
-            if (paymentMethod === 'momo') {
-                const paymentRes = await fetch('/api/payment/moolre', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({
-                        orderId: orderNumber,
-                        amount: grandTotal,
-                        customerEmail: customerEmail
-                    })
-                });
+            // 5. MoMo: manual payment details + shareable pay link (no Moolre)
+            if (isMomo && payToken) {
+                const origin = typeof window !== 'undefined' ? window.location.origin : '';
+                const payPath = `/pay/${order.id}?key=${encodeURIComponent(payToken)}`;
+                const paymentUrl = `${origin}${payPath}`;
 
-                const paymentResult = await paymentRes.json();
-
-                if (!paymentResult.success) {
-                    throw new Error(paymentResult.message || 'Failed to initiate Mobile Money payment');
-                }
-
-                // Show completed with payment link
                 setCompletedOrder({
                     id: order.id,
                     orderNumber,
                     total: grandTotal,
                     items: cart,
-                    paymentUrl: paymentResult.url,
-                    paymentPending: true
+                    paymentUrl,
+                    paymentPending: true,
+                    momo: { ...momoDetails },
                 });
                 setCart([]);
+
+                if (customerEmail && customerEmail !== 'pos-walkin@store.local') {
+                    fetch('/api/notifications', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            type: 'momo_checkout',
+                            payload: {
+                                ...order,
+                                order_number: orderNumber,
+                                email: customerEmail,
+                                shipping_address: addressData,
+                                metadata: {
+                                    ...(order.metadata || {}),
+                                    pay_token: payToken,
+                                    payment_due_at: paymentDueAt,
+                                    momo_network: momoDetails.momo_network,
+                                    momo_number: momoDetails.momo_number,
+                                    momo_number_display: momoDetails.momo_number_display,
+                                    momo_account_name: momoDetails.momo_account_name,
+                                },
+                            },
+                        }),
+                    }).catch(err => console.error('POS MoMo notification error:', err));
+                }
             }
 
         } catch (error: any) {
@@ -414,6 +490,7 @@ export default function POSPage() {
         setSelectedCustomer(null);
         setCustomerSearch('');
         setCheckoutError(null);
+        setCopiedField(null);
         setPaymentMethod('cash');
         setDeliveryMethod('pickup');
         setGuestDetails({
@@ -625,9 +702,9 @@ export default function POSPage() {
                                 <div className={`w-20 h-20 rounded-full flex items-center justify-center ${completedOrder.paymentPending ? 'bg-brand-gold/15' : 'bg-brand-burgundy/10'}`}>
                                     <i className={`text-5xl ${completedOrder.paymentPending ? 'ri-time-line text-brand-gold' : 'ri-checkbox-circle-fill text-brand-burgundy'}`}></i>
                                 </div>
-                                <div>
+                                <div className="w-full">
                                     <h2 className="text-2xl font-bold text-brand-burgundy">
-                                        {completedOrder.paymentPending ? 'Payment Link Generated!' : 'Payment Successful!'}
+                                        {completedOrder.paymentPending ? 'Awaiting MoMo Payment' : 'Payment Successful!'}
                                     </h2>
                                     <p className="text-brand-burgundy/45 mt-1">Order #{completedOrder.orderNumber}</p>
 
@@ -638,32 +715,78 @@ export default function POSPage() {
                                         </div>
                                     )}
 
-                                    {completedOrder.paymentPending && completedOrder.paymentUrl && (
-                                        <div className="mt-4 space-y-3">
-                                            <p className="text-sm text-brand-burgundy/60">
-                                                Customer can pay using this link:
+                                    {completedOrder.paymentPending && completedOrder.momo && (
+                                        <div className="mt-4 text-left space-y-3">
+                                            <p className="text-sm text-brand-burgundy/70 text-center">
+                                                Read these details to the customer, or send them the payment link.
                                             </p>
-                                            <a
-                                                href={completedOrder.paymentUrl}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="inline-flex items-center px-6 py-3 bg-brand-gold text-brand-burgundy rounded-xl font-semibold hover:bg-brand-gold transition-colors"
-                                            >
-                                                <i className="ri-external-link-line mr-2"></i>
-                                                Open Payment Page
-                                            </a>
-                                            <div className="mt-2">
-                                                <button
-                                                    onClick={() => {
-                                                        navigator.clipboard.writeText(completedOrder.paymentUrl);
-                                                        alert('Payment link copied!');
-                                                    }}
-                                                    className="text-sm text-brand-burgundy hover:text-brand-burgundy font-medium underline"
-                                                >
-                                                    <i className="ri-file-copy-line mr-1"></i>
-                                                    Copy Link
-                                                </button>
+                                            <div className="bg-brand-cream border border-brand-burgundy/15 rounded-xl p-4 space-y-3">
+                                                <div className="flex items-center justify-between gap-3">
+                                                    <div>
+                                                        <p className="text-[10px] uppercase tracking-wide text-brand-burgundy/45">Network</p>
+                                                        <p className="font-semibold text-brand-burgundy">{completedOrder.momo.momo_network} MoMo</p>
+                                                    </div>
+                                                    <div className="text-right">
+                                                        <p className="text-[10px] uppercase tracking-wide text-brand-burgundy/45">Amount</p>
+                                                        <p className="font-bold text-brand-burgundy">GH₵{Number(completedOrder.total).toFixed(2)}</p>
+                                                    </div>
+                                                </div>
+                                                <div className="flex items-start justify-between gap-3 border-t border-brand-burgundy/10 pt-3">
+                                                    <div>
+                                                        <p className="text-[10px] uppercase tracking-wide text-brand-burgundy/45">MoMo Number</p>
+                                                        <p className="font-semibold text-brand-burgundy text-lg">{completedOrder.momo.momo_number_display}</p>
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => copyText(completedOrder.momo.momo_number, 'number')}
+                                                        className="text-xs text-brand-burgundy font-medium underline shrink-0"
+                                                    >
+                                                        {copiedField === 'number' ? 'Copied' : 'Copy'}
+                                                    </button>
+                                                </div>
+                                                <div className="border-t border-brand-burgundy/10 pt-3">
+                                                    <p className="text-[10px] uppercase tracking-wide text-brand-burgundy/45">Name</p>
+                                                    <p className="font-semibold text-brand-burgundy">{completedOrder.momo.momo_account_name}</p>
+                                                </div>
+                                                <div className="flex items-start justify-between gap-3 border-t border-brand-burgundy/10 pt-3">
+                                                    <div>
+                                                        <p className="text-[10px] uppercase tracking-wide text-brand-burgundy/45">Reference</p>
+                                                        <p className="font-semibold text-brand-burgundy">{completedOrder.orderNumber}</p>
+                                                    </div>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => copyText(completedOrder.orderNumber, 'reference')}
+                                                        className="text-xs text-brand-burgundy font-medium underline shrink-0"
+                                                    >
+                                                        {copiedField === 'reference' ? 'Copied' : 'Copy'}
+                                                    </button>
+                                                </div>
                                             </div>
+
+                                            {completedOrder.paymentUrl && (
+                                                <div className="space-y-2 pt-1">
+                                                    <a
+                                                        href={completedOrder.paymentUrl}
+                                                        target="_blank"
+                                                        rel="noopener noreferrer"
+                                                        className="w-full inline-flex items-center justify-center px-6 py-3 bg-brand-gold text-brand-burgundy rounded-xl font-semibold hover:bg-brand-gold/90 transition-colors"
+                                                    >
+                                                        <i className="ri-external-link-line mr-2"></i>
+                                                        Open Payment Page
+                                                    </a>
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => copyText(completedOrder.paymentUrl, 'link')}
+                                                        className="w-full py-2.5 border border-brand-burgundy/20 rounded-xl text-sm font-semibold text-brand-burgundy hover:bg-brand-burgundy/5 transition-colors"
+                                                    >
+                                                        <i className="ri-file-copy-line mr-1"></i>
+                                                        {copiedField === 'link' ? 'Link Copied' : 'Copy Payment Link'}
+                                                    </button>
+                                                    <p className="text-xs text-brand-burgundy/50 text-center">
+                                                        Confirm payment later in Orders when the transfer shows.
+                                                    </p>
+                                                </div>
+                                            )}
                                         </div>
                                     )}
                                 </div>
@@ -781,11 +904,10 @@ export default function POSPage() {
                                                     />
                                                     <input
                                                         type="tel"
-                                                        placeholder={paymentMethod === 'momo' ? 'Phone (Required) *' : 'Phone'}
+                                                        placeholder="Phone"
                                                         value={guestDetails.phone}
                                                         onChange={e => setGuestDetails({ ...guestDetails, phone: e.target.value })}
-                                                        className={`w-full px-3 py-2 border rounded-md focus:outline-none focus:ring-1 focus:ring-brand-burgundy/30 text-sm ${paymentMethod === 'momo' && !guestDetails.phone ? 'border-brand-gold/40 bg-brand-gold/10' : 'border-brand-burgundy/15'
-                                                            }`}
+                                                        className="w-full px-3 py-2 border border-brand-burgundy/15 rounded-md focus:outline-none focus:ring-1 focus:ring-brand-burgundy/30 text-sm"
                                                     />
                                                 </div>
                                             </div>
@@ -921,15 +1043,31 @@ export default function POSPage() {
                                         </div>
                                     )}
 
-                                    {/* MoMo info */}
+                                    {/* MoMo info — manual details, no gateway */}
                                     {paymentMethod === 'momo' && (
-                                        <div className="bg-brand-gold/10 border border-brand-gold/25 rounded-lg p-3">
+                                        <div className="bg-brand-gold/10 border border-brand-gold/25 rounded-lg p-3 space-y-3">
                                             <div className="flex items-start space-x-2">
-                                                <i className="ri-information-line text-brand-gold mt-0.5"></i>
+                                                <i className="ri-smartphone-line text-brand-gold mt-0.5"></i>
                                                 <div className="text-sm text-brand-burgundy">
-                                                    <p className="font-semibold">Mobile Money Payment</p>
-                                                    <p className="mt-1">A Moolre payment link will be generated. The customer can pay via their phone, or you can open the link on your device.</p>
+                                                    <p className="font-semibold">Manual Mobile Money</p>
+                                                    <p className="mt-1">
+                                                        Creates the order and shows your MoMo number, name, and a shareable payment link for the customer.
+                                                    </p>
                                                 </div>
+                                            </div>
+                                            <div className="bg-brand-ivory/80 rounded-lg p-3 text-sm space-y-1.5 border border-brand-gold/20">
+                                                <p className="text-brand-burgundy/80">
+                                                    <span className="text-brand-burgundy/45 text-xs uppercase tracking-wide mr-2">Number</span>
+                                                    {momoDetails.momo_number_display}
+                                                </p>
+                                                <p className="text-brand-burgundy/80">
+                                                    <span className="text-brand-burgundy/45 text-xs uppercase tracking-wide mr-2">Name</span>
+                                                    {momoDetails.momo_account_name}
+                                                </p>
+                                                <p className="text-brand-burgundy/80">
+                                                    <span className="text-brand-burgundy/45 text-xs uppercase tracking-wide mr-2">Network</span>
+                                                    {momoDetails.momo_network}
+                                                </p>
                                             </div>
                                         </div>
                                     )}
@@ -962,7 +1100,7 @@ export default function POSPage() {
                                         ) : paymentMethod === 'momo' ? (
                                             <>
                                                 <i className="ri-smartphone-line"></i>
-                                                <span>Generate Payment Link</span>
+                                                <span>Create MoMo Order</span>
                                             </>
                                         ) : (
                                             <>
