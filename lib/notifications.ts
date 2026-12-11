@@ -16,7 +16,7 @@ import {
 
 const resend = new Resend(process.env.RESEND_API_KEY || 'missing_api_key');
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || CONTACT_EMAIL;
-const EMAIL_FROM = process.env.EMAIL_FROM || `${SITE_NAME} <noreply@sesa.store>`;
+const EMAIL_FROM = process.env.EMAIL_FROM || `${SITE_NAME} <noreply@showithsesa.com>`;
 const BRAND = {
     name: process.env.NEXT_PUBLIC_SITE_NAME || SITE_NAME,
     color: '#8F3048',
@@ -196,29 +196,118 @@ export async function sendSMS({ to, message }: { to: string; message: string }) 
     }
 }
 
+function getCustomerName(order: any): string {
+    const shipping_address = order?.shipping_address;
+    const metadata = order?.metadata;
+    if (shipping_address?.full_name) return shipping_address.full_name;
+    if (shipping_address?.firstName) {
+        return shipping_address.lastName
+            ? `${shipping_address.firstName} ${shipping_address.lastName}`
+            : shipping_address.firstName;
+    }
+    if (metadata?.first_name) {
+        return metadata.last_name
+            ? `${metadata.first_name} ${metadata.last_name}`
+            : metadata.first_name;
+    }
+    return 'Customer';
+}
+
+/** Admin alert: new MoMo / website order placed (awaiting payment). */
+export async function sendAdminNewOrderAlert(order: any) {
+    const { id, email, phone: orderPhone, shipping_address, total, order_number, metadata } = order;
+    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || BRAND.url).replace(/\/+$/, '');
+    const name = getCustomerName(order);
+    const phone = orderPhone || shipping_address?.phone || '';
+
+    await sendEmail({
+        to: ADMIN_EMAIL,
+        subject: `New order #${order_number || id} — awaiting MoMo`,
+        html: emailLayout(`
+<h2 style="margin:0 0 16px;color:#111827;font-size:20px;">New order awaiting payment</h2>
+<p style="color:#374151;font-size:14px;line-height:1.6;margin:0 0 16px;">A customer placed an order and received MoMo payment instructions.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9fafb;border-radius:12px;overflow:hidden;margin:16px 0;">
+  ${emailInfoRow('Order', `#${order_number || id}`)}
+  ${emailInfoRow('Customer', escapeHtml(name))}
+  ${emailInfoRow('Email', escapeHtml(email || ''))}
+  ${phone ? emailInfoRow('Phone', escapeHtml(String(phone))) : ''}
+  ${emailInfoRow('Total', `GH₵${Number(total).toFixed(2)}`)}
+  ${metadata?.momo_payer_name ? emailInfoRow('Note', escapeHtml(String(metadata.momo_payer_name))) : ''}
+</table>
+${emailButton('Open order', `${baseUrl}/admin/orders/${id}`)}
+`, `New order #${order_number || id}`)
+    });
+}
+
+/** Admin alert: customer tapped “I’ve paid” on the payment page. */
+export async function sendAdminPaidClaimAlert(order: any) {
+    const { id, email, phone: orderPhone, shipping_address, total, order_number, metadata } = order;
+    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || BRAND.url).replace(/\/+$/, '');
+    const name = getCustomerName(order);
+    const phone = orderPhone || shipping_address?.phone || '';
+    const payerName = metadata?.momo_payer_name || '';
+
+    await sendEmail({
+        to: ADMIN_EMAIL,
+        subject: `MoMo claim #${order_number || id} — verify payment`,
+        html: emailLayout(`
+<h2 style="margin:0 0 16px;color:#111827;font-size:20px;">Customer says they’ve paid</h2>
+<p style="color:#374151;font-size:14px;line-height:1.6;margin:0 0 16px;">Check your MTN MoMo statement, then confirm the order in admin if the transfer matches.</p>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9fafb;border-radius:12px;overflow:hidden;margin:16px 0;">
+  ${emailInfoRow('Order', `#${order_number || id}`)}
+  ${emailInfoRow('Customer', escapeHtml(name))}
+  ${emailInfoRow('Email', escapeHtml(email || ''))}
+  ${phone ? emailInfoRow('Phone', escapeHtml(String(phone))) : ''}
+  ${emailInfoRow('Amount', `GH₵${Number(total).toFixed(2)}`)}
+  ${payerName ? emailInfoRow('Payer name given', escapeHtml(String(payerName))) : ''}
+  ${metadata?.momo_marked_paid_at ? emailInfoRow('Claimed at', escapeHtml(String(metadata.momo_marked_paid_at))) : ''}
+</table>
+${emailButton('Verify in admin', `${baseUrl}/admin/orders/${id}`)}
+`, `Verify MoMo for #${order_number || id}`)
+    });
+}
+
+/** Customer: payment received / order being prepared. */
+export async function sendPaymentConfirmed(order: any) {
+    const { id, email, phone: orderPhone, shipping_address, total, order_number, metadata } = order;
+    if (!email) return;
+
+    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || BRAND.url).replace(/\/+$/, '');
+    const name = getCustomerName(order);
+    const phone = orderPhone || shipping_address?.phone;
+    const trackingUrl = `${baseUrl}/order-tracking?order=${encodeURIComponent(order_number || id)}&email=${encodeURIComponent(email)}`;
+
+    await sendEmail({
+        to: email,
+        subject: `Payment confirmed — order #${order_number || id}`,
+        html: emailLayout(`
+<div style="text-align:center;margin-bottom:24px;">
+  <div style="width:64px;height:64px;background-color:#f0fdf4;border-radius:50%;margin:0 auto 16px;line-height:64px;font-size:28px;">&#10003;</div>
+  <h2 style="margin:0 0 4px;color:#111827;font-size:22px;">Payment confirmed</h2>
+  <p style="margin:0;color:#6b7280;font-size:14px;">Hi ${escapeHtml(name)}, we’ve received your MoMo payment.</p>
+</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f9fafb;border-radius:12px;overflow:hidden;margin:20px 0;">
+  ${emailInfoRow('Order Number', `#${order_number || id}`)}
+  ${emailInfoRow('Amount paid', `GH₵${Number(total).toFixed(2)}`)}
+</table>
+<p style="color:#374151;font-size:14px;line-height:1.6;margin:16px 0;">We’re preparing your order now. You’ll get another email when it’s packaged and on the way.</p>
+${emailButton('Track your order', trackingUrl)}
+`, `Payment confirmed for #${order_number || id}`)
+    });
+
+    if (phone) {
+        await sendSMS({
+            to: phone,
+            message: `Hi ${name}, payment for SESA order #${order_number || id} is confirmed. We’re preparing it now. Track: ${trackingUrl}`,
+        });
+    }
+}
+
 export async function sendOrderConfirmation(order: any) {
     const { id, email, phone: orderPhone, shipping_address, total, created_at, order_number, metadata } = order;
 
     const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
-
-    // Build customer name from available sources
-    const getName = () => {
-        // Try shipping_address first
-        if (shipping_address?.full_name) return shipping_address.full_name;
-        if (shipping_address?.firstName) {
-            return shipping_address.lastName
-                ? `${shipping_address.firstName} ${shipping_address.lastName}`
-                : shipping_address.firstName;
-        }
-        // Fall back to metadata
-        if (metadata?.first_name) {
-            return metadata.last_name
-                ? `${metadata.first_name} ${metadata.last_name}`
-                : metadata.first_name;
-        }
-        return 'Customer';
-    };
-    const name = getName();
+    const name = getCustomerName(order);
 
     // Prefer top-level phone, then shipping address phone
     const phone = orderPhone || shipping_address?.phone;
@@ -321,48 +410,44 @@ ${emailButton('View Order in Admin', `${baseUrl}/admin/orders/${id}`)}
 export async function sendOrderStatusUpdate(order: any, newStatus: string) {
     const { id, email, phone: orderPhone, shipping_address, order_number, metadata } = order;
 
-    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+    // Phase 1: only email customers for meaningful fulfilment updates
+    const customerEmailStatuses = new Set(['shipped', 'delivered', 'cancelled']);
+    if (!customerEmailStatuses.has(newStatus)) {
+        console.log(`[Notification] Skipping email for status "${newStatus}" (Phase 1)`);
+        return;
+    }
 
-    // Build customer name from available sources
-    const getName = () => {
-        if (shipping_address?.full_name) return shipping_address.full_name;
-        if (shipping_address?.firstName) {
-            return shipping_address.lastName
-                ? `${shipping_address.firstName} ${shipping_address.lastName}`
-                : shipping_address.firstName;
-        }
-        if (metadata?.first_name) {
-            return metadata.last_name
-                ? `${metadata.first_name} ${metadata.last_name}`
-                : metadata.first_name;
-        }
-        return 'Customer';
-    };
-    const name = getName();
+    if (!email) {
+        console.warn('[Notification] No customer email for status update');
+        return;
+    }
+
+    const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
+    const name = getCustomerName(order);
     const phone = orderPhone || shipping_address?.phone;
     const trackingNumber = metadata?.tracking_number || '';
-    const trackingUrl = `${baseUrl}/order-tracking?order=${order_number || id}`;
+    const trackingUrl = `${baseUrl}/order-tracking?order=${encodeURIComponent(order_number || id)}&email=${encodeURIComponent(email)}`;
 
     console.log(`[Notification] Status update for Order #${order_number} to ${newStatus} | Tracking: ${trackingNumber}`);
 
-    const subject = `Order Update #${order_number || id}`;
+    const subject =
+        newStatus === 'shipped'
+            ? `Your order #${order_number || id} is packaged`
+            : `Order update #${order_number || id}`;
     let message = `Your order #${order_number || id} status has been updated to ${newStatus}.`;
     let smsMessage = message;
 
     if (newStatus === 'shipped') {
-        message = `Good news! Your order #${order_number || id} has been packaged and is ready.`;
+        message = `Good news! Your order #${order_number || id} has been packaged and is on its way.`;
         smsMessage = trackingNumber
-            ? `Good news ${name}! Order #${order_number || id} has been packaged. Tracking: ${trackingNumber}. Track: ${trackingUrl}`
-            : `Good news ${name}! Order #${order_number || id} has been packaged. Track: ${trackingUrl}`;
+            ? `Good news ${name}! SESA order #${order_number || id} is packaged. Tracking: ${trackingNumber}. Track: ${trackingUrl}`
+            : `Good news ${name}! SESA order #${order_number || id} is packaged. Track: ${trackingUrl}`;
     } else if (newStatus === 'delivered') {
         message = `Your order #${order_number || id} has been delivered. Enjoy!`;
-        smsMessage = `Hi ${name}, your order #${order_number || id} has been delivered. Enjoy your purchase!`;
-    } else if (newStatus === 'processing') {
-        smsMessage = trackingNumber
-            ? `Hi ${name}, your order #${order_number || id} is being processed. Tracking: ${trackingNumber}. Track: ${trackingUrl}`
-            : `Hi ${name}, your order #${order_number || id} is being processed. Track: ${trackingUrl}`;
-    } else {
-        smsMessage = `Hi ${name}, order #${order_number || id} status: ${newStatus}. Track: ${trackingUrl}`;
+        smsMessage = `Hi ${name}, your SESA order #${order_number || id} has been delivered. Enjoy!`;
+    } else if (newStatus === 'cancelled') {
+        message = `Your order #${order_number || id} has been cancelled. If you already paid, contact us on WhatsApp so we can help with a refund.`;
+        smsMessage = `Hi ${name}, SESA order #${order_number || id} was cancelled. Message us on WhatsApp if you need help.`;
     }
 
     // Status icons/colors
@@ -458,6 +543,10 @@ ${emailButton('Start Shopping', `${BRAND.url}/shop`)}
 
 export async function sendPaymentLink(order: any) {
     const { id, email, phone: orderPhone, shipping_address, total, order_number, metadata } = order;
+    if (!email) {
+        console.warn('[Notification] No customer email for payment link');
+        return;
+    }
 
     const baseUrl = (process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000').replace(/\/+$/, '');
     const payToken = metadata?.pay_token;
@@ -471,23 +560,7 @@ export async function sendPaymentLink(order: any) {
     const paymentWindowMinutes = MOMO_PAYMENT_WINDOW_MINUTES;
     const disputeText = `Hi SESA, I'd like help with my order ${order_number}. I paid via MoMo and want to confirm/dispute payment.`;
     const whatsappUrl = `${WHATSAPP_URL}?text=${encodeURIComponent(disputeText)}`;
-
-    // Build customer name from available sources
-    const getName = () => {
-        if (shipping_address?.full_name) return shipping_address.full_name;
-        if (shipping_address?.firstName) {
-            return shipping_address.lastName
-                ? `${shipping_address.firstName} ${shipping_address.lastName}`
-                : shipping_address.firstName;
-        }
-        if (metadata?.first_name) {
-            return metadata.last_name
-                ? `${metadata.first_name} ${metadata.last_name}`
-                : metadata.first_name;
-        }
-        return 'Customer';
-    };
-    const name = getName();
+    const name = getCustomerName(order);
     const phone = orderPhone || shipping_address?.phone;
 
     console.log(`[Notification] Sending payment link for Order #${order_number} | Phone: ${phone ? 'Present' : 'Missing'}`);
@@ -543,30 +616,7 @@ export async function sendContactMessage(data: { name: string, email: string, su
     const safeMessage = escapeHtml(message);
     const safeEmail = escapeHtml(email);
 
-    // 1. Acknowledge to User
-    await sendEmail({
-        to: email,
-        subject: `We received your message: ${subject}`,
-        html: emailLayout(`
-<div style="text-align:center;margin-bottom:24px;">
-  <div style="width:64px;height:64px;background-color:${BRAND.colorLight};border-radius:50%;margin:0 auto 16px;line-height:64px;font-size:28px;">&#128172;</div>
-  <h2 style="margin:0 0 4px;color:#111827;font-size:22px;">Message Received</h2>
-  <p style="margin:0;color:#6b7280;font-size:14px;">We'll get back to you soon.</p>
-</div>
-
-<p style="color:#374151;font-size:14px;line-height:1.7;margin:16px 0;">Hi ${safeName},</p>
-<p style="color:#374151;font-size:14px;line-height:1.7;margin:0 0 16px;">Thank you for reaching out to ${BRAND.name}. We've received your message regarding <strong>"${safeSubject}"</strong> and our team will respond as soon as possible.</p>
-
-<div style="background-color:#f9fafb;border-left:4px solid ${BRAND.color};border-radius:0 8px 8px 0;padding:16px 20px;margin:20px 0;">
-  <p style="color:#6b7280;font-size:12px;margin:0 0 6px;text-transform:uppercase;letter-spacing:0.5px;">Your message</p>
-  <p style="color:#374151;font-size:14px;margin:0;line-height:1.6;">${safeMessage}</p>
-</div>
-
-<p style="color:#6b7280;font-size:13px;margin:16px 0 0;">We typically respond within 24 hours.</p>
-`, `Thanks for contacting us, ${safeName}`)
-    });
-
-    // 2. Alert Admin
+    // Phase 1: admin alert only (skip customer auto-reply to save Resend cost)
     await sendEmail({
         to: ADMIN_EMAIL,
         subject: `Contact: ${subject}`,

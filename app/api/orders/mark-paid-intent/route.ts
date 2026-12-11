@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { checkRateLimit, getClientIdentifier, RATE_LIMITS } from '@/lib/rate-limit';
+import { sendAdminPaidClaimAlert } from '@/lib/notifications';
 
 /**
  * Guest/customer tells us "I've paid" via manual MoMo transfer.
@@ -25,7 +26,7 @@ export async function POST(request: Request) {
 
         const { data: order, error: fetchError } = await supabaseAdmin
             .from('orders')
-            .select('id, order_number, payment_status, status, metadata')
+            .select('id, order_number, payment_status, status, metadata, email, phone, total, shipping_address')
             .or(`id.eq.${orderId},order_number.eq.${orderId}`)
             .single();
 
@@ -66,6 +67,16 @@ export async function POST(request: Request) {
         if (updateError) {
             console.error('[mark-paid-intent] Update failed:', updateError.message);
             return NextResponse.json({ error: 'Failed to record payment notice' }, { status: 500 });
+        }
+
+        // Phase 1: alert admin to verify MoMo
+        try {
+            await sendAdminPaidClaimAlert({
+                ...order,
+                metadata: updatedMetadata,
+            });
+        } catch (notifyErr: any) {
+            console.error('[mark-paid-intent] Admin notify failed:', notifyErr?.message || notifyErr);
         }
 
         return NextResponse.json({ ok: true });

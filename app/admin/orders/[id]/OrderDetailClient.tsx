@@ -263,6 +263,7 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
       await fetchOrderDetails();
       alert('Payment confirmed. Order is now paid.');
       const { data: { session } } = await supabase.auth.getSession();
+      // Phase 1: customer “payment confirmed” email (not a generic status ping)
       fetch('/api/notifications', {
         method: 'POST',
         headers: {
@@ -270,14 +271,11 @@ export default function OrderDetailClient({ orderId }: OrderDetailClientProps) {
           ...(session?.access_token && { Authorization: `Bearer ${session.access_token}` }),
         },
         body: JSON.stringify({
-          type: 'order_status',
+          type: 'payment_confirmed',
           payload: {
-            email: order.email,
-            name,
             orderNumber: order.order_number,
-            status: 'processing',
-            trackingNumber: order.metadata?.tracking_number || '',
-            phone: order.phone || addr.phone,
+            id: order.id,
+            name,
           },
         }),
       }).catch(() => {});

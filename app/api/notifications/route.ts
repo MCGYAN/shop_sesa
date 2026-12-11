@@ -2,7 +2,18 @@ import { NextResponse } from 'next/server';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { verifyAuth } from '@/lib/auth';
 import { escapeHtml } from '@/lib/sanitize';
-import { sendOrderConfirmation, sendOrderStatusUpdate, sendWelcomeMessage, sendContactMessage, sendPaymentLink, sendEmail, sendSMS, emailLayout } from '@/lib/notifications';
+import {
+    sendOrderConfirmation,
+    sendOrderStatusUpdate,
+    sendWelcomeMessage,
+    sendContactMessage,
+    sendPaymentLink,
+    sendPaymentConfirmed,
+    sendAdminNewOrderAlert,
+    sendEmail,
+    sendSMS,
+    emailLayout,
+} from '@/lib/notifications';
 import { checkRateLimit, getClientIdentifier, RATE_LIMITS } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
@@ -37,11 +48,18 @@ export async function POST(request: Request) {
         // 'order_created' requires a valid order to exist (verified below)
         // 'contact' is public but rate-limited
         // ============================================================
-        const adminOnlyTypes = ['campaign', 'order_updated', 'order_status', 'payment_link', 'welcome'];
-        const requiresAdminAuth = adminOnlyTypes.includes(type);
-
-        if (requiresAdminAuth) {
+        // Owner-only: marketing campaigns
+        if (type === 'campaign') {
             const auth = await verifyAuth(request, { requireAdmin: true });
+            if (!auth.authenticated) {
+                return NextResponse.json({ error: auth.error || 'Unauthorized' }, { status: 401 });
+            }
+        }
+
+        // Staff with admin access can trigger order customer emails
+        const staffOrderTypes = ['order_updated', 'order_status', 'payment_link', 'payment_confirmed', 'welcome'];
+        if (staffOrderTypes.includes(type)) {
+            const auth = await verifyAuth(request, { requireAdminAccess: true });
             if (!auth.authenticated) {
                 return NextResponse.json({ error: auth.error || 'Unauthorized' }, { status: 401 });
             }
@@ -153,6 +171,27 @@ export async function POST(request: Request) {
             return NextResponse.json({ success: true, message: 'Payment link sent' });
         }
 
+        // Customer: payment confirmed after admin verifies MoMo
+        if (type === 'payment_confirmed') {
+            const orderRef = payload.orderNumber || payload.order_number || payload.id;
+            if (!orderRef) {
+                return NextResponse.json({ error: 'Missing order identifier' }, { status: 400 });
+            }
+
+            const { data: order, error: orderError } = await supabaseAdmin
+                .from('orders')
+                .select('*')
+                .or(`order_number.eq.${orderRef},id.eq.${orderRef}`)
+                .single();
+
+            if (orderError || !order) {
+                return NextResponse.json({ error: 'Order not found' }, { status: 404 });
+            }
+
+            await sendPaymentConfirmed(order);
+            return NextResponse.json({ success: true, message: 'Payment confirmation sent' });
+        }
+
         // ============================================================
         // momo_checkout, public (fired right after a guest/customer places
         // a manual MoMo order) but verified the same way as order_created:
@@ -179,7 +218,9 @@ export async function POST(request: Request) {
                 return NextResponse.json({ error: 'Payment link can only be sent for recent orders' }, { status: 400 });
             }
 
+            // Phase 1: customer pay instructions + admin new-order alert
             await sendPaymentLink(order);
+            await sendAdminNewOrderAlert(order);
             return NextResponse.json({ success: true, message: 'MoMo payment instructions sent' });
         }
 

@@ -115,23 +115,10 @@ export default function SignupPage() {
       if (error) throw error;
 
       if (data.user) {
-        // Send Welcome Notification
-        fetch('/api/notifications', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            type: 'welcome',
-            payload: {
-              email: formData.email,
-              firstName: formData.firstName
-            }
-          })
-        }).catch(err => console.error('Welcome notification error:', err));
-        // If Supabase confirms via email, data.session might be null initially
+        // Phase 1: skip welcome email to save Resend cost; order/payment emails matter more
         if (!data.session) {
           setSuccess(true);
         } else {
-          // Auto-login success (if email confirming is off)
           router.push('/account');
           router.refresh();
         }
