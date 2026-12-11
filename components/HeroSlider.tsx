@@ -33,9 +33,10 @@ export default function HeroSlider({ mobileOnly = false, desktopOnly = false }: 
             alt={slide.alt}
             decoding="async"
             fetchPriority={i === 0 ? 'high' : 'low'}
-            className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-500 ease-out ${
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
               i === index ? 'opacity-100' : 'opacity-0'
             }`}
+            style={{ objectPosition: desktopOnly ? 'right center' : 'center center' }}
           />
         );
       })}
