@@ -2,6 +2,11 @@ import { Resend } from 'resend';
 import { supabase } from '@/lib/supabase';
 import { escapeHtml } from '@/lib/sanitize';
 import {
+    SITE_NAME,
+    SITE_TAGLINE,
+    SITE_URL,
+    CONTACT_PHONE_DISPLAY,
+    CONTACT_EMAIL,
     MOMO_NETWORK,
     MOMO_NUMBER_DISPLAY,
     MOMO_ACCOUNT_NAME,
@@ -10,15 +15,16 @@ import {
 } from '@/lib/site-brand';
 
 const resend = new Resend(process.env.RESEND_API_KEY || 'missing_api_key');
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'support@example.com';
-const EMAIL_FROM = process.env.EMAIL_FROM || 'Storefront <support@example.com>';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || CONTACT_EMAIL;
+const EMAIL_FROM = process.env.EMAIL_FROM || `${SITE_NAME} <noreply@sesa.store>`;
 const BRAND = {
-    name: process.env.NEXT_PUBLIC_SITE_NAME || 'YOUR_APP_TITLE',
+    name: process.env.NEXT_PUBLIC_SITE_NAME || SITE_NAME,
     color: '#8F3048',
     colorLight: '#F3E6EA',
     colorDark: '#6E2538',
-    url: (process.env.NEXT_PUBLIC_APP_URL || 'https://yourdomain.com').replace(/\/+$/, ''),
-    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || 'YOUR_PHONE_NUMBER',
+    url: (process.env.NEXT_PUBLIC_APP_URL || SITE_URL).replace(/\/+$/, ''),
+    phone: process.env.NEXT_PUBLIC_CONTACT_PHONE || CONTACT_PHONE_DISPLAY,
+    tagline: SITE_TAGLINE,
 };
 
 // Reusable branded email layout
@@ -37,7 +43,7 @@ ${preheader ? `<span style="display:none;max-height:0;overflow:hidden;">${prehea
 <!-- Header -->
 <tr><td style="background:linear-gradient(135deg,${BRAND.color},${BRAND.colorDark});padding:32px 40px;text-align:center;">
 <h1 style="margin:0;color:#ffffff;font-size:22px;font-weight:700;letter-spacing:0.5px;">${BRAND.name}</h1>
-<p style="margin:6px 0 0;color:rgba(255,255,255,0.8);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;">YOUR_TAGLINE</p>
+<p style="margin:6px 0 0;color:rgba(255,255,255,0.8);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;">${BRAND.tagline}</p>
 </td></tr>
 
 <!-- Body -->
