@@ -61,13 +61,27 @@ function PayOrderPageContent() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ orderId, key: payKey }),
       });
-      const data = await res.json();
+      const data = await res.json().catch(() => ({}));
 
       if (!res.ok || !data?.id) {
-        setError(
-          data?.error ||
-            'We could not find this order. Please check your link.'
-        );
+        if (res.status === 403) {
+          setError(
+            data?.error ||
+              'This payment link is invalid. Use the full link from your email or order confirmation.'
+          );
+        } else if (res.status === 429) {
+          setError('Too many attempts. Please wait a moment and try again.');
+        } else if (res.status >= 500) {
+          setError(
+            data?.error ||
+              'We could not load this payment page right now. Please refresh or message us on WhatsApp.'
+          );
+        } else {
+          setError(
+            data?.error ||
+              'We could not find this order. Please check your link.'
+          );
+        }
         setLoading(false);
         return;
       }

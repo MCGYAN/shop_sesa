@@ -42,10 +42,22 @@ function OrderTrackingContent() {
       const data = await res.json();
 
       if (!res.ok || !data?.id) {
-        setError(
-          data?.error ||
-            'Order not found. Please check your order number and email, then try again.'
-        );
+        if (res.status === 403) {
+          setError(
+            data?.error ||
+              'The email address does not match this order. Please use the email you placed the order with.'
+          );
+        } else if (res.status >= 500) {
+          setError(
+            data?.error ||
+              'We could not look up this order right now. Please try again in a moment.'
+          );
+        } else {
+          setError(
+            data?.error ||
+              'Order not found. Please check your order number and email, then try again.'
+          );
+        }
         setIsTracking(false);
         return;
       }
