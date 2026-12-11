@@ -40,6 +40,7 @@ export default function CartPage() {
   };
 
   const discountTotal = promoQuote?.discountTotal || 0;
+  const savings = discountTotal;
   const freeShippingFromCoupon = Boolean(promoQuote?.coupon?.freeShipping);
   const shipping = freeShippingFromCoupon || subtotal >= 200 ? 0 : 15;
   const total = Math.max(0, subtotal - discountTotal + shipping);
