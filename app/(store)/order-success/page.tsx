@@ -3,16 +3,16 @@
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { Suspense, useState, useEffect } from 'react';
-import { supabase } from '@/lib/supabase';
 
 function OrderSuccessContent() {
   const searchParams = useSearchParams();
   const orderNumber = searchParams.get('order');
-  const paymentSuccess = searchParams.get('payment_success');
   const [order, setOrder] = useState<any>(null);
   const [loading, setLoading] = useState(true);
   const [showConfetti, setShowConfetti] = useState(true);
-  const [verifying, setVerifying] = useState(false);
+
+  const payKey = searchParams.get('key') || '';
+  const emailParam = searchParams.get('email') || '';
 
   useEffect(() => {
     async function fetchOrder() {
@@ -21,23 +21,25 @@ function OrderSuccessContent() {
         return;
       }
 
+      if (!payKey && !emailParam) {
+        setLoading(false);
+        return;
+      }
+
       try {
-        const { data: orderData, error } = await supabase
-          .from('orders')
-          .select(`
-                    *,
-                    order_items (*)
-                `)
-          .eq('order_number', orderNumber)
-          .single();
-
-        if (error) throw error;
+        const res = await fetch('/api/orders/lookup', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            orderNumber,
+            key: payKey || undefined,
+            email: emailParam || undefined,
+            includeItems: true,
+          }),
+        });
+        const orderData = await res.json();
+        if (!res.ok) throw new Error(orderData.error || 'Order not found');
         setOrder(orderData);
-
-        // If redirected from payment and order is still pending, try to verify
-        if (paymentSuccess === 'true' && orderData && orderData.payment_status !== 'paid') {
-          verifyPayment(orderNumber, orderData);
-        }
       } catch (err) {
         console.error('Error fetching order:', err);
       } finally {
@@ -45,55 +47,7 @@ function OrderSuccessContent() {
       }
     }
     fetchOrder();
-  }, [orderNumber, paymentSuccess]);
-
-  // Payment verification - called when user is redirected from Moolre with payment_success=true
-  const verifyPayment = async (orderNum: string, initialOrder: any) => {
-    setVerifying(true);
-    
-    // Wait 3 seconds to give the callback a chance to process first
-    await new Promise(resolve => setTimeout(resolve, 3000));
-    
-    // Re-fetch order to check if callback already updated it
-    const { data: refreshed } = await supabase
-      .from('orders')
-      .select('*, order_items (*)')
-      .eq('order_number', orderNum)
-      .single();
-    
-    if (refreshed?.payment_status === 'paid') {
-      setOrder(refreshed);
-      setVerifying(false);
-      return;
-    }
-
-    // Callback hasn't fired - verify via our endpoint
-    // Verify payment via Moolre API, we no longer trust the redirect alone
-    try {
-      const res = await fetch('/api/payment/moolre/verify', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ orderNumber: orderNum })
-      });
-      
-      const result = await res.json();
-      console.log('Payment verification result:', result);
-      
-      if (result.success && result.payment_status === 'paid') {
-        // Re-fetch full order data
-        const { data: updated } = await supabase
-          .from('orders')
-          .select('*, order_items (*)')
-          .eq('order_number', orderNum)
-          .single();
-        if (updated) setOrder(updated);
-      }
-    } catch (err) {
-      console.error('Payment verification failed:', err);
-    } finally {
-      setVerifying(false);
-    }
-  };
+  }, [orderNumber, payKey, emailParam]);
 
   if (loading) {
     return (
@@ -106,17 +60,25 @@ function OrderSuccessContent() {
     );
   }
 
-  // Use a fallback or nice error if order not found
   if (!order) {
     return (
-      <main className="min-h-screen flex items-center justify-center bg-gray-50">
-        <div className="text-center">
-          <i className="ri-error-warning-line text-4xl text-red-500 mb-4 block"></i>
-          <h1 className="text-2xl font-bold text-gray-900 mb-2">Order Not Found</h1>
-          <p className="text-gray-600 mb-6">We couldn't locate the order details.</p>
-          <Link href="/shop" className="text-brand-burgundy font-semibold hover:underline">
-            Return to Shop
-          </Link>
+      <main className="min-h-screen flex items-center justify-center bg-brand-cream px-5">
+        <div className="text-center max-w-md">
+          <i className="ri-error-warning-line text-4xl text-brand-burgundy mb-4 block"></i>
+          <h1 className="font-serif text-2xl italic text-brand-burgundy mb-2">Order details unavailable</h1>
+          <p className="text-brand-plum/65 mb-6 text-sm leading-relaxed">
+            {!payKey && !emailParam
+              ? 'Open this page from your payment confirmation link, or track your order with the email you used at checkout.'
+              : 'We could not locate this order with the details provided.'}
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link href="/order-tracking" className="text-brand-burgundy font-medium hover:underline text-sm">
+              Track order
+            </Link>
+            <Link href="/shop" className="text-brand-burgundy font-medium hover:underline text-sm">
+              Return to shop
+            </Link>
+          </div>
         </div>
       </main>
     );

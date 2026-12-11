@@ -82,27 +82,22 @@ export default function FAQsPage() {
     {
       category: 'payment',
       question: 'What payment methods do you accept?',
-      answer: 'We accept MOMO (Mobile Money), Instant Bank Transfer, Cash (in store only), and Visa Card payment. Please note we do not accept payment on delivery.'
+      answer: 'Online orders are paid by manual MTN Mobile Money. After checkout you get a payment link with our MoMo number, account name, amount, and order reference. We do not accept payment on delivery for website orders. Customers outside Ghana may use supported remittance services that can send to our MoMo number.'
     },
     {
       category: 'payment',
-      question: 'Is it safe to use my credit card on your site?',
-      answer: 'Absolutely. We use industry-standard SSL encryption and partner with Moolre for secure payment processing. We never store your full card details on our servers. All transactions are PCI-DSS compliant.'
+      question: 'Do you take card payments on the website?',
+      answer: 'No. We do not collect card numbers on this site. You pay from your own MoMo app (or a remittance service that pays into MoMo), then our team verifies the transfer before we dispatch.'
     },
     {
       category: 'payment',
-      question: 'Can I pay in instalments?',
-      answer: 'Yes! We offer payment plans through our partners for purchases over GHS 500. Select "Pay in Instalments" at checkout to see available options. Approval is instant and no interest is charged.'
-    },
-    {
-      category: 'payment',
-      question: 'When will my payment be charged?',
-      answer: 'For card and mobile money payments, you\'re charged immediately. We do not accept payment on delivery, payment must be completed before dispatch. If an item is out of stock, we\'ll refund you within 24 hours.'
+      question: 'When is my order confirmed as paid?',
+      answer: 'After you transfer the exact amount with your order number as the reference, tap “I’ve paid” on the payment page if you want to notify us. Our team then checks the MoMo statement and confirms the order. Payment must be verified before dispatch.'
     },
     {
       category: 'payment',
       question: 'How do refunds work?',
-      answer: 'Refunds are processed to your original payment method within 5-7 business days after we receive and inspect your return. For mobile money refunds, ensure you provide correct details. You\'ll receive confirmation via email.'
+      answer: 'Approved refunds for MoMo orders are sent manually back to the Mobile Money number used for payment (or another number you confirm with us). We will confirm by email or WhatsApp when the refund is sent.'
     },
     {
       category: 'account',
@@ -126,8 +121,8 @@ export default function FAQsPage() {
     },
     {
       category: 'account',
-      question: 'What are loyalty points and how do they work?',
-      answer: 'Earn 1 point for every GHS 10 spent. 100 points = GHS 10 discount on your next purchase. Points are automatically added to your account after each order. Check your points balance in your account dashboard.'
+      question: 'How do I export or delete my account data?',
+      answer: 'Sign in, open Account → Privacy & data, then export a JSON copy of your information or request deletion. Deleting your account removes your login and personal account records. Order history needed for accounting may be kept without your login. You can also email hello@sesa.store.'
     }
   ];
 

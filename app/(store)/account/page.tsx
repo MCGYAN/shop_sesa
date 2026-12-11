@@ -123,6 +123,7 @@ function AccountContent() {
     { id: 'profile', icon: 'ri-user-line', label: 'Profile' },
     { id: 'orders', icon: 'ri-shopping-bag-line', label: 'Orders' },
     { id: 'addresses', icon: 'ri-map-pin-line', label: 'Addresses' },
+    { id: 'privacy', icon: 'ri-shield-keyhole-line', label: 'Privacy', href: '/account/privacy' },
   ];
 
   if (loading) {
@@ -159,6 +160,10 @@ function AccountContent() {
                 <button
                   key={tab.id}
                   onClick={() => {
+                    if ('href' in tab && tab.href) {
+                      router.push(tab.href);
+                      return;
+                    }
                     setActiveTab(tab.id);
                     router.replace(`/account?tab=${tab.id}`);
                   }}
@@ -179,6 +184,10 @@ function AccountContent() {
                 <button
                   key={tab.id}
                   onClick={() => {
+                    if ('href' in tab && tab.href) {
+                      router.push(tab.href);
+                      return;
+                    }
                     setActiveTab(tab.id);
                     router.replace(`/account?tab=${tab.id}`);
                   }}

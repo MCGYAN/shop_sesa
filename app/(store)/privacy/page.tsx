@@ -10,7 +10,7 @@ export default function PrivacyPage() {
         subtitle="Your privacy matters to us. Learn how we collect, use, and protect your personal information."
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-8 text-center">
-        <p className="text-sm text-brand-plum/50">Last updated: February 2026</p>
+        <p className="text-sm text-brand-plum/50">Last updated: December 2026</p>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -20,43 +20,51 @@ export default function PrivacyPage() {
 
             <h3 className="text-xl font-medium text-brand-plum mb-4 mt-8">1.1 Information You Provide</h3>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
-              When you create an account, place an order, or contact us, we collect:
+              Depending on how you use {SITE_NAME}, we may collect:
             </p>
             <ul className="space-y-2 text-brand-plum/70 mb-6">
               <li className="flex items-start gap-2">
                 <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
-                <span><strong className="text-brand-plum">Personal Details:</strong> Name, email address, phone number, date of birth</span>
+                <span><strong className="text-brand-plum">Account details:</strong> Name, email, phone number, and password (stored securely by our authentication provider)</span>
               </li>
               <li className="flex items-start gap-2">
                 <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
-                <span><strong className="text-brand-plum">Delivery Information:</strong> Shipping and billing addresses</span>
+                <span><strong className="text-brand-plum">Order & delivery:</strong> Shipping address, city, region, country, phone, and order notes needed to fulfil purchases</span>
               </li>
               <li className="flex items-start gap-2">
                 <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
-                <span><strong className="text-brand-plum">Payment Details:</strong> Payment method information (securely processed by third-party providers)</span>
+                <span><strong className="text-brand-plum">Manual Mobile Money checkout:</strong> Order reference, amount due, and optional payer name you submit after transferring. We do not collect or store card numbers on this website</span>
               </li>
               <li className="flex items-start gap-2">
                 <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
-                <span><strong className="text-brand-plum">Communications:</strong> Messages, reviews, and feedback you submit</span>
+                <span><strong className="text-brand-plum">Waitlist & contact:</strong> Name, email, phone, and message content when you join a product waitlist or contact us</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
+                <span><strong className="text-brand-plum">Promotions:</strong> Discount or deal codes you enter at checkout, linked to your order</span>
+              </li>
+              <li className="flex items-start gap-2">
+                <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
+                <span><strong className="text-brand-plum">Reviews & communications:</strong> Ratings, review text, and support messages you submit</span>
               </li>
             </ul>
 
             <h3 className="text-xl font-medium text-brand-plum mb-4 mt-8">1.2 Information Collected Automatically</h3>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
-              When you visit our website, we automatically collect:
+              When you visit our website, we may automatically collect:
             </p>
             <ul className="space-y-2 text-brand-plum/70 mb-6">
               <li className="flex items-start gap-2">
                 <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
-                <span><strong className="text-brand-plum">Device Information:</strong> IP address, browser type, operating system, device identifiers</span>
+                <span><strong className="text-brand-plum">Technical data:</strong> IP address, browser type, and basic device information needed for security and site operation</span>
               </li>
               <li className="flex items-start gap-2">
                 <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
-                <span><strong className="text-brand-plum">Usage Data:</strong> Pages viewed, products browsed, search queries, time spent on site</span>
+                <span><strong className="text-brand-plum">Usage data:</strong> Pages viewed and product interactions, including analytics if Google Analytics is enabled for the store</span>
               </li>
               <li className="flex items-start gap-2">
                 <i className="ri-checkbox-circle-line text-brand-gold mt-1"></i>
-                <span><strong className="text-brand-plum">Cookies:</strong> Small data files stored on your device to improve your experience</span>
+                <span><strong className="text-brand-plum">Cookies & local storage:</strong> Session/login cookies and browser storage for cart, wishlist, and preferences</span>
               </li>
             </ul>
           </section>
@@ -130,7 +138,7 @@ export default function PrivacyPage() {
               <div className="border-l-2 border-brand-gold pl-6">
                 <h3 className="font-medium text-brand-plum mb-2">Service Providers</h3>
                 <p className="text-brand-plum/70 text-sm leading-relaxed">
-                  Trusted third parties who help us operate our business (payment processors, delivery partners, email service providers, analytics tools). They are contractually bound to protect your data.
+                  Trusted providers who help us run the store, including hosting and database (for example Supabase), email delivery (for example Resend), optional SMS delivery, delivery partners, and analytics (for example Google Analytics when enabled). Manual Mobile Money transfers are completed in your own MoMo app; we verify payment against our business MoMo account and do not process cards on this site.
                 </p>
               </div>
 
@@ -190,7 +198,7 @@ export default function PrivacyPage() {
                 </div>
                 <h3 className="font-medium text-brand-plum mb-2">Payment Security</h3>
                 <p className="text-brand-plum/70 text-sm leading-relaxed">
-                  We never store your full payment card details. All payments are processed by PCI-DSS compliant providers.
+                  Online checkout uses manual Mobile Money. We show our MoMo details and order reference; you pay in your MoMo app. We do not collect card numbers on this website.
                 </p>
               </div>
 
@@ -280,8 +288,15 @@ export default function PrivacyPage() {
               </div>
             </div>
 
+            <p className="text-brand-plum/70 leading-relaxed mb-4">
+              If you have an account, you can export your data or request deletion from{' '}
+              <a href="/account/privacy" className="text-brand-burgundy font-medium hover:underline">
+                Account → Privacy &amp; data
+              </a>
+              . You can also email <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-burgundy font-medium hover:underline">{CONTACT_EMAIL}</a>. We aim to respond within 30 days.
+            </p>
             <p className="text-brand-plum/70 leading-relaxed">
-              To exercise any of these rights, please contact us at <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-burgundy font-medium hover:underline">{CONTACT_EMAIL}</a> or through your account settings. We will respond within 30 days.
+              Account deletion removes your login and personal account records. Order history needed for accounting, tax, or disputes may be retained without your login access.
             </p>
           </section>
 
@@ -307,16 +322,9 @@ export default function PrivacyPage() {
               </div>
 
               <div className="bg-white/50 border border-brand-burgundy/15 p-6 rounded-sm">
-                <h3 className="font-medium text-brand-plum mb-2">Marketing Cookies</h3>
+                <h3 className="font-medium text-brand-plum mb-2">Preference & local storage</h3>
                 <p className="text-brand-plum/70 text-sm leading-relaxed">
-                  Used to show you relevant advertisements based on your interests. You can opt out of these through your browser settings.
-                </p>
-              </div>
-
-              <div className="bg-white/50 border border-brand-burgundy/15 p-6 rounded-sm">
-                <h3 className="font-medium text-brand-plum mb-2">Preference Cookies</h3>
-                <p className="text-brand-plum/70 text-sm leading-relaxed">
-                  Remember your preferences and settings (e.g., language, region) to provide a personalised experience.
+                  Remember cart contents, wishlist, and basic preferences on your device. These stay in your browser unless you clear site data.
                 </p>
               </div>
             </div>

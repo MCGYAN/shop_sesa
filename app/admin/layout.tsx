@@ -65,8 +65,14 @@ export default function AdminLayout({
         return;
       }
 
-      const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
-      document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax${secureAttr}`;
+      await fetch('/api/auth/session', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          access_token: session.access_token,
+          refresh_token: session.refresh_token,
+        }),
+      });
 
       const { data: profile, error: profileError } = await supabase
         .from('profiles')
@@ -84,7 +90,7 @@ export default function AdminLayout({
         : [];
 
       if (!canAccessAdmin(profile.role, perms)) {
-        document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax';
+        await fetch('/api/auth/session', { method: 'DELETE' }).catch(() => null);
         await supabase.auth.signOut();
         router.push('/admin/login?error=unauthorized');
         return;
@@ -111,13 +117,18 @@ export default function AdminLayout({
     checkAuth();
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
       if (event === 'TOKEN_REFRESHED' && session) {
-        document.cookie = `sb-access-token=${session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax${secureAttr}`;
+        fetch('/api/auth/session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            access_token: session.access_token,
+            refresh_token: session.refresh_token,
+          }),
+        }).catch(() => null);
       }
       if (event === 'SIGNED_OUT') {
-        document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax';
-        document.cookie = 'sb-refresh-token=; path=/; max-age=0; SameSite=Lax';
+        fetch('/api/auth/session', { method: 'DELETE' }).catch(() => null);
       }
     });
 
@@ -157,8 +168,7 @@ export default function AdminLayout({
   }, []);
 
   const handleLogout = async () => {
-    document.cookie = 'sb-access-token=; path=/; max-age=0; SameSite=Lax';
-    document.cookie = 'sb-refresh-token=; path=/; max-age=0; SameSite=Lax';
+    await fetch('/api/auth/session', { method: 'DELETE' }).catch(() => null);
     await supabase.auth.signOut();
     router.push('/admin/login');
   };

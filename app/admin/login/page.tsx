@@ -55,9 +55,14 @@ export default function AdminLoginPage() {
           throw new Error('This account does not have admin access.');
         }
 
-        const secureAttr = window.location.protocol === 'https:' ? '; Secure' : '';
-        document.cookie = `sb-access-token=${data.session.access_token}; path=/; max-age=${60 * 60 * 24 * 7}; SameSite=Lax${secureAttr}`;
-        document.cookie = `sb-refresh-token=${data.session.refresh_token}; path=/; max-age=${60 * 60 * 24 * 30}; SameSite=Lax${secureAttr}`;
+        await fetch('/api/auth/session', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            access_token: data.session.access_token,
+            refresh_token: data.session.refresh_token,
+          }),
+        });
 
         router.push('/admin');
         router.refresh();

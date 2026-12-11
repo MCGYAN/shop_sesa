@@ -13,7 +13,6 @@ import {
 import { useState, useEffect, useCallback, Suspense } from 'react';
 import { useParams, useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
-import { supabase } from '@/lib/supabase';
 import { usePageTitle } from '@/hooks/usePageTitle';
 
 function formatCountdown(ms: number): string {
@@ -51,30 +50,26 @@ function PayOrderPageContent() {
 
   const fetchOrder = useCallback(async () => {
     try {
-      const { data, error: fetchError } = await supabase
-        .from('orders')
-        .select('*')
-        .or(`id.eq.${orderId},order_number.eq.${orderId}`)
-        .single();
-
-      if (fetchError || !data) {
-        setError('We could not find this order. Please check your link.');
+      if (!payKey) {
+        setError('This payment link is missing its security key. Use the link from your email or order confirmation.');
         setLoading(false);
         return;
       }
 
-      const existingToken = data.metadata?.pay_token;
-      if (existingToken) {
-        if (!payKey) {
-          setError('This payment link is missing its security key. Use the link from your email or order confirmation.');
-          setLoading(false);
-          return;
-        }
-        if (payKey !== existingToken) {
-          setError('This payment link is invalid or has expired. Contact us on WhatsApp if you need help.');
-          setLoading(false);
-          return;
-        }
+      const res = await fetch('/api/orders/lookup', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ orderId, key: payKey }),
+      });
+      const data = await res.json();
+
+      if (!res.ok || !data?.id) {
+        setError(
+          data?.error ||
+            'We could not find this order. Please check your link.'
+        );
+        setLoading(false);
+        return;
       }
 
       setOrder(data);
@@ -105,7 +100,9 @@ function PayOrderPageContent() {
       }
 
       if (data.payment_status === 'paid') {
-        router.push(`/order-success?order=${data.order_number}`);
+        router.push(
+          `/order-success?order=${encodeURIComponent(data.order_number)}&key=${encodeURIComponent(payKey)}`
+        );
         return;
       }
 

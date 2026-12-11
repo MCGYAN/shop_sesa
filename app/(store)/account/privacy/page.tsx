@@ -1,286 +1,240 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { supabase } from '@/lib/supabase';
+import { CONTACT_EMAIL } from '@/lib/site-brand';
 
 export default function PrivacySettingsPage() {
+  const router = useRouter();
+  const [ready, setReady] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
   const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [message, setMessage] = useState<{ type: 'success' | 'error'; text: string } | null>(null);
+
+  useEffect(() => {
+    async function ensureSession() {
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
+      if (!session) {
+        router.push('/auth/login?redirect=/account/privacy');
+        return;
+      }
+      setReady(true);
+    }
+    ensureSession();
+  }, [router]);
+
+  async function getAccessToken() {
+    const {
+      data: { session },
+    } = await supabase.auth.getSession();
+    return session?.access_token || null;
+  }
 
   const handleExportData = async () => {
     setExporting(true);
-    
-    setTimeout(() => {
-      const userData = {
-        personalInfo: {
-          name: 'John Doe',
-          email: 'john@example.com',
-          phone: '+1234567890',
-          createdAt: '2024-01-15'
-        },
-        orders: [
-          { id: 'ORD-2024-001', date: '2024-03-15', total: 129.99 },
-          { id: 'ORD-2024-002', date: '2024-03-20', total: 89.99 }
-        ],
-        addresses: [
-          { type: 'Home', street: '123 Main St', city: 'New York', zip: '10001' }
-        ],
-        preferences: {
-          newsletter: true,
-          smsNotifications: false,
-          marketing: true
-        }
-      };
+    setMessage(null);
+    try {
+      const token = await getAccessToken();
+      if (!token) {
+        router.push('/auth/login?redirect=/account/privacy');
+        return;
+      }
 
-      const dataStr = JSON.stringify(userData, null, 2);
-      const dataBlob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(dataBlob);
+      const res = await fetch('/api/account/export', {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Export failed');
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
       const link = document.createElement('a');
       link.href = url;
-      link.download = `my-data-export-${Date.now()}.json`;
+      link.download = `sesa-data-export-${Date.now()}.json`;
       link.click();
-      
+      URL.revokeObjectURL(url);
+      setMessage({ type: 'success', text: 'Your data export has downloaded.' });
+    } catch (err: any) {
+      setMessage({ type: 'error', text: err.message || 'Could not export your data.' });
+    } finally {
       setExporting(false);
-      alert('Your data has been downloaded successfully!');
-    }, 2000);
+    }
   };
 
   const handleDeleteAccount = async () => {
     if (deleteConfirmText !== 'DELETE') {
-      alert('Please type DELETE to confirm');
+      setMessage({ type: 'error', text: 'Type DELETE to confirm.' });
       return;
     }
 
     setDeleting(true);
-    
-    setTimeout(() => {
-      alert('Account deletion request submitted. You will receive a confirmation email within 24 hours.');
-      setShowDeleteConfirm(false);
-      setDeleteConfirmText('');
+    setMessage(null);
+    try {
+      const token = await getAccessToken();
+      if (!token) {
+        router.push('/auth/login?redirect=/account/privacy');
+        return;
+      }
+
+      const res = await fetch('/api/account/delete', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${token}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ confirm: 'DELETE' }),
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error || 'Deletion failed');
+
+      await supabase.auth.signOut();
+      await fetch('/api/auth/session', { method: 'DELETE' }).catch(() => null);
+      router.push('/?account=deleted');
+      router.refresh();
+    } catch (err: any) {
+      setMessage({ type: 'error', text: err.message || 'Could not delete your account.' });
       setDeleting(false);
-    }, 2000);
+    }
   };
 
+  if (!ready) {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-brand-cream">
+        <i className="ri-loader-4-line animate-spin text-4xl text-brand-burgundy" />
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-gray-50">
-      <div className="bg-white border-b sticky top-0 z-10">
-        <div className="max-w-4xl mx-auto px-4 py-4">
+    <div className="min-h-screen bg-brand-cream">
+      <div className="border-b border-brand-burgundy/10 bg-brand-cream/95 sticky top-0 z-10 backdrop-blur-sm">
+        <div className="max-w-4xl mx-auto px-5 py-4">
           <div className="flex items-center gap-3">
-            <Link href="/account" className="w-9 h-9 flex items-center justify-center hover:bg-gray-100 rounded-lg transition-colors">
-              <i className="ri-arrow-left-line text-xl"></i>
+            <Link
+              href="/account"
+              className="w-9 h-9 flex items-center justify-center hover:bg-brand-latte/50 transition-colors"
+            >
+              <i className="ri-arrow-left-line text-xl text-brand-burgundy" />
             </Link>
             <div>
-              <h1 className="text-xl font-bold">Privacy & Data</h1>
-              <p className="text-sm text-gray-600">Manage your personal information</p>
+              <h1 className="font-serif text-xl italic text-brand-burgundy">Privacy & data</h1>
+              <p className="text-sm text-brand-plum/55 font-light">Export or delete your account information</p>
             </div>
           </div>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto p-4 space-y-6">
-        <div className="bg-brand-latte/40 border border-brand-burgundy/20 rounded-xl p-4">
+      <div className="max-w-4xl mx-auto p-5 sm:p-8 space-y-6">
+        {message && (
+          <div
+            className={`px-4 py-3 text-sm border ${
+              message.type === 'success'
+                ? 'border-brand-burgundy/20 bg-brand-latte/40 text-brand-plum'
+                : 'border-brand-burgundy/30 bg-brand-rose/10 text-brand-burgundy'
+            }`}
+          >
+            {message.text}
+          </div>
+        )}
+
+        <div className="bg-brand-latte/40 border border-brand-burgundy/15 p-4">
           <div className="flex gap-3">
-            <i className="ri-shield-check-line text-xl text-brand-burgundy flex-shrink-0 mt-0.5"></i>
+            <i className="ri-shield-check-line text-xl text-brand-burgundy flex-shrink-0 mt-0.5" />
             <div>
-              <h3 className="font-semibold text-brand-plum mb-1">Your Privacy Matters</h3>
-              <p className="text-sm text-brand-plum">
-                We are committed to protecting your personal information in compliance with GDPR, CCPA, and other privacy regulations.
+              <h3 className="font-medium text-brand-plum mb-1">Your privacy matters</h3>
+              <p className="text-sm text-brand-plum/70 leading-relaxed">
+                You can download a copy of the personal data we hold for your account, or request
+                deletion. Order records needed for accounting may be kept without your login. Read the{' '}
+                <Link href="/privacy" className="text-brand-burgundy underline">
+                  Privacy Policy
+                </Link>{' '}
+                for full detail.
               </p>
             </div>
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border p-6 space-y-6">
+        <div className="bg-white/60 border border-brand-burgundy/10 p-6 space-y-6">
           <div>
-            <h2 className="text-lg font-bold mb-4">Data Export</h2>
-            <div className="bg-gray-50 rounded-lg p-4 mb-4">
-              <h3 className="font-semibold mb-2 flex items-center gap-2">
-                <i className="ri-download-cloud-line text-lg"></i>
-                Download Your Data
-              </h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Get a complete copy of all your personal information, orders, and preferences in JSON format.
-              </p>
+            <h2 className="font-serif text-2xl italic text-brand-burgundy mb-4 font-light">Data export</h2>
+            <p className="text-sm text-brand-plum/65 mb-4 leading-relaxed">
+              Download your profile, addresses, orders, waitlist signups, and reviews as a JSON file.
+            </p>
+            <button
+              onClick={handleExportData}
+              disabled={exporting}
+              className="px-5 py-2.5 bg-brand-burgundy text-brand-cream text-[11px] uppercase tracking-[0.18em] hover:bg-[#6E2538] transition-colors disabled:opacity-50"
+            >
+              {exporting ? 'Preparing export…' : 'Export my data'}
+            </button>
+          </div>
+
+          <div className="border-t border-brand-burgundy/10 pt-6">
+            <h2 className="font-serif text-2xl italic text-brand-burgundy mb-4 font-light">Delete account</h2>
+            <p className="text-sm text-brand-plum/65 mb-4 leading-relaxed">
+              This removes your sign-in, profile, saved addresses, wishlist, cart, reviews, and waitlist
+              entries. Completed order records may remain for tax and dispute handling.
+            </p>
+
+            {!showDeleteConfirm ? (
               <button
-                onClick={handleExportData}
-                disabled={exporting}
-                className="px-4 py-2 bg-black text-white rounded-lg hover:bg-gray-800 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed font-medium whitespace-nowrap"
+                onClick={() => setShowDeleteConfirm(true)}
+                className="px-5 py-2.5 border border-brand-burgundy/40 text-brand-burgundy text-[11px] uppercase tracking-[0.18em] hover:bg-brand-rose/10 transition-colors"
               >
-                {exporting ? (
-                  <>
-                    <i className="ri-loader-4-line animate-spin mr-2"></i>
-                    Preparing Export...
-                  </>
-                ) : (
-                  <>
-                    <i className="ri-download-line mr-2"></i>
-                    Export My Data
-                  </>
-                )}
+                Request account deletion
               </button>
-            </div>
-
-            <div className="bg-gray-50 rounded-lg p-4">
-              <h3 className="font-semibold mb-2">What's Included?</h3>
-              <ul className="space-y-2 text-sm text-gray-600">
-                <li className="flex items-start gap-2">
-                  <i className="ri-check-line text-green-600 mt-0.5 flex-shrink-0"></i>
-                  <span>Personal information (name, email, phone)</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <i className="ri-check-line text-green-600 mt-0.5 flex-shrink-0"></i>
-                  <span>Order history and transaction details</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <i className="ri-check-line text-green-600 mt-0.5 flex-shrink-0"></i>
-                  <span>Saved addresses and payment methods</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <i className="ri-check-line text-green-600 mt-0.5 flex-shrink-0"></i>
-                  <span>Marketing preferences and subscriptions</span>
-                </li>
-                <li className="flex items-start gap-2">
-                  <i className="ri-check-line text-green-600 mt-0.5 flex-shrink-0"></i>
-                  <span>Wishlist and browsing history</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          <div className="border-t pt-6">
-            <h2 className="text-lg font-bold mb-4 text-red-600">Danger Zone</h2>
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <h3 className="font-semibold text-red-900 mb-2 flex items-center gap-2">
-                <i className="ri-delete-bin-line text-lg"></i>
-                Delete Account
-              </h3>
-              <p className="text-sm text-red-800 mb-4">
-                Permanently delete your account and all associated data. This action cannot be undone.
-              </p>
-              
-              {!showDeleteConfirm ? (
-                <button
-                  onClick={() => setShowDeleteConfirm(true)}
-                  className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium whitespace-nowrap"
-                >
-                  Request Account Deletion
-                </button>
-              ) : (
-                <div className="space-y-4">
-                  <div className="bg-white rounded-lg p-4 border border-red-300">
-                    <h4 className="font-semibold text-red-900 mb-2">⚠️ Before You Continue:</h4>
-                    <ul className="space-y-2 text-sm text-gray-700 mb-4">
-                      <li className="flex items-start gap-2">
-                        <i className="ri-alert-line text-red-600 mt-0.5 flex-shrink-0"></i>
-                        <span>All your orders and purchase history will be deleted</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <i className="ri-alert-line text-red-600 mt-0.5 flex-shrink-0"></i>
-                        <span>Your loyalty points and rewards will be forfeited</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <i className="ri-alert-line text-red-600 mt-0.5 flex-shrink-0"></i>
-                        <span>Active subscriptions will be cancelled</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <i className="ri-alert-line text-red-600 mt-0.5 flex-shrink-0"></i>
-                        <span>This action cannot be reversed</span>
-                      </li>
-                    </ul>
-
-                    <div className="mb-4">
-                      <label className="block text-sm font-medium mb-2 text-gray-900">
-                        Type <span className="font-bold">DELETE</span> to confirm:
-                      </label>
-                      <input
-                        type="text"
-                        value={deleteConfirmText}
-                        onChange={(e) => setDeleteConfirmText(e.target.value)}
-                        placeholder="DELETE"
-                        className="w-full px-3 py-2 border rounded-lg focus:ring-2 focus:ring-red-500 focus:border-transparent"
-                      />
-                    </div>
-
-                    <div className="flex gap-3">
-                      <button
-                        onClick={() => {
-                          setShowDeleteConfirm(false);
-                          setDeleteConfirmText('');
-                        }}
-                        className="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors font-medium whitespace-nowrap"
-                      >
-                        Cancel
-                      </button>
-                      <button
-                        onClick={handleDeleteAccount}
-                        disabled={deleteConfirmText !== 'DELETE' || deleting}
-                        className="flex-1 px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors disabled:bg-gray-400 disabled:cursor-not-allowed font-medium whitespace-nowrap"
-                      >
-                        {deleting ? (
-                          <>
-                            <i className="ri-loader-4-line animate-spin mr-2"></i>
-                            Processing...
-                          </>
-                        ) : (
-                          'Delete My Account'
-                        )}
-                      </button>
-                    </div>
-                  </div>
+            ) : (
+              <div className="border border-brand-burgundy/25 bg-brand-rose/5 p-4 space-y-4">
+                <p className="text-sm text-brand-plum/80">
+                  Type <span className="font-semibold">DELETE</span> to confirm. This cannot be undone.
+                </p>
+                <input
+                  type="text"
+                  value={deleteConfirmText}
+                  onChange={(e) => setDeleteConfirmText(e.target.value)}
+                  placeholder="DELETE"
+                  className="w-full px-3 py-2 border border-brand-burgundy/20 bg-white focus:outline-none focus:border-brand-burgundy"
+                />
+                <div className="flex gap-3">
+                  <button
+                    onClick={() => {
+                      setShowDeleteConfirm(false);
+                      setDeleteConfirmText('');
+                    }}
+                    className="flex-1 px-4 py-2 border border-brand-burgundy/20 text-brand-plum text-sm"
+                  >
+                    Cancel
+                  </button>
+                  <button
+                    onClick={handleDeleteAccount}
+                    disabled={deleteConfirmText !== 'DELETE' || deleting}
+                    className="flex-1 px-4 py-2 bg-brand-burgundy text-brand-cream text-sm disabled:opacity-50"
+                  >
+                    {deleting ? 'Deleting…' : 'Delete my account'}
+                  </button>
                 </div>
-              )}
-            </div>
+              </div>
+            )}
           </div>
         </div>
 
-        <div className="bg-white rounded-xl border p-6">
-          <h2 className="text-lg font-bold mb-4">Your Privacy Rights</h2>
-          <div className="space-y-4 text-sm text-gray-700">
-            <div className="flex gap-3">
-              <i className="ri-eye-line text-lg text-gray-400 flex-shrink-0"></i>
-              <div>
-                <h3 className="font-semibold mb-1">Right to Access</h3>
-                <p className="text-gray-600">You can request and download all your personal data at any time.</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <i className="ri-edit-line text-lg text-gray-400 flex-shrink-0"></i>
-              <div>
-                <h3 className="font-semibold mb-1">Right to Rectification</h3>
-                <p className="text-gray-600">You can update and correct your personal information in account settings.</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <i className="ri-delete-bin-line text-lg text-gray-400 flex-shrink-0"></i>
-              <div>
-                <h3 className="font-semibold mb-1">Right to Erasure</h3>
-                <p className="text-gray-600">You can request complete deletion of your account and all data.</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <i className="ri-file-shield-line text-lg text-gray-400 flex-shrink-0"></i>
-              <div>
-                <h3 className="font-semibold mb-1">Right to Data Portability</h3>
-                <p className="text-gray-600">Export your data in a structured, machine-readable format.</p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div className="bg-gray-100 rounded-xl p-4">
-          <p className="text-sm text-gray-600 text-center">
-            Questions about privacy? Read our{' '}
-            <Link href="/privacy" className="text-black font-medium hover:underline">
-              Privacy Policy
-            </Link>
-            {' '}or{' '}
-            <Link href="/contact" className="text-black font-medium hover:underline">
-              contact support
-            </Link>
-          </p>
-        </div>
+        <p className="text-sm text-brand-plum/55 text-center">
+          Questions? Email{' '}
+          <a href={`mailto:${CONTACT_EMAIL}`} className="text-brand-burgundy underline">
+            {CONTACT_EMAIL}
+          </a>{' '}
+          or{' '}
+          <Link href="/contact" className="text-brand-burgundy underline">
+            contact support
+          </Link>
+          .
+        </p>
       </div>
     </div>
   );

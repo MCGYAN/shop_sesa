@@ -10,7 +10,7 @@ export default function TermsPage() {
         subtitle="Please read these terms carefully before using our website and services."
       />
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 -mt-4 mb-8 text-center">
-        <p className="text-sm text-brand-plum/50">Last updated: February 2026</p>
+        <p className="text-sm text-brand-plum/50">Last updated: December 2026</p>
       </div>
 
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
@@ -100,8 +100,12 @@ export default function TermsPage() {
             </p>
 
             <h3 className="text-xl font-medium text-brand-plum mb-4 mt-8">3.3 Availability</h3>
+            <p className="text-brand-plum/70 leading-relaxed mb-4">
+              Product availability is subject to change without notice. Products may be offered as in stock, pre-order (with an estimated ship window), or waitlist (notify when available). If an ordered item becomes unavailable, we will notify you and offer a refund or replacement option.
+            </p>
+            <h3 className="text-xl font-medium text-brand-plum mb-4 mt-8">3.4 Promotions</h3>
             <p className="text-brand-plum/70 leading-relaxed">
-              Product availability is subject to change without notice. If an ordered item becomes unavailable, we will notify you and offer a refund or replacement option.
+              Discount codes and buy-more deals may have conditions, dates, product limits, or one-time use rules. We may cancel or adjust a promotion if it is misapplied, abused, or entered in error.
             </p>
           </section>
 
@@ -133,35 +137,30 @@ export default function TermsPage() {
 
             <h3 className="text-xl font-medium text-brand-plum mb-4 mt-8">4.2 Payment</h3>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
-              We accept the following payment methods (we do not accept payment on delivery):
+              Online checkout is paid by manual Mobile Money (MoMo). We do not accept payment on delivery for website orders.
             </p>
             <div className="bg-brand-latte/40 border border-brand-burgundy/15 p-6 rounded-sm mb-6">
               <ul className="space-y-2 text-brand-plum/70">
                 <li className="flex items-center gap-2">
                   <i className="ri-smartphone-line text-brand-burgundy"></i>
-                  <span>MOMO (Mobile Money)</span>
+                  <span>MTN Mobile Money — transfer the order total to the MoMo number shown at checkout / on your payment link, using your order number as the reference</span>
                 </li>
                 <li className="flex items-center gap-2">
-                  <i className="ri-bank-line text-brand-burgundy"></i>
-                  <span>Instant Bank Transfer</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <i className="ri-money-cny-circle-line text-brand-burgundy"></i>
-                  <span>Cash (in store only)</span>
-                </li>
-                <li className="flex items-center gap-2">
-                  <i className="ri-bank-card-line text-brand-burgundy"></i>
-                  <span>Visa Card Payment</span>
+                  <i className="ri-global-line text-brand-burgundy"></i>
+                  <span>Customers outside Ghana may send funds to our MoMo number through supported remittance services (for example TapTap Send) where available</span>
                 </li>
               </ul>
             </div>
+            <p className="text-brand-plum/70 leading-relaxed mb-4">
+              After you place an order, you receive a payment link with our MoMo details and a time window to complete payment. Orders stay awaiting payment until we verify the transfer. Payment must be received in full before dispatch. You confirm that you are authorised to make the transfer.
+            </p>
             <p className="text-brand-plum/70 leading-relaxed">
-              Payment must be received in full before order dispatch. By providing payment information, you confirm that you are authorised to use the payment method and that there are sufficient funds available.
+              We do not collect card numbers on this website. Marking “I’ve paid” only notifies our team; it does not automatically confirm payment.
             </p>
 
             <h3 className="text-xl font-medium text-brand-plum mb-4 mt-8">4.3 Order Modifications</h3>
             <p className="text-brand-plum/70 leading-relaxed">
-              You may modify or cancel your order within 1 hour of placement. After this time, orders enter processing and cannot be changed. Contact customer service immediately if you need to make changes.
+              Contact us as soon as possible if you need to change or cancel an unpaid order. Once payment is verified and fulfilment has started, changes may no longer be possible. Reach us by email or WhatsApp with your order number.
             </p>
           </section>
 
@@ -181,15 +180,22 @@ export default function TermsPage() {
           <section className="mb-12">
             <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">6. Returns & Refunds</h2>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
-              We offer a 14-day return policy for most products. See our Returns Policy for complete details on eligibility, process, and conditions.
+              Eligible returns are handled case by case. Contact us with your order number to start a return or exchange request. Hygiene-sensitive or final-sale items may not be returnable.
             </p>
             <p className="text-brand-plum/70 leading-relaxed">
-              Refunds are processed within 5-7 business days of receiving your return. Refunds are issued to the original payment method.
+              Approved refunds for MoMo orders are returned manually to the Mobile Money number used for payment (or another number you confirm with us). Timing depends on verification and network processing; we will confirm by email or WhatsApp when a refund is sent.
             </p>
           </section>
 
           <section className="mb-12">
-            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">7. Intellectual Property</h2>
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">7. Accounts</h2>
+            <p className="text-brand-plum/70 leading-relaxed mb-4">
+              You may shop as a guest or create an account. You are responsible for keeping your login details private. You may export or delete your account data from Account → Privacy &amp; data, subject to records we must keep for accounting or legal reasons.
+            </p>
+          </section>
+
+          <section className="mb-12">
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">8. Intellectual Property</h2>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
               All content on this website, including text, graphics, logos, images, videos, and software, is the property of {SITE_NAME} or its content suppliers and is protected by copyright, trademark, and other intellectual property laws.
             </p>
@@ -202,7 +208,7 @@ export default function TermsPage() {
           </section>
 
           <section className="mb-12">
-            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">8. User Content</h2>
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">9. User Content</h2>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
               You may submit reviews, comments, and other content to our website. By doing so, you grant us a non-exclusive, royalty-free, perpetual, worldwide licence to use, reproduce, modify, and display such content.
             </p>
@@ -233,7 +239,7 @@ export default function TermsPage() {
           </section>
 
           <section className="mb-12">
-            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">9. Limitation of Liability</h2>
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">10. Limitation of Liability</h2>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
               To the fullest extent permitted by law, {SITE_NAME} shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from:
             </p>
@@ -265,14 +271,14 @@ export default function TermsPage() {
           </section>
 
           <section className="mb-12">
-            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">10. Indemnification</h2>
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">11. Indemnification</h2>
             <p className="text-brand-plum/70 leading-relaxed">
               You agree to indemnify and hold harmless {SITE_NAME}, its affiliates, officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including legal fees) arising from your use of the website, violation of these terms, or infringement of any third-party rights.
             </p>
           </section>
 
           <section className="mb-12">
-            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">11. Governing Law & Disputes</h2>
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">12. Governing Law & Disputes</h2>
             <p className="text-brand-plum/70 leading-relaxed mb-4">
               These terms are governed by the laws of Ghana. Any disputes arising from these terms or your use of the website shall be subject to the exclusive jurisdiction of the courts of Ghana.
             </p>
@@ -282,14 +288,14 @@ export default function TermsPage() {
           </section>
 
           <section className="mb-12">
-            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">12. Severability</h2>
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">13. Severability</h2>
             <p className="text-brand-plum/70 leading-relaxed">
               If any provision of these terms is found to be invalid or unenforceable, the remaining provisions shall continue in full force and effect.
             </p>
           </section>
 
           <section className="mb-12">
-            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">13. Contact Information</h2>
+            <h2 className="font-serif italic text-3xl text-brand-burgundy mb-6">14. Contact Information</h2>
             <p className="text-brand-plum/70 leading-relaxed mb-6">
               For questions about these Terms and Conditions, please contact us:
             </p>

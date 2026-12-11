@@ -1,13 +1,22 @@
 import { NextResponse } from 'next/server';
 import { getSupabaseServerClient } from '@/lib/supabase';
+import { supabaseAdmin } from '@/lib/supabase-admin';
+import { verifyAuth } from '@/lib/auth';
+import { checkRateLimit, getClientIdentifier, RATE_LIMITS } from '@/lib/rate-limit';
 
 export async function POST(request: Request) {
   try {
+    const clientId = getClientIdentifier(request);
+    const rate = checkRateLimit(`waitlist-post:${clientId}`, RATE_LIMITS.notification);
+    if (!rate.success) {
+      return NextResponse.json({ error: 'Too many requests. Please try again later.' }, { status: 429 });
+    }
+
     const body = await request.json();
     const productId = String(body.productId || '').trim();
-    const name = String(body.name || '').trim();
-    const email = String(body.email || '').trim().toLowerCase();
-    const phone = String(body.phone || '').trim() || null;
+    const name = String(body.name || '').trim().slice(0, 120);
+    const email = String(body.email || '').trim().toLowerCase().slice(0, 200);
+    const phone = String(body.phone || '').trim().slice(0, 40) || null;
 
     if (!productId || !name || !email) {
       return NextResponse.json({ error: 'Name, email, and product are required.' }, { status: 400 });
@@ -32,7 +41,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Product not found.' }, { status: 404 });
     }
 
-    // Unique index is expression-based (product_id, lower(email)) — no PostgREST upsert target.
     const { data: existing } = await supabase
       .from('waitlist_signups')
       .select('id')
@@ -67,16 +75,17 @@ export async function POST(request: Request) {
   }
 }
 
+/** Admin-only waitlist listing. Storefront join uses POST only. */
 export async function GET(request: Request) {
-  const supabase = getSupabaseServerClient();
-  if (!supabase) {
-    return NextResponse.json({ error: 'Store not configured.' }, { status: 503 });
+  const auth = await verifyAuth(request, { requireAdminAccess: true });
+  if (!auth.authenticated) {
+    return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
   }
 
   const { searchParams } = new URL(request.url);
   const productId = searchParams.get('productId');
 
-  let query = supabase
+  let query = supabaseAdmin
     .from('waitlist_signups')
     .select(
       'id, product_id, name, email, phone, status, notified_at, created_at, products(id, name, slug)'
