@@ -33,9 +33,9 @@ export async function POST(request: Request) {
     }
 
     const select = includeItems
-      ? `id, order_number, status, payment_status, total, subtotal, shipping_cost, discount, currency, email, phone, shipping_address, billing_address, metadata, created_at, payment_provider, user_id,
+      ? `id, order_number, status, payment_status, total, subtotal, shipping_total, discount_total, currency, email, phone, shipping_address, billing_address, metadata, created_at, payment_provider, user_id,
          order_items (id, product_name, variant_name, quantity, unit_price, metadata, products (product_images (url)))`
-      : `id, order_number, status, payment_status, total, subtotal, shipping_cost, discount, currency, email, phone, shipping_address, billing_address, metadata, created_at, payment_provider, user_id`;
+      : `id, order_number, status, payment_status, total, subtotal, shipping_total, discount_total, currency, email, phone, shipping_address, billing_address, metadata, created_at, payment_provider, user_id`;
 
     let query = supabaseAdmin.from('orders').select(select);
     if (orderId && orderNumber) {
@@ -47,7 +47,11 @@ export async function POST(request: Request) {
     }
 
     const { data: order, error } = await query.maybeSingle();
-    if (error || !order || typeof order !== 'object') {
+    if (error) {
+      console.error('[orders/lookup] query error:', error.message);
+      return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
+    }
+    if (!order || typeof order !== 'object') {
       return NextResponse.json({ error: 'Order not found.' }, { status: 404 });
     }
 

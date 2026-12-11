@@ -30,7 +30,7 @@ export async function GET(request: Request) {
           ? supabaseAdmin
               .from('orders')
               .select(
-                'id, order_number, status, payment_status, total, subtotal, shipping_cost, discount, currency, email, phone, shipping_address, billing_address, created_at, order_items(id, product_name, variant_name, quantity, unit_price)'
+                'id, order_number, status, payment_status, total, subtotal, shipping_total, discount_total, currency, email, phone, shipping_address, billing_address, created_at, order_items(id, product_name, variant_name, quantity, unit_price)'
               )
               .or(`user_id.eq.${userId},email.eq.${email}`)
               .order('created_at', { ascending: false })
@@ -38,7 +38,7 @@ export async function GET(request: Request) {
           : supabaseAdmin
               .from('orders')
               .select(
-                'id, order_number, status, payment_status, total, subtotal, shipping_cost, discount, currency, email, phone, shipping_address, billing_address, created_at, order_items(id, product_name, variant_name, quantity, unit_price)'
+                'id, order_number, status, payment_status, total, subtotal, shipping_total, discount_total, currency, email, phone, shipping_address, billing_address, created_at, order_items(id, product_name, variant_name, quantity, unit_price)'
               )
               .eq('user_id', userId)
               .order('created_at', { ascending: false })
