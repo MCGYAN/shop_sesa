@@ -31,6 +31,13 @@ export const CONTACT_PHONE_SECONDARY = '';
 export const CONTACT_PHONE_SECONDARY_DISPLAY = '';
 /** WhatsApp number with country code, no + (Ghana 059… → 23359…) */
 export const WHATSAPP_URL = 'https://wa.me/233597558398';
+
+/** Builder credit — Clarity Labs (soft lead, footer only) */
+export const CLARITY_LABS_NAME = 'Clarity Labs';
+export const CLARITY_LABS_WHATSAPP = '233503893036';
+export const CLARITY_LABS_WHATSAPP_MESSAGE =
+  'Hi Clarity Labs — I saw your work on SESA and I want a website like this.';
+export const CLARITY_LABS_WHATSAPP_URL = `https://wa.me/${CLARITY_LABS_WHATSAPP}?text=${encodeURIComponent(CLARITY_LABS_WHATSAPP_MESSAGE)}`;
 /** Manual MTN MoMo checkout (no payment gateway) */
 export const MOMO_NETWORK = 'MTN';
 export const MOMO_NUMBER = '0597558398';

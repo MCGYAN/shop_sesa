@@ -10,6 +10,8 @@ import {
   LOGO_PATH,
   SHOP_CATEGORIES,
   WHATSAPP_URL,
+  CLARITY_LABS_NAME,
+  CLARITY_LABS_WHATSAPP_URL,
 } from '@/lib/site-brand';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
@@ -204,6 +206,31 @@ export default function Footer() {
           </div>
           <p className="text-[10px] md:text-xs text-brand-plum/45">
             &copy; {new Date().getFullYear()} {siteName}. All rights reserved.
+          </p>
+          <p className="text-[10px] md:text-xs text-brand-plum/50">
+            Built by{' '}
+            <a
+              href={CLARITY_LABS_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-brand-burgundy/80 underline decoration-brand-burgundy/25 underline-offset-2 hover:text-brand-burgundy hover:decoration-brand-burgundy/60 transition-colors"
+              aria-label={`Message ${CLARITY_LABS_NAME} on WhatsApp`}
+            >
+              {CLARITY_LABS_NAME}
+            </a>
+            <span className="text-brand-plum/35" aria-hidden>
+              {' '}
+              ·{' '}
+            </span>
+            <a
+              href={CLARITY_LABS_WHATSAPP_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-brand-burgundy/80 underline decoration-brand-burgundy/25 underline-offset-2 hover:text-brand-burgundy hover:decoration-brand-burgundy/60 transition-colors"
+            >
+              Message us
+              <i className="ri-whatsapp-line text-[11px] md:text-xs opacity-80" aria-hidden />
+            </a>
           </p>
         </div>
       </div>
