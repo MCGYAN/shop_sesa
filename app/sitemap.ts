@@ -1,81 +1,64 @@
 import { MetadataRoute } from 'next';
-import { getSupabaseServerClient } from '@/lib/supabase';
+import { supabaseAdmin } from '@/lib/supabase-admin';
+import { getSiteUrl } from '@/lib/seo';
+
+export const revalidate = 3600; // refresh hourly
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://example.com';
+  const baseUrl = getSiteUrl();
+  const now = new Date();
 
-  // Static pages
   const staticPages: MetadataRoute.Sitemap = [
-    {
-      url: baseUrl,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 1,
-    },
-    {
-      url: `${baseUrl}/shop`,
-      lastModified: new Date(),
-      changeFrequency: 'daily',
-      priority: 0.9,
-    },
-    {
-      url: `${baseUrl}/categories`,
-      lastModified: new Date(),
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: `${baseUrl}/about`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${baseUrl}/contact`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
+    { url: baseUrl, lastModified: now, changeFrequency: 'daily', priority: 1 },
+    { url: `${baseUrl}/shop`, lastModified: now, changeFrequency: 'daily', priority: 0.95 },
+    { url: `${baseUrl}/categories`, lastModified: now, changeFrequency: 'weekly', priority: 0.85 },
+    { url: `${baseUrl}/about`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
+    { url: `${baseUrl}/contact`, lastModified: now, changeFrequency: 'monthly', priority: 0.65 },
+    { url: `${baseUrl}/faqs`, lastModified: now, changeFrequency: 'monthly', priority: 0.6 },
+    { url: `${baseUrl}/shipping`, lastModified: now, changeFrequency: 'monthly', priority: 0.55 },
+    { url: `${baseUrl}/returns`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/help`, lastModified: now, changeFrequency: 'monthly', priority: 0.5 },
+    { url: `${baseUrl}/order-tracking`, lastModified: now, changeFrequency: 'yearly', priority: 0.4 },
+    { url: `${baseUrl}/privacy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
+    { url: `${baseUrl}/terms`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
-  // Dynamic product pages
   let productPages: MetadataRoute.Sitemap = [];
   let categoryPages: MetadataRoute.Sitemap = [];
 
   try {
-    const supabase = getSupabaseServerClient();
-    if (!supabase) {
-      return staticPages;
-    }
-
-    // Fetch active products
-    const { data: products } = await supabase
+    const { data: products } = await supabaseAdmin
       .from('products')
-      .select('slug, updated_at')
-      .eq('status', 'active');
+      .select('slug, updated_at, created_at')
+      .eq('status', 'active')
+      .not('slug', 'is', null);
 
-    if (products) {
-      productPages = products.map((product) => ({
-        url: `${baseUrl}/product/${product.slug}`,
-        lastModified: new Date(product.updated_at),
-        changeFrequency: 'weekly' as const,
-        priority: 0.7,
-      }));
+    if (products?.length) {
+      productPages = products
+        .filter((p) => typeof p.slug === 'string' && p.slug.length > 0)
+        .map((product) => ({
+          url: `${baseUrl}/product/${product.slug}`,
+          lastModified: new Date(product.updated_at || product.created_at || now),
+          changeFrequency: 'weekly' as const,
+          priority: 0.8,
+        }));
     }
 
-    // Fetch categories
-    const { data: categories } = await supabase
+    const { data: categories } = await supabaseAdmin
       .from('categories')
-      .select('slug, updated_at')
-      .eq('status', 'active');
+      .select('slug, updated_at, created_at')
+      .eq('status', 'active')
+      .not('slug', 'is', null);
 
-    if (categories) {
-      categoryPages = categories.map((category) => ({
-        url: `${baseUrl}/shop?category=${category.slug}`,
-        lastModified: new Date(category.updated_at),
-        changeFrequency: 'weekly' as const,
-        priority: 0.6,
-      }));
+    if (categories?.length) {
+      categoryPages = categories
+        .filter((c) => typeof c.slug === 'string' && c.slug.length > 0)
+        .map((category) => ({
+          url: `${baseUrl}/shop?category=${encodeURIComponent(category.slug)}`,
+          lastModified: new Date(category.updated_at || category.created_at || now),
+          changeFrequency: 'weekly' as const,
+          priority: 0.7,
+        }));
     }
   } catch (error) {
     console.error('Error generating sitemap:', error);

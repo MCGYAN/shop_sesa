@@ -23,8 +23,8 @@ export const HERO_SUBHEADLINE = 'Comfortable. Considered. Ready for your day.';
 export const HERO_CLOSER_HEADLINE = 'You are allowed to become.';
 export const HERO_CLOSER_BODY = 'Browse the collection.';
 
-export const SITE_URL = 'https://sesa.store';
-export const CONTACT_EMAIL = 'hello@sesa.store';
+export const SITE_URL = 'https://www.shopwithsesa.com';
+export const CONTACT_EMAIL = 'hello@shopwithsesa.com';
 export const CONTACT_PHONE = '+233597558398';
 export const CONTACT_PHONE_DISPLAY = '059 755 8398';
 export const CONTACT_PHONE_SECONDARY = '';

@@ -1,16 +1,34 @@
 # Asset Replacement Guide
 
-Original project images have been removed. Add your own files below.
+## Favicon package (`/public/favicon/`)
+
+Generated from the SESA gold-on-black brand mark. Regenerate with:
+
+```bash
+node scripts/generate-favicons.mjs
+```
+
+| File | Purpose |
+|------|---------|
+| `/public/favicon/favicon.ico` | Multi-size browser tab icon |
+| `/public/favicon/favicon-16x16.png` | Tab / bookmarks |
+| `/public/favicon/favicon-32x32.png` | Standard PNG favicon |
+| `/public/favicon/favicon-48x48.png` | High-DPI / Windows |
+| `/public/favicon/apple-touch-icon.png` | iOS home screen (180×180) |
+| `/public/favicon/android-chrome-192x192.png` | Android / PWA |
+| `/public/favicon/android-chrome-512x512.png` | PWA splash / maskable |
+| `/public/favicon/site.webmanifest` | Compact web app manifest |
+| `/public/favicon/browserconfig.xml` | Windows tile |
+
+Root mirrors (`/favicon.ico`, `/apple-touch-icon.png`, `/icon-192.png`, `/icon-512.png`) stay in sync for legacy paths.
+
+## Other brand assets
 
 | File | Size | Purpose |
 |------|------|---------|
-| `/public/favicon.ico` | 32×32px | Browser tab icon |
-| `/public/apple-touch-icon.png` | 180×180px | iOS home screen |
-| `/public/icon-192.png` | 192×192px | Android PWA |
-| `/public/icon-512.png` | 512×512px | PWA splash |
-| `/public/logo.svg` | Vector | Main logo (placeholder included) |
-| `/public/og-image.png` | 1200×630px | Social share preview |
-| `/public/hero.jpg` | 1920×1080px | Homepage hero (optional) |
+| `/public/logo.png` | — | Header / footer logo |
+| `/public/og-image.png` | 1200×630 | Social share preview |
+| `/public/manifest.json` | — | Full PWA manifest |
 
 ## Tools
 

@@ -4,14 +4,17 @@ import {
   SITE_TAGLINE,
   LOGO_PATH,
   CONTACT_PHONE,
+  CONTACT_EMAIL,
   BUSINESS_ADDRESS,
   BUSINESS_CITY,
   BUSINESS_COUNTRY,
   SOCIAL_INSTAGRAM,
   SOCIAL_FACEBOOK,
+  SOCIAL_TIKTOK,
   THEME_COLOR,
-  SITE_URL,
+  OG_IMAGE_PATH,
 } from '@/lib/site-brand';
+import { getSiteUrl, SEO_KEYWORDS } from '@/lib/seo';
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import { CartProvider } from "@/context/CartContext";
@@ -22,12 +25,14 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: THEME_COLOR,
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: THEME_COLOR },
+    { media: '(prefers-color-scheme: dark)', color: THEME_COLOR },
+  ],
 };
 
-const siteUrl = process.env.NEXT_PUBLIC_APP_URL || SITE_URL;
+const siteUrl = getSiteUrl();
 
-// Favicon & OG assets from public
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
@@ -35,8 +40,8 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
-  keywords: [SITE_NAME, 'activewear', 'athleisure', 'loungewear', BUSINESS_CITY].filter(Boolean),
-  authors: [{ name: SITE_NAME }],
+  keywords: SEO_KEYWORDS,
+  authors: [{ name: SITE_NAME, url: siteUrl }],
   creator: SITE_NAME,
   publisher: SITE_NAME,
   applicationName: SITE_NAME,
@@ -54,11 +59,14 @@ export const metadata: Metadata = {
   },
   icons: {
     icon: [
-      { url: '/favicon.ico', sizes: 'any' },
-      { url: '/favicon.png', sizes: '32x32', type: 'image/png' },
-      { url: '/icon-192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon/favicon.ico', sizes: 'any' },
+      { url: '/favicon/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
+      { url: '/favicon/favicon-32x32.png', sizes: '32x32', type: 'image/png' },
+      { url: '/favicon/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' },
+      { url: '/favicon/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' },
     ],
-    apple: [{ url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
+    shortcut: '/favicon/favicon.ico',
+    apple: [{ url: '/favicon/apple-touch-icon.png', sizes: '180x180', type: 'image/png' }],
   },
   manifest: '/manifest.json',
   appleWebApp: {
@@ -72,7 +80,7 @@ export const metadata: Metadata = {
     address: false,
   },
   verification: {
-    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || '',
+    google: process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || undefined,
   },
   openGraph: {
     type: "website",
@@ -83,24 +91,35 @@ export const metadata: Metadata = {
     siteName: SITE_NAME,
     images: [
       {
+        url: OG_IMAGE_PATH,
+        width: 1200,
+        height: 630,
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
+        type: 'image/png',
+      },
+      {
         url: '/opengraph-image',
         width: 1200,
         height: 630,
-        alt: SITE_NAME,
+        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
         type: 'image/png',
       },
     ],
   },
   twitter: {
     card: 'summary_large_image',
-    title: SITE_NAME,
+    title: `${SITE_NAME} | ${SITE_TAGLINE}`,
     description: SITE_DESCRIPTION,
-    images: ["/opengraph-image"],
+    images: [OG_IMAGE_PATH],
   },
   alternates: {
     canonical: siteUrl,
   },
   category: "shopping",
+  other: {
+    'msapplication-TileColor': THEME_COLOR,
+    'msapplication-config': '/favicon/browserconfig.xml',
+  },
 };
 
 // Google Analytics Measurement ID
@@ -116,29 +135,14 @@ export default function RootLayout({
   return (
     <html lang="en-GH">
       <head>
-        {/* PWA Meta Tags */}
-        <meta name="theme-color" content={THEME_COLOR} />
         <meta name="apple-mobile-web-app-capable" content="yes" />
-        <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-        <meta name="apple-mobile-web-app-title" content={SITE_NAME} />
         <meta name="mobile-web-app-capable" content="yes" />
-        <meta name="msapplication-TileColor" content={THEME_COLOR} />
         <meta name="msapplication-tap-highlight" content="no" />
-
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="icon" href="/favicon.png" type="image/png" sizes="32x32" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
-
-        <link rel="canonical" href={siteUrl} />
-        <meta name="robots" content="index,follow" />
-        <meta property="og:title" content={`${SITE_NAME} | ${SITE_TAGLINE}`} />
-        <meta property="og:description" content={SITE_DESCRIPTION} />
-        <meta property="og:image" content={`${siteUrl}/opengraph-image`} />
-        <meta property="og:type" content="website" />
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={SITE_NAME} />
-        <meta name="twitter:description" content={SITE_DESCRIPTION} />
-        <meta name="twitter:image" content={`${siteUrl}/opengraph-image`} />
+        <link rel="icon" href="/favicon/favicon.ico" sizes="any" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon/favicon-32x32.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/favicon/apple-touch-icon.png" />
+        <link rel="manifest" href="/manifest.json" />
         <link
           href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.css"
           rel="stylesheet"
@@ -148,7 +152,7 @@ export default function RootLayout({
         {/* eslint-disable-next-line @next/next/no-page-custom-font -- App Router: fonts loaded in root layout apply to all pages */}
         <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&display=swap" rel="stylesheet" />
 
-        {/* Structured Data - Organization + LocalBusiness */}
+        {/* Structured Data — Organization + Store + WebSite */}
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -160,33 +164,61 @@ export default function RootLayout({
                   "@id": `${siteUrl}#organization`,
                   "name": SITE_NAME,
                   "url": siteUrl,
-                  "logo": `${siteUrl}${LOGO_PATH}`,
-                  "image": `${siteUrl}${LOGO_PATH}`,
+                  "logo": {
+                    "@type": "ImageObject",
+                    "url": `${siteUrl}${LOGO_PATH}`,
+                  },
+                  "image": `${siteUrl}${OG_IMAGE_PATH}`,
                   "description": SITE_DESCRIPTION,
-                  "sameAs": [SOCIAL_INSTAGRAM, SOCIAL_FACEBOOK].filter(Boolean),
+                  "email": CONTACT_EMAIL,
+                  "sameAs": [SOCIAL_INSTAGRAM, SOCIAL_FACEBOOK, SOCIAL_TIKTOK].filter(Boolean),
                   "contactPoint": {
                     "@type": "ContactPoint",
                     "contactType": "customer service",
                     "telephone": CONTACT_PHONE,
-                    "availableLanguage": "English",
+                    "email": CONTACT_EMAIL,
+                    "areaServed": "GH",
+                    "availableLanguage": ["English"],
                   },
                 },
                 {
-                  "@type": "Store",
+                  "@type": "ClothingStore",
                   "@id": `${siteUrl}#store`,
                   "name": SITE_NAME,
-                  "image": `${siteUrl}${LOGO_PATH}`,
+                  "image": `${siteUrl}${OG_IMAGE_PATH}`,
                   "url": siteUrl,
                   "telephone": CONTACT_PHONE,
+                  "email": CONTACT_EMAIL,
+                  "priceRange": "$$",
+                  "currenciesAccepted": "GHS",
+                  "paymentAccepted": "Mobile Money, Bank Transfer",
                   "address": {
                     "@type": "PostalAddress",
                     "streetAddress": BUSINESS_ADDRESS,
                     "addressLocality": BUSINESS_CITY,
                     "addressCountry": BUSINESS_COUNTRY,
                   },
+                  "areaServed": {
+                    "@type": "Country",
+                    "name": "Ghana",
+                  },
                 },
-              ]
-            })
+                {
+                  "@type": "WebSite",
+                  "@id": `${siteUrl}#website`,
+                  "url": siteUrl,
+                  "name": SITE_NAME,
+                  "description": SITE_DESCRIPTION,
+                  "publisher": { "@id": `${siteUrl}#organization` },
+                  "inLanguage": "en-GH",
+                  "potentialAction": {
+                    "@type": "SearchAction",
+                    "target": `${siteUrl}/shop?q={search_term_string}`,
+                    "query-input": "required name=search_term_string",
+                  },
+                },
+              ],
+            }),
           }}
         />
       </head>
