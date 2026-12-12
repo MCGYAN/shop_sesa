@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import Image from 'next/image';
-import { Fragment, useState, useEffect } from 'react';
+import { Fragment, useState, useEffect, useRef, useCallback } from 'react';
 import { supabase } from '@/lib/supabase';
 import {
   getMockProductBySlug,
@@ -40,6 +40,22 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
   usePageTitle(product?.name || 'Product');
   const [loading, setLoading] = useState(true);
   const [selectedImage, setSelectedImage] = useState(0);
+  const mainGalleryRef = useRef<HTMLDivElement>(null);
+  const thumbStripRef = useRef<HTMLDivElement>(null);
+  const imageCount = Array.isArray(product?.images) ? product.images.length : 0;
+
+  const goToImage = useCallback((index: number) => {
+    if (!imageCount) return;
+    const next = ((index % imageCount) + imageCount) % imageCount;
+    setSelectedImage(next);
+    const rail = mainGalleryRef.current;
+    if (rail) {
+      const width = rail.clientWidth;
+      rail.scrollTo({ left: next * width, behavior: 'smooth' });
+    }
+    const thumb = thumbStripRef.current?.children[next] as HTMLElement | undefined;
+    thumb?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+  }, [imageCount]);
   const [selectedVariant, setSelectedVariant] = useState<any>(null);
   const [selectedColor, setSelectedColor] = useState('');
   const [selectedSize, setSelectedSize] = useState('');
@@ -316,6 +332,20 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
 
   const discount = product.compare_at_price ? Math.round((1 - activePrice / product.compare_at_price) * 100) : 0;
   const minVariantPrice = hasVariants ? Math.min(...product.variants.map((v: any) => v.price || product.price)) : product.price;
+  const images: string[] = Array.isArray(product.images) ? product.images : [];
+  const hasGallery = images.length > 1;
+
+  const onMainScroll = () => {
+    const rail = mainGalleryRef.current;
+    if (!rail || !images.length) return;
+    const width = rail.clientWidth || 1;
+    const index = Math.round(rail.scrollLeft / width);
+    if (index !== selectedImage && index >= 0 && index < images.length) {
+      setSelectedImage(index);
+      const thumb = thumbStripRef.current?.children[index] as HTMLElement | undefined;
+      thumb?.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+    }
+  };
 
   const productSchema = generateProductSchema({
     name: product.name,
@@ -361,50 +391,116 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
           <div className="max-w-7xl mx-auto px-4 sm:px-6">
             <div className="grid lg:grid-cols-2 gap-8 md:gap-12">
               <div>
-                <div className="relative aspect-[3/4] md:aspect-square overflow-hidden bg-brand-latte mb-4 border border-brand-burgundy/10">
-                  {product.images?.[selectedImage] ? (
-                    <Image
-                      src={product.images[selectedImage]}
-                      alt={product.name}
-                      fill
-                      className="object-cover object-center"
-                      sizes="(max-width: 1024px) 100vw, 50vw"
-                      priority
-                      quality={80}
-                    />
+                {/* Main gallery — swipeable slider on mobile */}
+                <div className="relative mb-4 border border-brand-burgundy/10 bg-brand-latte">
+                  {images.length > 0 ? (
+                    <div
+                      ref={mainGalleryRef}
+                      onScroll={onMainScroll}
+                      className="flex overflow-x-auto snap-x snap-mandatory scroll-smooth aspect-[3/4] md:aspect-square [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
+                    >
+                      {images.map((image, index) => (
+                        <div
+                          key={`${image}-${index}`}
+                          className="relative min-w-full w-full h-full shrink-0 snap-center"
+                        >
+                          <Image
+                            src={image}
+                            alt={`${product.name} view ${index + 1}`}
+                            fill
+                            className="object-cover object-center"
+                            sizes="(max-width: 1024px) 100vw, 50vw"
+                            priority={index === 0}
+                            quality={80}
+                          />
+                        </div>
+                      ))}
+                    </div>
                   ) : (
-                    <div className="absolute inset-0 flex items-center justify-center p-8">
+                    <div className="relative aspect-[3/4] md:aspect-square flex items-center justify-center p-8">
                       <span className="font-serif text-2xl md:text-3xl text-brand-plum text-center leading-snug">
                         {product.name}
                       </span>
                     </div>
                   )}
+
                   {discount > 0 && (
-                    <span className="absolute top-5 right-5 bg-brand-black text-brand-gold text-xs md:text-sm font-semibold px-4 py-2 rounded-full border border-brand-gold/25">
+                    <span className="absolute top-5 right-5 z-10 bg-brand-black text-brand-gold text-xs md:text-sm font-semibold px-4 py-2 rounded-full border border-brand-gold/25">
                       Save {discount}%
                     </span>
                   )}
+
+                  {hasGallery && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label="Previous image"
+                        onClick={() => goToImage(selectedImage - 1)}
+                        className="hidden md:flex absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 items-center justify-center rounded-full bg-brand-cream/90 border border-brand-burgundy/15 text-brand-plum hover:border-brand-gold transition-colors"
+                      >
+                        <i className="ri-arrow-left-s-line text-xl" />
+                      </button>
+                      <button
+                        type="button"
+                        aria-label="Next image"
+                        onClick={() => goToImage(selectedImage + 1)}
+                        className="hidden md:flex absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 items-center justify-center rounded-full bg-brand-cream/90 border border-brand-burgundy/15 text-brand-plum hover:border-brand-gold transition-colors"
+                      >
+                        <i className="ri-arrow-right-s-line text-xl" />
+                      </button>
+                      <div className="absolute bottom-3 left-0 right-0 z-10 flex justify-center gap-1.5 md:hidden">
+                        {images.map((_, index) => (
+                          <button
+                            key={`dot-${index}`}
+                            type="button"
+                            aria-label={`Go to image ${index + 1}`}
+                            onClick={() => goToImage(index)}
+                            className={`h-1.5 rounded-full transition-all ${
+                              selectedImage === index
+                                ? 'w-5 bg-brand-burgundy'
+                                : 'w-1.5 bg-brand-cream/80'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </>
+                  )}
                 </div>
 
-                {product.images.length > 1 && (
-                  <div className="grid grid-cols-4 gap-3">
-                    {product.images.map((image: string, index: number) => (
-                      <button
-                        key={index}
-                        onClick={() => setSelectedImage(index)}
-                        className={`relative aspect-square rounded-xl overflow-hidden border-2 transition-all cursor-pointer ${selectedImage === index ? 'border-brand-gold shadow-md' : 'border-brand-gold/20 hover:border-brand-gold/50'
+                {/* Thumbnail strip — horizontal slider when many images */}
+                {hasGallery && (
+                  <div className="relative">
+                    <div
+                      ref={thumbStripRef}
+                      className="flex gap-3 overflow-x-auto snap-x snap-mandatory scroll-smooth pb-2 [scrollbar-width:thin] [scrollbar-color:rgba(143,48,72,0.35)_transparent]"
+                    >
+                      {images.map((image, index) => (
+                        <button
+                          key={`thumb-${index}`}
+                          type="button"
+                          onClick={() => goToImage(index)}
+                          className={`relative shrink-0 w-[4.5rem] sm:w-24 md:w-[calc((100%-2.25rem)/4)] aspect-square rounded-xl overflow-hidden border-2 transition-all snap-start cursor-pointer ${
+                            selectedImage === index
+                              ? 'border-brand-gold shadow-md'
+                              : 'border-brand-gold/20 hover:border-brand-gold/50'
                           }`}
-                      >
-                        <Image
-                          src={image}
-                          alt={`${product.name} view ${index + 1}`}
-                          fill
-                          className="object-cover object-center"
-                          sizes="(max-width: 1024px) 25vw, 12vw"
-                          quality={60}
-                        />
-                      </button>
-                    ))}
+                        >
+                          <Image
+                            src={image}
+                            alt={`${product.name} view ${index + 1}`}
+                            fill
+                            className="object-cover object-center"
+                            sizes="96px"
+                            quality={60}
+                          />
+                        </button>
+                      ))}
+                    </div>
+                    {images.length > 4 && (
+                      <p className="mt-1 text-[11px] text-brand-mocha/60 md:hidden">
+                        Swipe photos · {selectedImage + 1}/{images.length}
+                      </p>
+                    )}
                   </div>
                 )}
               </div>
