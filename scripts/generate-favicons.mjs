@@ -1,6 +1,7 @@
 /**
- * Generate a complete RealFavicon-style package from the existing SESA brand mark.
- * Source: public/icon-512.png (gold mark + wordmark on black).
+ * Generate a complete RealFavicon-style package:
+ * gold SESA logo on brand burgundy (#8F3048).
+ * Source: public/logo.png (transparent gold mark + wordmark).
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -8,22 +9,25 @@ import sharp from 'sharp';
 import pngToIco from 'png-to-ico';
 
 const root = process.cwd();
-const sourcePath = path.join(root, 'public', 'icon-512.png');
+const sourcePath = path.join(root, 'public', 'logo.png');
 const outDir = path.join(root, 'public', 'favicon');
 const publicDir = path.join(root, 'public');
 const appDir = path.join(root, 'app');
+
+/** SESA brand burgundy */
+const BURGUNDY = { r: 0x8f, g: 0x30, b: 0x48, alpha: 1 };
 
 async function ensureDir(dir) {
   await fs.promises.mkdir(dir, { recursive: true });
 }
 
-async function makePng(input, size, outPath, { paddingRatio = 0.08 } = {}) {
+async function makePng(input, size, outPath, { paddingRatio = 0.1 } = {}) {
   const pad = Math.round(size * paddingRatio);
   const inner = Math.max(1, size - pad * 2);
   const resized = await sharp(input)
     .resize(inner, inner, {
       fit: 'contain',
-      background: { r: 0, g: 0, b: 0, alpha: 1 },
+      background: { r: 0, g: 0, b: 0, alpha: 0 },
     })
     .png()
     .toBuffer();
@@ -33,7 +37,7 @@ async function makePng(input, size, outPath, { paddingRatio = 0.08 } = {}) {
       width: size,
       height: size,
       channels: 4,
-      background: { r: 0, g: 0, b: 0, alpha: 1 },
+      background: BURGUNDY,
     },
   })
     .composite([{ input: resized, gravity: 'centre' }])
@@ -48,19 +52,20 @@ async function main() {
 
   await ensureDir(outDir);
 
-  // Trim near-white / transparent borders from source if present
+  // Transparent gold logo, trimmed
   const trimmed = await sharp(sourcePath)
     .trim({ threshold: 8 })
+    .ensureAlpha()
     .png()
     .toBuffer();
 
   const sizes = [
-    { name: 'favicon-16x16.png', size: 16, pad: 0.06 },
-    { name: 'favicon-32x32.png', size: 32, pad: 0.06 },
-    { name: 'favicon-48x48.png', size: 48, pad: 0.06 },
-    { name: 'apple-touch-icon.png', size: 180, pad: 0.08 },
-    { name: 'android-chrome-192x192.png', size: 192, pad: 0.08 },
-    { name: 'android-chrome-512x512.png', size: 512, pad: 0.08 },
+    { name: 'favicon-16x16.png', size: 16, pad: 0.08 },
+    { name: 'favicon-32x32.png', size: 32, pad: 0.08 },
+    { name: 'favicon-48x48.png', size: 48, pad: 0.08 },
+    { name: 'apple-touch-icon.png', size: 180, pad: 0.1 },
+    { name: 'android-chrome-192x192.png', size: 192, pad: 0.1 },
+    { name: 'android-chrome-512x512.png', size: 512, pad: 0.1 },
   ];
 
   for (const item of sizes) {
@@ -69,7 +74,6 @@ async function main() {
     console.log('wrote', path.relative(root, out));
   }
 
-  // Multi-size ICO from 16/32/48
   const icoBuf = await pngToIco([
     path.join(outDir, 'favicon-16x16.png'),
     path.join(outDir, 'favicon-32x32.png'),
@@ -78,14 +82,13 @@ async function main() {
   await fs.promises.writeFile(path.join(outDir, 'favicon.ico'), icoBuf);
   console.log('wrote public/favicon/favicon.ico');
 
-  // site.webmanifest (inside favicon pack)
   const webmanifest = {
     name: 'SESA',
     short_name: 'SESA',
     description: 'Effortlessly You. Fashion and lifestyle for every version of you.',
     start_url: '/',
     display: 'standalone',
-    background_color: '#000000',
+    background_color: '#8F3048',
     theme_color: '#8F3048',
     icons: [
       {
@@ -105,7 +108,6 @@ async function main() {
     JSON.stringify(webmanifest, null, 2)
   );
 
-  // Windows tile
   const browserconfig = `<?xml version="1.0" encoding="utf-8"?>
 <browserconfig>
   <msapplication>
@@ -118,7 +120,6 @@ async function main() {
 `;
   await fs.promises.writeFile(path.join(outDir, 'browserconfig.xml'), browserconfig);
 
-  // Mirror into public root + app/ for Next.js file conventions & legacy paths
   const mirrors = [
     ['favicon.ico', path.join(publicDir, 'favicon.ico')],
     ['favicon.ico', path.join(appDir, 'favicon.ico')],
@@ -136,7 +137,7 @@ async function main() {
     console.log('mirrored', path.relative(root, dest));
   }
 
-  console.log('Favicon package complete.');
+  console.log('Favicon package complete (gold on burgundy).');
 }
 
 main().catch((err) => {

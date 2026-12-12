@@ -2,7 +2,7 @@
 
 ## Favicon package (`/public/favicon/`)
 
-Generated from the SESA gold-on-black brand mark. Regenerate with:
+Generated as gold SESA logo on brand burgundy (`#8F3048`). Regenerate with:
 
 ```bash
 node scripts/generate-favicons.mjs
