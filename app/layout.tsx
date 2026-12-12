@@ -22,19 +22,24 @@ import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import "./globals.css";
 
+// Keep configs conservative — invalid Google axis/weight combos crash Vercel builds
 const fontSerif = Cormorant_Garamond({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  weight: ['400', '600', '700'],
   style: ['normal', 'italic'],
   display: 'swap',
   variable: '--font-serif',
+  fallback: ['Georgia', 'serif'],
+  adjustFontFallback: true,
 });
 
 const fontSans = DM_Sans({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+  // Variable font — omit weight array (avoids Google loader parse crash)
   display: 'swap',
   variable: '--font-sans',
+  fallback: ['system-ui', 'sans-serif'],
+  adjustFontFallback: true,
 });
 
 export const viewport: Viewport = {
