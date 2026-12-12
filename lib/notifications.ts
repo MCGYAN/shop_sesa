@@ -16,7 +16,7 @@ import {
 
 const resend = new Resend(process.env.RESEND_API_KEY || 'missing_api_key');
 const ADMIN_EMAIL = process.env.ADMIN_EMAIL || CONTACT_EMAIL;
-const EMAIL_FROM = process.env.EMAIL_FROM || `${SITE_NAME} <hello@auth.showithsesa.com>`;
+const EMAIL_FROM = process.env.EMAIL_FROM || `${SITE_NAME} <hello@shopwithsesa.com>`;
 const BRAND = {
     name: process.env.NEXT_PUBLIC_SITE_NAME || SITE_NAME,
     color: '#8F3048',
