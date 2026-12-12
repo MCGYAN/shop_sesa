@@ -206,231 +206,45 @@ export default function CheckoutPage() {
     }
 
     try {
-      const orderNumber = `ORD-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-      // Generate tracking number: SLI-XXXXXX (6-char alphanumeric)
-      const trackingId = Array.from({ length: 6 }, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
-      const trackingNumber = `SLI-${trackingId}`;
+      // Create order on the server so guest checkout still works with locked-down RLS
+      const {
+        data: { session },
+      } = await supabase.auth.getSession();
 
-      const payToken =
-        typeof crypto !== 'undefined' && 'randomUUID' in crypto
-          ? crypto.randomUUID()
-          : `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-      const paymentDueAt = new Date(
-        Date.now() + MOMO_PAYMENT_WINDOW_MINUTES * 60 * 1000
-      ).toISOString();
-
-      const isValidUUID = (str: string) =>
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(str);
-
-      const orderItems: {
-        order_id?: string;
-        product_id: string;
-        product_name: string;
-        variant_name?: string;
-        quantity: number;
-        unit_price: number;
-        total_price: number;
-        metadata: Record<string, unknown>;
-      }[] = [];
-
-      const productIds = cart.map((item) => item.id).filter((id) => isValidUUID(id));
-      const { data: productsData } =
-        productIds.length > 0
-          ? await supabase.from('products').select('id, metadata').in('id', productIds)
-          : { data: [] };
-      const productMetaMap = new Map((productsData || []).map((p: { id: string; metadata: unknown }) => [p.id, p.metadata]));
-
-      let isPreorder = false;
-
-      for (const item of cart) {
-        let productId = item.id;
-        
-        // If id is not a valid UUID, it might be a slug - try to resolve it
-        if (!isValidUUID(productId)) {
-          const { data: product } = await supabase
-            .from('products')
-            .select('id, metadata')
-            .or(`slug.eq.${productId},id.eq.${productId}`)
-            .single();
-          
-          if (product) {
-            productId = product.id;
-            productMetaMap.set(product.id, product.metadata);
-          } else {
-            throw new Error(`Product not found: ${item.name}. Please remove it from your cart and try again.`);
-          }
-        }
-        
-        const prodMeta = productMetaMap.get(productId) as { availability?: string; preorder_shipping?: string } | undefined;
-        if (prodMeta?.availability === 'preorder') {
-          isPreorder = true;
-        }
-
-        orderItems.push({
-          product_id: productId,
-          product_name: item.name,
-          variant_name: item.variant,
-          quantity: item.quantity,
-          unit_price: item.price,
-          total_price: item.price * item.quantity,
-          metadata: {
+      const res = await fetch('/api/orders/create', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          ...(session?.access_token
+            ? { Authorization: `Bearer ${session.access_token}` }
+            : {}),
+        },
+        body: JSON.stringify({
+          shipping: shippingData,
+          deliveryMethod,
+          outsideGhana,
+          shippingCost,
+          couponCode: appliedCouponCode || '',
+          items: cart.map((item) => ({
+            id: item.id,
+            productId: item.id,
+            name: item.name,
+            variant: item.variant,
+            price: item.price,
+            quantity: item.quantity,
             image: item.image,
             slug: item.slug,
-            preorder_shipping: prodMeta?.preorder_shipping || null,
-          },
-        });
-      }
-
-      // Snapshot MoMo/bank details from admin settings onto the order
-      let paymentSnap: Record<string, string | null> = {};
-      try {
-        const payRes = await fetch('/api/storefront/payment-details');
-        if (payRes.ok) {
-          const pay = await payRes.json();
-          paymentSnap = {
-            momo_network: pay.momo_network || null,
-            momo_number: pay.momo_number || null,
-            momo_number_display: pay.momo_number_display || null,
-            momo_account_name: pay.momo_account_name || null,
-            bank_name: pay.bank_name || null,
-            bank_account_number: pay.bank_account_number || null,
-            bank_account_name: pay.bank_account_name || null,
-          };
-        }
-      } catch {
-        /* fallbacks on pay page */
-      }
-
-      // Re-quote promotions server-side so totals cannot be forged from the browser
-      let finalDiscount = discountTotal;
-      let finalTotal = total;
-      let couponMeta: Record<string, unknown> = {};
-      let dealsMeta: unknown[] = [];
-      try {
-        const quoteRes = await fetch('/api/promotions/quote', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            code: appliedCouponCode || '',
-            items: cart.map((item) => ({
-              productId: item.id,
-              name: item.name,
-              price: item.price,
-              quantity: item.quantity,
-            })),
-          }),
-        });
-        const quoteData = await quoteRes.json();
-        if (quoteData?.ok) {
-          finalDiscount = Number(quoteData.discountTotal) || 0;
-          finalTotal = Math.max(0, subtotal - finalDiscount + shippingCost + tax);
-          if (quoteData.coupon) {
-            couponMeta = {
-              coupon_id: quoteData.coupon.id,
-              coupon_code: quoteData.coupon.code,
-              coupon_type: quoteData.coupon.type,
-              coupon_value: quoteData.coupon.value,
-              coupon_discount: quoteData.coupon.discountAmount,
-            };
-          }
-          dealsMeta = quoteData.deals || [];
-        }
-      } catch {
-        /* keep client quote */
-      }
-
-      const { data: order, error: orderError } = await supabase
-        .from('orders')
-        .insert([
-          {
-            order_number: orderNumber,
-            user_id: user?.id || null,
-            email: shippingData.email,
-            phone: shippingData.phone,
-            status: 'awaiting_payment',
-            payment_status: 'pending',
-            currency: 'GHS',
-            subtotal: subtotal,
-            tax_total: tax,
-            shipping_total: shippingCost,
-            discount_total: finalDiscount,
-            total: finalTotal,
-            shipping_method: deliveryMethod,
-            payment_method: 'momo',
-            payment_provider: 'manual_momo',
-            shipping_address: {
-              ...shippingData,
-              country: outsideGhana ? shippingData.country.trim() : 'Ghana',
-              outside_ghana: outsideGhana,
-            },
-            billing_address: {
-              ...shippingData,
-              country: outsideGhana ? shippingData.country.trim() : 'Ghana',
-              outside_ghana: outsideGhana,
-            },
-            metadata: {
-              guest_checkout: !user,
-              first_name: shippingData.firstName,
-              last_name: shippingData.lastName,
-              tracking_number: trackingNumber,
-              pay_token: payToken,
-              payment_due_at: paymentDueAt,
-              payment_deadline: paymentDueAt,
-              outside_ghana: outsideGhana,
-              country: outsideGhana ? shippingData.country.trim() : 'Ghana',
-              ...couponMeta,
-              applied_deals: dealsMeta,
-              ...paymentSnap,
-              ...(isPreorder ? { is_preorder: true } : {}),
-            },
-          },
-        ])
-        .select()
-        .single();
-
-      if (orderError) throw orderError;
-
-      const orderItemsWithId = orderItems.map((row) => ({ ...row, order_id: order.id }));
-
-      const { error: itemsError } = await supabase.from('order_items').insert(orderItemsWithId);
-
-      if (itemsError) throw itemsError;
-
-      // Note: Stock reduction happens in mark_order_paid when payment is confirmed
-
-      // 3. Upsert Customer Record (for both guest and registered users)
-      const fullName = `${shippingData.firstName} ${shippingData.lastName}`.trim();
-      const addressForSave = {
-        ...shippingData,
-        country: outsideGhana ? shippingData.country.trim() : 'Ghana',
-        outside_ghana: outsideGhana,
-      };
-      await supabase.rpc('upsert_customer_from_order', {
-        p_email: shippingData.email,
-        p_phone: shippingData.phone,
-        p_full_name: fullName,
-        p_first_name: shippingData.firstName,
-        p_last_name: shippingData.lastName,
-        p_user_id: user?.id || null,
-        p_address: addressForSave,
+          })),
+        }),
       });
 
-      const payPath = `/pay/${order.id}?key=${encodeURIComponent(payToken)}`;
-
-      // Guest/customer gets a branded email with MoMo payment instructions
-      // and their payment link (no gateway redirect for manual MoMo orders).
-      fetch('/api/notifications', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'momo_checkout',
-          payload: order,
-        }),
-      }).catch((err) => console.error('Notification trigger error:', err));
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.pay_path) {
+        throw new Error(data?.error || 'Failed to place order');
+      }
 
       clearCart();
-      router.push(payPath);
-
+      router.push(data.pay_path);
     } catch (err: any) {
       console.error('Checkout error:', err);
       alert('Failed to place order: ' + err.message);
