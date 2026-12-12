@@ -97,13 +97,6 @@ export const metadata: Metadata = {
         alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
         type: 'image/png',
       },
-      {
-        url: '/opengraph-image',
-        width: 1200,
-        height: 630,
-        alt: `${SITE_NAME} — ${SITE_TAGLINE}`,
-        type: 'image/png',
-      },
     ],
   },
   twitter: {

@@ -60,7 +60,9 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
   return LOGO_PATH;
 }
 
-export const OG_IMAGE_PATH = '/og-image.png';
+/** Bump OG_IMAGE_VERSION whenever the share preview asset changes (helps WhatsApp/Telegram cache). */
+export const OG_IMAGE_VERSION = '2';
+export const OG_IMAGE_PATH = `/og-image.png?v=${OG_IMAGE_VERSION}`;
 export const HERO_IMAGE_VERSION = '30';
 export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`;
 
