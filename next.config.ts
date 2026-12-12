@@ -1,10 +1,15 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  compress: true,
+  poweredByHeader: false,
+  experimental: {
+    optimizePackageImports: ['recharts'],
+  },
   images: {
     minimumCacheTTL: 2592000, // Cache optimized images for 30 days
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {
@@ -23,15 +28,11 @@ const nextConfig: NextConfig = {
     ],
   },
   eslint: {
-    // ESLint will run during builds - warnings allowed, errors will fail build
-    // Currently only has exhaustive-deps warnings which are acceptable
     ignoreDuringBuilds: false,
   },
   typescript: {
-    // TypeScript checks enabled - type errors will fail build
     ignoreBuildErrors: false,
   },
-  // Security + Caching headers
   async headers() {
     return [
       {
@@ -49,7 +50,6 @@ const nextConfig: NextConfig = {
           },
         ]
       },
-      // Service worker - no cache, always fresh
       {
         source: '/service-worker.js',
         headers: [
@@ -57,7 +57,6 @@ const nextConfig: NextConfig = {
           { key: 'Service-Worker-Allowed', value: '/' }
         ]
       },
-      // Manifest
       {
         source: '/manifest.json',
         headers: [
@@ -65,28 +64,24 @@ const nextConfig: NextConfig = {
           { key: 'Content-Type', value: 'application/manifest+json' }
         ]
       },
-      // Cache storefront API routes aggressively (5 min CDN, revalidate in background)
       {
         source: '/api/storefront/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, s-maxage=900, stale-while-revalidate=1800' }
         ]
       },
-      // Cache static assets (JS, CSS, fonts) for 1 year (they have content hashes)
       {
         source: '/_next/static/:path*',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
         ]
       },
-      // Cache optimized images for 30 days
       {
         source: '/_next/image',
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=2592000, stale-while-revalidate=86400' }
         ]
       },
-      // Cache static images in public (hero, logos, etc.) for 1 year when served directly
       {
         source: '/:path*.jpeg',
         headers: [
@@ -110,7 +105,25 @@ const nextConfig: NextConfig = {
         headers: [
           { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
         ]
-      }
+      },
+      {
+        source: '/:path*.avif',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
+        ]
+      },
+      {
+        source: '/:path*.woff2',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
+        ]
+      },
+      {
+        source: '/favicon/:path*',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }
+        ]
+      },
     ];
   }
 };

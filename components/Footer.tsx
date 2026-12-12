@@ -7,12 +7,13 @@ import {
   BUSINESS_ADDRESS,
   SOCIAL_INSTAGRAM,
   SOCIAL_FACEBOOK,
-  LOGO_PATH,
+  HEADER_LOGO_PATH,
   SHOP_CATEGORIES,
   WHATSAPP_URL,
   CLARITY_LABS_NAME,
   CLARITY_LABS_WHATSAPP_URL,
 } from '@/lib/site-brand';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useCMS } from '@/context/CMSContext';
@@ -100,9 +101,12 @@ export default function Footer() {
         <div className="md:hidden pt-6 pb-4">
           <div className="flex flex-col items-center text-center mb-4">
             <Link href="/" className="inline-block mb-2">
-              <img
-                src={LOGO_PATH}
+              <Image
+                src={HEADER_LOGO_PATH}
                 alt={siteName}
+                width={160}
+                height={64}
+                sizes="160px"
                 className="h-14 w-auto max-w-[160px] object-contain object-center"
               />
             </Link>
@@ -150,9 +154,12 @@ export default function Footer() {
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-16 pt-14 pb-10">
           <div className="space-y-5">
             <Link href="/" className="inline-block">
-              <img
-                src={LOGO_PATH}
+              <Image
+                src={HEADER_LOGO_PATH}
                 alt={siteName}
+                width={340}
+                height={160}
+                sizes="340px"
                 className="h-40 w-auto max-w-[340px] object-contain object-left"
               />
             </Link>

@@ -54,6 +54,8 @@ interface ProductCardProps {
   hasVariants?: boolean;
   minVariantPrice?: number;
   colorVariants?: ColorVariant[];
+  /** Pass true for above-the-fold cards to improve LCP */
+  priority?: boolean;
 }
 
 export default function ProductCard({
@@ -71,6 +73,7 @@ export default function ProductCard({
   hasVariants = false,
   minVariantPrice,
   colorVariants = [],
+  priority = false,
 }: ProductCardProps) {
   const statusBadge =
     availability === 'preorder'
@@ -104,6 +107,7 @@ export default function ProductCard({
           <LazyImage
             src={image}
             alt={name}
+            priority={priority}
             className="boutique-img-target w-full h-full object-cover object-top"
           />
         ) : (

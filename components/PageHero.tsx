@@ -32,8 +32,8 @@ export default function PageHero({
             fill
             className="object-cover opacity-45"
             priority
+            quality={70}
             sizes="100vw"
-            quality={84}
           />
           <div className="absolute inset-0 bg-gradient-to-b from-brand-cream/80 via-brand-cream/70 to-brand-cream" />
         </div>

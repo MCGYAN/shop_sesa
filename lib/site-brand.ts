@@ -56,10 +56,11 @@ export const PRODUCT_AVAILABILITY = {
 } as const;
 export type ProductAvailability = (typeof PRODUCT_AVAILABILITY)[keyof typeof PRODUCT_AVAILABILITY];
 
-export const LOGO_VERSION = '2';
+export const LOGO_VERSION = '3';
 export const LOGO_PATH = `/logo.png?v=${LOGO_VERSION}`;
-export const HEADER_LOGO_PATH = LOGO_PATH;
-export const FOOTER_LOGO_PATH = LOGO_PATH;
+/** Slim WebP for header/footer — much smaller than full logo.png (no query: next/image) */
+export const HEADER_LOGO_PATH = '/logo-header.webp';
+export const FOOTER_LOGO_PATH = HEADER_LOGO_PATH;
 
 export function resolveSiteLogo(cmsValue?: string | null): string {
   const v = (cmsValue ?? '').trim().toLowerCase();
@@ -70,42 +71,42 @@ export function resolveSiteLogo(cmsValue?: string | null): string {
 /** Bump OG_IMAGE_VERSION whenever the share preview asset changes (helps WhatsApp/Telegram cache). */
 export const OG_IMAGE_VERSION = '2';
 export const OG_IMAGE_PATH = `/og-image.png?v=${OG_IMAGE_VERSION}`;
-export const HERO_IMAGE_VERSION = '30';
-export const HERO_IMAGE_PATH = `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`;
+export const HERO_IMAGE_VERSION = '31';
+export const HERO_IMAGE_PATH = '/hero-slide-1-desktop.webp';
 
 /**
- * Desktop landscape + matching mobile portrait frames.
- * Mobile order mirrors desktop sequence. Slider: 2s.
+ * Desktop landscape + matching mobile portrait frames (optimized WebP).
+ * Paths must stay query-free for next/image. Slider ~5.5s.
  */
 export const HERO_SLIDES = [
   {
-    desktop: `/hero-slide-1-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
-    mobile: `/hero-slide-1-mobile.jpg?v=${HERO_IMAGE_VERSION}`,
+    desktop: '/hero-slide-1-desktop.webp',
+    mobile: '/hero-slide-1-mobile.webp',
     alt: 'SESA campaign — friends in coordinated beige athleisure',
   },
   {
-    desktop: `/hero-slide-2-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
-    mobile: `/hero-slide-2-mobile.webp?v=${HERO_IMAGE_VERSION}`,
+    desktop: '/hero-slide-2-desktop.webp',
+    mobile: '/hero-slide-2-mobile.webp',
     alt: 'SESA campaign — striped styles and shopping bags',
   },
   {
-    desktop: `/hero-slide-3-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
-    mobile: `/hero-slide-3-mobile.webp?v=${HERO_IMAGE_VERSION}`,
+    desktop: '/hero-slide-3-desktop.webp',
+    mobile: '/hero-slide-3-mobile.webp',
     alt: 'SESA campaign — presenting the SESA bag',
   },
   {
-    desktop: `/hero-slide-4-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
-    mobile: `/hero-slide-4-mobile.webp?v=${HERO_IMAGE_VERSION}`,
+    desktop: '/hero-slide-4-desktop.webp',
+    mobile: '/hero-slide-4-mobile.webp',
     alt: 'SESA campaign — stillness with the SESA bag',
   },
   {
-    desktop: `/hero-slide-5-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
-    mobile: `/hero-slide-5-mobile.webp?v=${HERO_IMAGE_VERSION}`,
+    desktop: '/hero-slide-5-desktop.webp',
+    mobile: '/hero-slide-5-mobile.webp',
     alt: 'SESA campaign — polished beige athleisure group',
   },
   {
-    desktop: `/hero-slide-6-desktop.jpg?v=${HERO_IMAGE_VERSION}`,
-    mobile: `/hero-slide-6-mobile.webp?v=${HERO_IMAGE_VERSION}`,
+    desktop: '/hero-slide-6-desktop.webp',
+    mobile: '/hero-slide-6-mobile.webp',
     alt: 'SESA campaign — smiling with SESA shopping bag',
   },
 ] as const;

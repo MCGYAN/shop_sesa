@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import Link from 'next/link';
 
 type Props = {
@@ -11,6 +12,7 @@ type Props = {
   tagline?: string;
   href?: string;
   slug?: string;
+  priority?: boolean;
 };
 
 export default function MockProductCard({
@@ -22,6 +24,7 @@ export default function MockProductCard({
   tagline,
   href,
   slug,
+  priority = false,
 }: Props) {
   const productHref = href || (slug ? `/product/${slug}` : '/shop');
   const onSale = originalPrice != null && originalPrice > price;
@@ -35,11 +38,14 @@ export default function MockProductCard({
         className="relative block aspect-[3/4] overflow-hidden bg-brand-latte mb-4"
       >
         {hasImage ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
+          <Image
             src={image}
             alt={name}
-            className="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-700 ease-boutique group-hover:scale-[1.04]"
+            fill
+            priority={priority}
+            quality={68}
+            sizes="(max-width: 640px) 50vw, (max-width: 1024px) 33vw, 25vw"
+            className="object-cover object-top transition-transform duration-700 ease-boutique group-hover:scale-[1.04]"
           />
         ) : (
           <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 p-6 bg-gradient-to-b from-brand-cream to-brand-latte">
@@ -53,7 +59,6 @@ export default function MockProductCard({
             Sale
           </span>
         )}
-
       </Link>
 
       <div className="flex flex-col flex-grow px-0.5">

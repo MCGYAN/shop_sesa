@@ -1,17 +1,23 @@
 'use client';
 
+import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { HERO_SLIDES } from '@/lib/site-brand';
 
-const INTERVAL_MS = 2000;
+/** Slower rotation so slide 2+ don't fight LCP bandwidth */
+const INTERVAL_MS = 5500;
 
-type Props = {
-  mobileOnly?: boolean;
-  desktopOnly?: boolean;
-};
-
-export default function HeroSlider({ mobileOnly = false, desktopOnly = false }: Props) {
+export default function HeroSlider() {
   const [index, setIndex] = useState(0);
+  const [isDesktop, setIsDesktop] = useState(false);
+
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const apply = () => setIsDesktop(mq.matches);
+    apply();
+    mq.addEventListener('change', apply);
+    return () => mq.removeEventListener('change', apply);
+  }, []);
 
   useEffect(() => {
     if (HERO_SLIDES.length <= 1) return;
@@ -21,22 +27,31 @@ export default function HeroSlider({ mobileOnly = false, desktopOnly = false }: 
     return () => window.clearInterval(id);
   }, []);
 
+  // Only paint current + previous for fade (keeps DOM/network light)
+  const slideCount = HERO_SLIDES.length;
+  const prev = (index - 1 + slideCount) % slideCount;
+  const visible = slideCount <= 1 ? [0] : [prev, index];
+
   return (
     <div className="absolute inset-0 overflow-hidden bg-brand-cream" aria-hidden>
-      {HERO_SLIDES.map((slide, i) => {
-        const src = desktopOnly ? slide.desktop : slide.mobile;
+      {visible.map((i) => {
+        const slide = HERO_SLIDES[i];
+        const src = isDesktop ? slide.desktop : slide.mobile;
+        const active = i === index;
         return (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={src}
+          <Image
+            key={`${src}-${i}`}
             src={src}
             alt={slide.alt}
-            decoding="async"
+            fill
+            priority={i === 0}
             fetchPriority={i === 0 ? 'high' : 'low'}
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-500 ease-out ${
-              i === index ? 'opacity-100' : 'opacity-0'
+            quality={i === 0 ? 72 : 65}
+            sizes="100vw"
+            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${
+              active ? 'opacity-100' : 'opacity-0'
             }`}
-            style={{ objectPosition: desktopOnly ? 'right center' : 'center center' }}
+            style={{ objectPosition: isDesktop ? 'right center' : 'center center' }}
           />
         );
       })}

@@ -1,7 +1,8 @@
 'use client';
 
-import { SITE_NAME, LOGO_PATH } from '@/lib/site-brand';
+import { SITE_NAME, HEADER_LOGO_PATH } from '@/lib/site-brand';
 import { useState, useEffect } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { createPortal } from 'react-dom';
@@ -97,9 +98,13 @@ export default function Header() {
             {/* Mobile: logo left | search + cart right — Home stays in bottom nav */}
             <div className="lg:hidden flex items-center justify-between h-14 gap-3">
               <Link href="/" className="flex shrink-0 select-none" aria-label="Go to homepage">
-                <img
-                  src={LOGO_PATH}
+                <Image
+                  src={HEADER_LOGO_PATH}
                   alt={siteName}
+                  width={220}
+                  height={88}
+                  priority
+                  sizes="(max-width: 1024px) 180px, 220px"
                   className="h-11 w-auto max-w-[min(58vw,220px)] object-contain object-left"
                 />
               </Link>
@@ -129,9 +134,13 @@ export default function Header() {
             >
               {/* Logo only — not a link */}
               <div className="flex items-center select-none" aria-hidden={false}>
-                <img
-                  src={LOGO_PATH}
+                <Image
+                  src={HEADER_LOGO_PATH}
                   alt={siteName}
+                  width={300}
+                  height={120}
+                  priority
+                  sizes="(max-width: 1280px) 220px, 300px"
                   className={`w-auto object-contain pointer-events-none transition-all duration-500 ${
                     scrolled ? 'h-14 sm:h-16' : 'h-16 sm:h-[4.5rem] max-w-[300px]'
                   }`}

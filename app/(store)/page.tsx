@@ -8,12 +8,14 @@ import {
   SITE_TAGLINE,
 } from '@/lib/site-brand';
 import { MOCK_SHOP_CATEGORIES, MOCK_FEATURED_PRODUCTS } from '@/lib/mock-catalog';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import MockProductCard from '@/components/MockProductCard';
 import AnimatedSection, { AnimatedGrid } from '@/components/AnimatedSection';
 import HeroSlider from '@/components/HeroSlider';
 import { usePageTitle } from '@/hooks/usePageTitle';
+import { HERO_SLIDES } from '@/lib/site-brand';
 
 type HomeCategory = {
   id: string;
@@ -147,13 +149,14 @@ export default function Home() {
 
   return (
     <main className="min-h-screen bg-brand-cream">
+      {/* Preload LCP hero (media-specific) so first paint wins */}
+      <link rel="preload" as="image" href={HERO_SLIDES[0].mobile} media="(max-width: 767px)" />
+      <link rel="preload" as="image" href={HERO_SLIDES[0].desktop} media="(min-width: 768px)" />
+
       {/* Hero — desktop left field / mobile top light field */}
       <section className="relative min-h-[100svh] overflow-hidden bg-brand-cream">
-        <div className="absolute inset-0 md:hidden">
-          <HeroSlider mobileOnly />
-        </div>
-        <div className="absolute inset-0 hidden md:block">
-          <HeroSlider desktopOnly />
+        <div className="absolute inset-0">
+          <HeroSlider />
         </div>
         {/* Lavender mist overlay — 15% */}
         <div
@@ -216,11 +219,13 @@ export default function Home() {
               <Link key={cat.id} href={cat.href} className="group block text-center">
                 <div className="relative aspect-[3/4] overflow-hidden bg-brand-latte mb-4">
                   {cat.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={cat.image}
                       alt={cat.label}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-boutique group-hover:scale-[1.02]"
+                      fill
+                      quality={68}
+                      sizes="50vw"
+                      className="object-cover transition-transform duration-700 ease-boutique group-hover:scale-[1.02]"
                     />
                   ) : null}
                 </div>
@@ -237,13 +242,15 @@ export default function Home() {
           <div className="hidden md:grid md:grid-cols-2 gap-x-8 gap-y-14">
             {categories.map((cat) => (
               <Link key={cat.id} href={cat.href} className="group block text-center">
-                <div className="mb-6 overflow-hidden bg-brand-cream">
+                <div className="relative mb-6 overflow-hidden bg-brand-cream aspect-[4/5] max-h-[560px]">
                   {cat.image ? (
-                    // eslint-disable-next-line @next/next/no-img-element
-                    <img
+                    <Image
                       src={cat.image}
                       alt={cat.label}
-                      className="mx-auto h-auto w-full max-h-[560px] object-contain transition-transform duration-700 ease-boutique group-hover:scale-[1.015]"
+                      fill
+                      quality={68}
+                      sizes="(max-width: 1024px) 50vw, 560px"
+                      className="object-contain transition-transform duration-700 ease-boutique group-hover:scale-[1.015]"
                     />
                   ) : null}
                 </div>
@@ -269,7 +276,7 @@ export default function Home() {
             <div className="sesa-burgundy-rule" />
           </AnimatedSection>
           <AnimatedGrid className="grid grid-cols-2 md:grid-cols-4 gap-x-4 gap-y-10 md:gap-x-6 md:gap-y-14">
-            {featured.map((product) => (
+            {featured.map((product, index) => (
               <MockProductCard
                 key={product.id}
                 slug={product.slug}
@@ -279,6 +286,7 @@ export default function Home() {
                 originalPrice={product.originalPrice}
                 image={product.image}
                 tagline={product.tagline}
+                priority={index < 4}
               />
             ))}
           </AnimatedGrid>

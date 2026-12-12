@@ -108,7 +108,14 @@ export async function middleware(request: NextRequest) {
 
     if (pathname.startsWith('/api/')) {
         response.headers.set('X-Content-Type-Options', 'nosniff');
-        response.headers.set('Cache-Control', 'no-store');
+        // Allow CDN caching for public storefront reads (see next.config headers).
+        // Keep private APIs uncached.
+        const cacheable =
+            pathname.startsWith('/api/storefront/') ||
+            pathname.startsWith('/api/promotions/quote');
+        if (!cacheable) {
+            response.headers.set('Cache-Control', 'no-store');
+        }
     }
 
     return response;
