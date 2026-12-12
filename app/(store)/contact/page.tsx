@@ -60,26 +60,15 @@ export default function ContactPage() {
     }
 
     try {
-      const { error } = await supabase.from('contact_submissions').insert({
-        name: formData.name,
-        email: formData.email,
-        phone: formData.phone,
-        subject: formData.subject,
-        message: formData.message,
-      });
-
-      if (error) {
-        console.log('Note: contact_submissions table may not exist');
-      }
-
-      fetch('/api/notifications', {
+      const res = await fetch('/api/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          type: 'contact',
-          payload: formData,
-        }),
-      }).catch((err) => console.error('Contact notification error:', err));
+        body: JSON.stringify(formData),
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        throw new Error(data?.error || 'Could not send message');
+      }
 
       setSubmitStatus('success');
       setFormData({ name: '', email: '', phone: '', subject: '', message: '' });

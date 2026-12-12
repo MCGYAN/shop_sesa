@@ -450,9 +450,15 @@ export default function POSPage() {
                 setCart([]);
 
                 if (customerEmail && customerEmail !== 'pos-walkin@store.local') {
+                    const { data: { session: momoSession } } = await supabase.auth.getSession();
                     fetch('/api/notifications', {
                         method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
+                        headers: {
+                            'Content-Type': 'application/json',
+                            ...(momoSession?.access_token && {
+                                Authorization: `Bearer ${momoSession.access_token}`,
+                            }),
+                        },
                         body: JSON.stringify({
                             type: 'momo_checkout',
                             payload: {

@@ -57,7 +57,16 @@ export async function POST(request: Request) {
         }
 
         // Staff with admin access can trigger order customer emails
-        const staffOrderTypes = ['order_updated', 'order_status', 'payment_link', 'payment_confirmed', 'welcome'];
+        // (includes POS momo_checkout / order_created — public path removed to avoid double emails)
+        const staffOrderTypes = [
+            'order_updated',
+            'order_status',
+            'payment_link',
+            'payment_confirmed',
+            'welcome',
+            'order_created',
+            'momo_checkout',
+        ];
         if (staffOrderTypes.includes(type)) {
             const auth = await verifyAuth(request, { requireAdminAccess: true });
             if (!auth.authenticated) {

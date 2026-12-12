@@ -1,5 +1,4 @@
 import { NextResponse } from 'next/server';
-import { getSupabaseServerClient } from '@/lib/supabase';
 import { supabaseAdmin } from '@/lib/supabase-admin';
 import { verifyAuth } from '@/lib/auth';
 import { checkRateLimit, getClientIdentifier, RATE_LIMITS } from '@/lib/rate-limit';
@@ -26,12 +25,8 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Enter a valid email.' }, { status: 400 });
     }
 
-    const supabase = getSupabaseServerClient();
-    if (!supabase) {
-      return NextResponse.json({ error: 'Store not configured.' }, { status: 503 });
-    }
-
-    const { data: product } = await supabase
+    // Service role so duplicate checks work after waitlist SELECT was locked down
+    const { data: product } = await supabaseAdmin
       .from('products')
       .select('id, name, status')
       .eq('id', productId)
@@ -41,7 +36,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Product not found.' }, { status: 404 });
     }
 
-    const { data: existing } = await supabase
+    const { data: existing } = await supabaseAdmin
       .from('waitlist_signups')
       .select('id')
       .eq('product_id', productId)
@@ -52,7 +47,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, alreadyJoined: true });
     }
 
-    const { error } = await supabase.from('waitlist_signups').insert({
+    const { error } = await supabaseAdmin.from('waitlist_signups').insert({
       product_id: productId,
       name,
       email,

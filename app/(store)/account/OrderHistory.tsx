@@ -20,6 +20,7 @@ interface OrderItem {
 interface Order {
   id: string;
   orderNumber: string;
+  email: string;
   date: string;
   status: string;
   paymentStatus: string;
@@ -102,6 +103,7 @@ export default function OrderHistory() {
             (order: {
               id: string;
               order_number: string;
+              email?: string | null;
               created_at: string;
               status: string;
               payment_status: string;
@@ -119,6 +121,7 @@ export default function OrderHistory() {
             }) => ({
               id: order.id,
               orderNumber: order.order_number,
+              email: order.email || session.user.email || '',
               date: order.created_at,
               status: order.status,
               paymentStatus: order.payment_status,
@@ -375,7 +378,9 @@ export default function OrderHistory() {
                     </Link>
                   )}
                   <Link
-                    href={`/order-tracking?order=${order.orderNumber}`}
+                    href={`/order-tracking?order=${encodeURIComponent(order.orderNumber)}${
+                      order.email ? `&email=${encodeURIComponent(order.email)}` : ''
+                    }`}
                     className="flex-1 sm:flex-none text-center boutique-btn-secondary"
                   >
                     Track order
