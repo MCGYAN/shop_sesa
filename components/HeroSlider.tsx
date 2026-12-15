@@ -4,8 +4,7 @@ import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { DEFAULT_HOMEPAGE_HERO, type HeroSlide } from '@/lib/homepage-hero';
 
-/** Slower rotation so slide 2+ don't fight LCP bandwidth */
-const INTERVAL_MS = 5500;
+const INTERVAL_MS = 2000;
 
 export default function HeroSlider() {
   const [slides, setSlides] = useState<HeroSlide[]>(DEFAULT_HOMEPAGE_HERO.slides);
