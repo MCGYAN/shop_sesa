@@ -17,30 +17,9 @@ import {
 import { getSiteUrl, SEO_KEYWORDS } from '@/lib/seo';
 import type { Metadata, Viewport } from "next";
 import Script from "next/script";
-import { Cormorant_Garamond, DM_Sans } from 'next/font/google';
 import { CartProvider } from "@/context/CartContext";
 import { WishlistProvider } from "@/context/WishlistContext";
 import "./globals.css";
-
-// Keep configs conservative — invalid Google axis/weight combos crash Vercel builds
-const fontSerif = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['400', '600', '700'],
-  style: ['normal', 'italic'],
-  display: 'swap',
-  variable: '--font-serif',
-  fallback: ['Georgia', 'serif'],
-  adjustFontFallback: true,
-});
-
-const fontSans = DM_Sans({
-  subsets: ['latin'],
-  // Variable font — omit weight array (avoids Google loader parse crash)
-  display: 'swap',
-  variable: '--font-sans',
-  fallback: ['system-ui', 'sans-serif'],
-  adjustFontFallback: true,
-});
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -145,11 +124,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en-GH" className={`${fontSans.variable} ${fontSerif.variable}`}>
+    <html lang="en-GH">
       <head>
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="msapplication-tap-highlight" content="no" />
+        {/* CSS fonts — avoid next/font/google (crashes Vercel font loader) */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@400;500;600;700&display=swap"
+          rel="stylesheet"
+        />
         <link rel="preconnect" href="https://cdn.jsdelivr.net" crossOrigin="anonymous" />
         <link
           href="https://cdn.jsdelivr.net/npm/remixicon@4.1.0/fonts/remixicon.min.css"

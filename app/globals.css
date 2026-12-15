@@ -3,6 +3,10 @@
 @tailwind utilities;
 
 :root {
+  /* Fonts (loaded via CSS in layout — not next/font) */
+  --font-sans: 'DM Sans', system-ui, sans-serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+
   /* SESA — Burgundy + Gold anchors; lavender-mist supporting palette */
   --brand-plum: #2c1f24;
   --brand-burgundy: #8F3048;
