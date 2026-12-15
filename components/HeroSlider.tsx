@@ -46,8 +46,8 @@ export default function HeroSlider() {
             fill
             priority={i === 0}
             fetchPriority={i === 0 ? 'high' : 'low'}
-            // Keep quality high — soft heroes are worse than a few KB more
-            quality={90}
+            // Full-res masters; keep encode quality high so faces stay sharp
+            quality={92}
             sizes="100vw"
             className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${
               active ? 'opacity-100' : 'opacity-0'
