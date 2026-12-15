@@ -8,6 +8,7 @@ export const ADMIN_PERMISSIONS = [
   { key: 'orders', label: 'Orders', path: '/admin/orders' },
   { key: 'pos', label: 'POS System', path: '/admin/pos' },
   { key: 'products', label: 'Products', path: '/admin/products' },
+  { key: 'size-guide', label: 'Size guide', path: '/admin/products/size-guide' },
   { key: 'homepage', label: 'Homepage', path: '/admin/homepage' },
   { key: 'categories', label: 'Categories', path: '/admin/categories' },
   { key: 'customers', label: 'Customers', path: '/admin/customers' },
@@ -117,6 +118,17 @@ export function isMenuPathActive(
     if (
       normalized.startsWith('/admin/customers/') &&
       !normalized.startsWith('/admin/customers/waitlist')
+    ) {
+      return true;
+    }
+    return false;
+  }
+
+  if (item.key === 'products') {
+    if (normalized === '/admin/products') return true;
+    if (
+      normalized.startsWith('/admin/products/') &&
+      !normalized.startsWith('/admin/products/size-guide')
     ) {
       return true;
     }

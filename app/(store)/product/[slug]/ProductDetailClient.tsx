@@ -10,8 +10,9 @@ import {
   isMockCatalogMode,
   mockProductToDetail,
 } from '@/lib/mock-catalog';
-import { WHATSAPP_URL, SIZE_GUIDE, DELIVERY_NOTES } from '@/lib/site-brand';
+import { WHATSAPP_URL, DELIVERY_NOTES } from '@/lib/site-brand';
 import type { ProductAvailability } from '@/lib/site-brand';
+import { DEFAULT_SIZE_GUIDE, type SizeGuideConfig } from '@/lib/size-guide';
 import { cachedQuery } from '@/lib/query-cache';
 import ProductCard from '@/components/ProductCard';
 import ProductReviews from '@/components/ProductReviews';
@@ -66,6 +67,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
   const [waitlistForm, setWaitlistForm] = useState({ name: '', email: '', phone: '' });
   const [waitlistStatus, setWaitlistStatus] = useState<'idle' | 'loading' | 'done' | 'error'>('idle');
   const [waitlistMessage, setWaitlistMessage] = useState('');
+  const [sizeGuide, setSizeGuide] = useState<SizeGuideConfig>(DEFAULT_SIZE_GUIDE);
 
   const { addToCart } = useCart();
   const renderNameWithPlainAmpersand = (text: string) =>
@@ -75,6 +77,31 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
         {index < arr.length - 1 && <span className="font-sans not-italic">&amp;</span>}
       </Fragment>
     ));
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadSizeGuide() {
+      try {
+        const res = await fetch('/api/storefront/size-guide', { cache: 'no-store' });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (!cancelled && Array.isArray(data?.rows) && data.rows.length > 0) {
+          setSizeGuide({
+            note: typeof data.note === 'string' && data.note.trim()
+              ? data.note
+              : DEFAULT_SIZE_GUIDE.note,
+            rows: data.rows,
+          });
+        }
+      } catch {
+        // Keep DEFAULT_SIZE_GUIDE fallback
+      }
+    }
+    loadSizeGuide();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     async function fetchProduct() {
@@ -1043,7 +1070,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
               <div>
                 <h3 className="text-2xl font-serif text-brand-plum mb-3 italic">Size guide</h3>
                 <p className="text-brand-mocha/70 text-sm font-light mb-6">
-                  Measurements in centimetres. If you are between sizes, we recommend sizing up for ease.
+                  {sizeGuide.note}
                 </p>
                 <div className="overflow-x-auto border border-brand-burgundy/10">
                   <table className="w-full text-sm text-left">
@@ -1056,7 +1083,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                       </tr>
                     </thead>
                     <tbody>
-                      {SIZE_GUIDE.map((row) => (
+                      {sizeGuide.rows.map((row) => (
                         <tr key={row.size} className="border-t border-brand-burgundy/10 text-brand-plum">
                           <td className="px-4 py-3 font-medium">{row.size}</td>
                           <td className="px-4 py-3 font-light">{row.bust}</td>
