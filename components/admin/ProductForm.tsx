@@ -1054,7 +1054,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                     <span className="text-sm font-semibold">{uploading ? 'Uploading...' : 'Upload Image'}</span>
                                     <input
                                         type="file"
-                                        accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"
+                                        accept="image/*,.heic,.heif,image/heic,image/heif"
                                         className="hidden"
                                         onChange={handleImageUpload}
                                         disabled={uploading}
