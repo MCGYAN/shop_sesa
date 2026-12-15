@@ -9,7 +9,9 @@ const nextConfig: NextConfig = {
   images: {
     minimumCacheTTL: 2592000, // Cache optimized images for 30 days
     formats: ['image/avif', 'image/webp'],
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920],
+    // Include 2560/3840 so 4K/retina desktops can get sharp heroes from full-res masters.
+    // Phones still receive smaller sizes via srcset — they won't download 4K.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2560, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {
