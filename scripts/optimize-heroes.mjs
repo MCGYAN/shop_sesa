@@ -1,59 +1,71 @@
+/**
+ * Rebuild hero WebPs from high-res JPG sources into versioned filenames
+ * (avoids Windows lock on overwrite + busts long-lived CDN cache).
+ */
 import sharp from 'sharp';
 import fs from 'fs';
 import path from 'path';
 
 const pub = 'public';
+const VERSION = 'v32';
+const slides = [1, 2, 3, 4, 5, 6];
 
-const jobs = [
-  ['hero-slide-1-desktop.jpg', 'hero-slide-1-desktop.webp', 1600, false],
-  ['hero-slide-1-mobile.jpg', 'hero-slide-1-mobile.webp', 900, true],
-  ['hero-slide-2-desktop.jpg', 'hero-slide-2-desktop.webp', 1600, false],
-  ['hero-slide-3-desktop.jpg', 'hero-slide-3-desktop.webp', 1600, false],
-  ['hero-slide-4-desktop.jpg', 'hero-slide-4-desktop.webp', 1600, false],
-  ['hero-slide-5-desktop.jpg', 'hero-slide-5-desktop.webp', 1600, false],
-  ['hero-slide-6-desktop.jpg', 'hero-slide-6-desktop.webp', 1600, false],
-];
-
-// Re-encode existing mobile webps via temp output
-for (let i = 2; i <= 6; i++) {
-  jobs.push([
-    `hero-slide-${i}-mobile.webp`,
-    `hero-slide-${i}-mobile-opt.webp`,
-    900,
-    true,
-  ]);
-}
-
-for (const [srcName, outName, w, isMobile] of jobs) {
-  const src = path.join(pub, srcName);
-  const out = path.join(pub, outName);
-  if (!fs.existsSync(src)) {
-    console.log('missing', srcName);
-    continue;
-  }
+async function writeWebp(src, out, width, height, quality) {
   const before = fs.statSync(src).size;
   await sharp(src)
     .rotate()
-    .resize(w, isMobile ? 1600 : 900, { fit: 'inside', withoutEnlargement: true })
-    .webp({ quality: isMobile ? 68 : 72, effort: 6 })
+    .resize(width, height, { fit: 'inside', withoutEnlargement: true })
+    .webp({ quality, effort: 5, smartSubsample: true })
     .toFile(out);
+  const after = fs.statSync(out).size;
+  const meta = await sharp(out).metadata();
   console.log(
-    srcName,
+    path.basename(src),
     '->',
-    outName,
-    Math.round(before / 1024) + 'KB ->',
-    Math.round(fs.statSync(out).size / 1024) + 'KB'
+    path.basename(out),
+    `${meta.width}x${meta.height}`,
+    `${Math.round(before / 1024)}KB -> ${Math.round(after / 1024)}KB`
   );
 }
 
-for (let i = 2; i <= 6; i++) {
-  const opt = path.join(pub, `hero-slide-${i}-mobile-opt.webp`);
-  const dest = path.join(pub, `hero-slide-${i}-mobile.webp`);
-  if (fs.existsSync(opt)) {
-    fs.writeFileSync(dest, fs.readFileSync(opt));
-    fs.unlinkSync(opt);
-    console.log('replaced', path.basename(dest));
+for (const i of slides) {
+  const desktopSrc =
+    [`hero-slide-${i}-desktop.jpg`, `hero-slide-${i}.jpg`]
+      .map((f) => path.join(pub, f))
+      .find((f) => fs.existsSync(f)) || null;
+
+  const mobileJpg = path.join(pub, `hero-slide-${i}-mobile.jpg`);
+  const mobileWebp = path.join(pub, `hero-slide-${i}-mobile.webp`);
+  const mobileSrc = fs.existsSync(mobileJpg)
+    ? mobileJpg
+    : fs.existsSync(mobileWebp)
+      ? mobileWebp
+      : null;
+
+  if (desktopSrc) {
+    await writeWebp(
+      desktopSrc,
+      path.join(pub, `hero-slide-${i}-desktop-${VERSION}.webp`),
+      2560,
+      1440,
+      86
+    );
+  } else {
+    console.log('missing desktop source for slide', i);
+  }
+
+  if (mobileSrc) {
+    await writeWebp(
+      mobileSrc,
+      path.join(pub, `hero-slide-${i}-mobile-${VERSION}.webp`),
+      1200,
+      2400,
+      84
+    );
+  } else {
+    console.log('missing mobile source for slide', i);
   }
 }
 
 console.log('done');
+console.log(`Update HERO_SLIDES to use *-desktop-${VERSION}.webp / *-mobile-${VERSION}.webp`);
