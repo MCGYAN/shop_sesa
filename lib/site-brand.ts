@@ -111,9 +111,9 @@ export const HERO_SLIDES = [
   },
 ] as const;
 
-export const SOCIAL_INSTAGRAM = '';
+export const SOCIAL_INSTAGRAM = 'https://www.instagram.com/shop_sesa/';
 export const SOCIAL_FACEBOOK = '';
-export const SOCIAL_TIKTOK = 'https://www.tiktok.com/@sesa';
+export const SOCIAL_TIKTOK = 'https://www.tiktok.com/@shop.sesa';
 export const SOCIAL_SNAPCHAT = '';
 
 export const DEFAULT_PRODUCT_BRAND = 'SESA';

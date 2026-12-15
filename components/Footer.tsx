@@ -7,6 +7,7 @@ import {
   BUSINESS_ADDRESS,
   SOCIAL_INSTAGRAM,
   SOCIAL_FACEBOOK,
+  SOCIAL_TIKTOK,
   HEADER_LOGO_PATH,
   SHOP_CATEGORIES,
   WHATSAPP_URL,
@@ -35,6 +36,7 @@ export default function Footer() {
   const contactAddress = getSetting('contact_address') || BUSINESS_ADDRESS;
   const socialInstagram = getSetting('social_instagram') || SOCIAL_INSTAGRAM;
   const socialFacebook = getSetting('social_facebook') || SOCIAL_FACEBOOK;
+  const socialTiktok = getSetting('social_tiktok') || SOCIAL_TIKTOK;
 
   useEffect(() => {
     let cancelled = false;
@@ -80,6 +82,7 @@ export default function Footer() {
 
   const socialLinks = [
     { href: socialInstagram, icon: 'ri-instagram-line', label: 'Instagram' },
+    { href: socialTiktok, icon: 'ri-tiktok-fill', label: 'TikTok' },
     { href: socialFacebook, icon: 'ri-facebook-fill', label: 'Facebook' },
     { href: WHATSAPP_URL, icon: 'ri-whatsapp-line', label: 'WhatsApp' },
   ].filter((s) => Boolean(s.href));
