@@ -1054,7 +1054,7 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                                     <span className="text-sm font-semibold">{uploading ? 'Uploading...' : 'Upload Image'}</span>
                                     <input
                                         type="file"
-                                        accept="image/*"
+                                        accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"
                                         className="hidden"
                                         onChange={handleImageUpload}
                                         disabled={uploading}
@@ -1065,7 +1065,8 @@ export default function ProductForm({ initialData, isEditMode = false }: Product
                             <div className="p-4 bg-brand-cream border border-brand-burgundy/10 rounded-lg">
                                 <p className="text-sm text-brand-burgundy/80">
                                     <strong>Image Guidelines:</strong> Use high-quality images (min 1000x1000px), white or neutral backgrounds work best.
-                                    Supported formats: JPG, PNG, WebP (max 5MB each).
+                                    Supported formats: JPG, JPEG, PNG, WebP (max 5MB each).
+                                    On Mac: if photos look greyed out, they are often HEIC — open in Preview and export as JPEG, then upload.
                                 </p>
                             </div>
                         </div>

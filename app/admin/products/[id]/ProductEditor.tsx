@@ -366,7 +366,7 @@ export default function ProductEditor({ productId }: { productId: string }) {
               <div className="p-4 bg-brand-cream border border-brand-burgundy/10 rounded-lg">
                 <p className="text-sm text-brand-burgundy/80">
                   <strong>Image Guidelines:</strong> Use high-quality images (min 1000x1000px), white or neutral backgrounds work best. 
-                  Supported formats: JPG, PNG, WebP (max 5MB each).
+                  Supported formats: JPG, JPEG, PNG, WebP (max 5MB each). On Mac: if photos look greyed out, export as JPEG from Preview first.
                 </p>
               </div>
             </div>

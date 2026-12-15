@@ -243,7 +243,7 @@ export default function ImportForm() {
                 <input
                   ref={imagesInputRef}
                   type="file"
-                  accept=".jpg.jpeg.png.webp.gif"
+                  accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif"
                   multiple
                   className="sr-only"
                   id="images-upload"

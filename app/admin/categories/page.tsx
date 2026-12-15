@@ -373,7 +373,7 @@ export default function AdminCategoriesPage() {
                       <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity rounded-lg">
                         <label className="cursor-pointer bg-brand-ivory px-4 py-2 font-medium tracking-wide text-sm hover:bg-brand-burgundy/5">
                           Change Image
-                          <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+                          <input type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" className="hidden" onChange={handleImageUpload} />
                         </label>
                       </div>
                     </div>
@@ -382,7 +382,7 @@ export default function AdminCategoriesPage() {
                       <i className="ri-upload-cloud-line text-4xl text-brand-burgundy/35 mb-2 w-10 h-10 flex items-center justify-center mx-auto"></i>
                       <p className="text-brand-burgundy/80 font-medium">Click to upload image</p>
                       <p className="text-sm text-brand-burgundy/45 mt-1">Square (1:1) Recommended (e.g., 800x800px)</p>
-                      <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} />
+                      <input type="file" accept=".jpg,.jpeg,.png,.webp,.gif,.heic,.heif,image/jpeg,image/png,image/webp,image/gif,image/heic,image/heif" className="hidden" onChange={handleImageUpload} />
                     </label>
                   )}
                 </div>
