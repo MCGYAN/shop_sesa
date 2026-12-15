@@ -158,9 +158,10 @@ export default function Home() {
         <div className="absolute inset-0">
           <HeroSlider />
         </div>
-        {/* Soft lavender wash for text only — fades out over the photo (no blur, no full fog) */}
+        {/* Soft lavender wash — 5% only */}
         <div
-          className="absolute inset-0 z-[1] pointer-events-none bg-gradient-to-b from-[rgba(229,230,239,0.38)] via-[rgba(229,230,239,0.12)] to-transparent md:bg-gradient-to-r md:from-[rgba(229,230,239,0.45)] md:via-[rgba(229,230,239,0.16)] md:to-transparent"
+          className="absolute inset-0 z-[1] pointer-events-none"
+          style={{ backgroundColor: 'rgba(229, 230, 239, 0.05)' }}
           aria-hidden
         />
         <div className="relative z-10 flex min-h-[100svh] flex-col items-start px-6 pt-[max(4.25rem,5.5svh)] pb-[max(6.5rem,env(safe-area-inset-bottom))] text-left sm:px-8 md:justify-center md:px-12 md:pt-24 md:pb-16 lg:px-16 xl:px-24">
