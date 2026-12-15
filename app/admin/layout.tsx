@@ -20,6 +20,7 @@ const MENU_ICONS: Record<string, string> = {
   orders: 'ri-shopping-bag-line',
   pos: 'ri-store-3-line',
   products: 'ri-box-3-line',
+  homepage: 'ri-layout-top-2-line',
   categories: 'ri-folder-line',
   customers: 'ri-group-line',
   waitlist: 'ri-notification-badge-line',

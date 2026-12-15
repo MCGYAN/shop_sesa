@@ -8,6 +8,7 @@ export const ADMIN_PERMISSIONS = [
   { key: 'orders', label: 'Orders', path: '/admin/orders' },
   { key: 'pos', label: 'POS System', path: '/admin/pos' },
   { key: 'products', label: 'Products', path: '/admin/products' },
+  { key: 'homepage', label: 'Homepage', path: '/admin/homepage' },
   { key: 'categories', label: 'Categories', path: '/admin/categories' },
   { key: 'customers', label: 'Customers', path: '/admin/customers' },
   { key: 'waitlist', label: 'Waitlist', path: '/admin/customers/waitlist' },
