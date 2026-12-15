@@ -82,32 +82,32 @@ export const HERO_SLIDES = [
   {
     desktop: '/hero-slide-1-desktop.jpg',
     mobile: '/hero-slide-1-mobile.jpg',
-    alt: 'SESA campaign — friends in coordinated beige athleisure',
+    alt: 'SESA campaign: friends in coordinated beige athleisure',
   },
   {
     desktop: '/hero-slide-2-desktop.jpg',
     mobile: '/hero-slide-2-mobile.webp',
-    alt: 'SESA campaign — striped styles and shopping bags',
+    alt: 'SESA campaign: striped styles and shopping bags',
   },
   {
     desktop: '/hero-slide-3-desktop.jpg',
     mobile: '/hero-slide-3-mobile.webp',
-    alt: 'SESA campaign — presenting the SESA bag',
+    alt: 'SESA campaign: presenting the SESA bag',
   },
   {
     desktop: '/hero-slide-4-desktop.jpg',
     mobile: '/hero-slide-4-mobile.webp',
-    alt: 'SESA campaign — stillness with the SESA bag',
+    alt: 'SESA campaign: stillness with the SESA bag',
   },
   {
     desktop: '/hero-slide-5-desktop.jpg',
     mobile: '/hero-slide-5-mobile.webp',
-    alt: 'SESA campaign — polished beige athleisure group',
+    alt: 'SESA campaign: polished beige athleisure group',
   },
   {
     desktop: '/hero-slide-6-desktop.jpg',
     mobile: '/hero-slide-6-mobile.webp',
-    alt: 'SESA campaign — smiling with SESA shopping bag',
+    alt: 'SESA campaign: smiling with SESA shopping bag',
   },
 ] as const;
 

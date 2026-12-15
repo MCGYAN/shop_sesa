@@ -216,7 +216,7 @@ export default function AdminHomepagePage() {
         Homepage hero
       </h1>
       <p className="text-brand-plum/55 mt-2 font-light text-sm mb-6 max-w-2xl">
-        Control the first thing shoppers see. Upload full-resolution masters — we never shrink them.
+        Control the first thing shoppers see. Upload full-resolution masters. We never shrink them.
         Desktop needs <span className="text-brand-burgundy">16:9</span>, mobile needs{' '}
         <span className="text-brand-burgundy">9:16</span> (±3%). Wrong ratios are rejected.
       </p>
@@ -226,7 +226,7 @@ export default function AdminHomepagePage() {
         <ul className="font-light text-brand-plum/70 list-disc pl-5 space-y-1">
           <li>Desktop: landscape 16:9 (e.g. 3840×2160 or 1920×1080).</li>
           <li>Mobile: portrait 9:16 (e.g. 1080×1920).</li>
-          <li>Keep originals — JPEG or WebP preferred. HEIC often greys out on Mac; export JPEG in Preview.</li>
+          <li>Keep originals. JPEG or WebP preferred. HEIC often greys out on Mac; export JPEG in Preview.</li>
         </ul>
       </div>
 
