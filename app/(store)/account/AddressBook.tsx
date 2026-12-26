@@ -67,9 +67,9 @@ export default function AddressBook() {
             </div>
             <div className="md:col-span-2">
               <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">
-                Street
+                Street name
               </label>
-              <input type="text" className="boutique-input border border-brand-burgundy/15" placeholder="House number and street" />
+              <input type="text" className="boutique-input border border-brand-burgundy/15" placeholder="Street name, landmark, or nearby place" />
             </div>
             <div>
               <label className="block text-[11px] uppercase tracking-[0.16em] text-brand-plum/60 mb-2">

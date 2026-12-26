@@ -164,7 +164,7 @@ export default function CheckoutPage() {
     if (!shippingData.email) newErrors.email = 'Email is required';
     else if (!/\S+@\S+\.\S+/.test(shippingData.email)) newErrors.email = 'Invalid email';
     if (!shippingData.phone) newErrors.phone = 'Phone is required';
-    if (!shippingData.address) newErrors.address = 'Address is required';
+    if (!shippingData.address) newErrors.address = 'Street name is required';
     if (!shippingData.city) newErrors.city = 'City is required';
     if (!shippingData.region) {
       newErrors.region = outsideGhana ? 'State / province is required' : 'Region is required';
@@ -399,14 +399,14 @@ export default function CheckoutPage() {
 
                     <div>
                       <label className="block text-sm font-medium text-brand-plum mb-2">
-                        Street Address *
+                        Street name *
                       </label>
                       <input
                         type="text"
                         value={shippingData.address}
                         onChange={(e) => setShippingData({ ...shippingData, address: e.target.value })}
                         className={`boutique-input ${errors.address ? 'border-red-500' : ''}`}
-                        placeholder="House number and street name"
+                        placeholder="Street name, landmark, or nearby place"
                       />
                       {errors.address && <p className="text-sm text-red-600 mt-1">{errors.address}</p>}
                     </div>

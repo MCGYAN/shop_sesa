@@ -961,7 +961,7 @@ export default function POSPage() {
                                                 </h4>
                                                 <input
                                                     type="text"
-                                                    placeholder="Street Address / Location *"
+                                                    placeholder="Street name, landmark, or nearby place *"
                                                     value={guestDetails.address}
                                                     onChange={e => setGuestDetails({ ...guestDetails, address: e.target.value })}
                                                     className="w-full px-3 py-2 border border-brand-burgundy/15 rounded-md focus:outline-none focus:ring-1 focus:ring-brand-burgundy/30 text-sm"
