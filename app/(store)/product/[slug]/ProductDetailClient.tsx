@@ -13,6 +13,7 @@ import {
 import { WHATSAPP_URL, DELIVERY_NOTES } from '@/lib/site-brand';
 import type { ProductAvailability } from '@/lib/site-brand';
 import { DEFAULT_SIZE_GUIDE, type SizeGuideConfig } from '@/lib/size-guide';
+import { shouldBypassVercelImageOptimizer } from '@/lib/image-cdn';
 import { cachedQuery } from '@/lib/query-cache';
 import ProductCard from '@/components/ProductCard';
 import ProductReviews from '@/components/ProductReviews';
@@ -82,7 +83,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
     let cancelled = false;
     async function loadSizeGuide() {
       try {
-        const res = await fetch('/api/storefront/size-guide', { cache: 'no-store' });
+        const res = await fetch('/api/storefront/size-guide');
         if (!res.ok) return;
         const data = await res.json();
         if (!cancelled && Array.isArray(data?.rows) && data.rows.length > 0) {
@@ -439,6 +440,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                             sizes="(max-width: 1024px) 100vw, 50vw"
                             priority={index === 0}
                             quality={80}
+                            unoptimized={shouldBypassVercelImageOptimizer(image)}
                           />
                         </div>
                       ))}
@@ -519,6 +521,7 @@ export default function ProductDetailClient({ slug }: { slug: string }) {
                             className="object-cover object-center"
                             sizes="96px"
                             quality={60}
+                            unoptimized={shouldBypassVercelImageOptimizer(image)}
                           />
                         </button>
                       ))}

@@ -16,6 +16,7 @@ import AnimatedSection, { AnimatedGrid } from '@/components/AnimatedSection';
 import HeroSlider from '@/components/HeroSlider';
 import { usePageTitle } from '@/hooks/usePageTitle';
 import { HERO_SLIDES } from '@/lib/site-brand';
+import { shouldBypassVercelImageOptimizer } from '@/lib/image-cdn';
 
 type HomeCategory = {
   id: string;
@@ -219,6 +220,7 @@ export default function Home() {
                       fill
                       quality={68}
                       sizes="50vw"
+                      unoptimized={shouldBypassVercelImageOptimizer(cat.image)}
                       className="object-cover transition-transform duration-700 ease-boutique group-hover:scale-[1.02]"
                     />
                   ) : null}
@@ -244,6 +246,7 @@ export default function Home() {
                       fill
                       quality={68}
                       sizes="(max-width: 1024px) 50vw, 560px"
+                      unoptimized={shouldBypassVercelImageOptimizer(cat.image)}
                       className="object-contain transition-transform duration-700 ease-boutique group-hover:scale-[1.015]"
                     />
                   ) : null}

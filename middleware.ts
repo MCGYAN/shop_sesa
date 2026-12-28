@@ -7,6 +7,23 @@ const supabaseServiceKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
 
 export async function middleware(request: NextRequest) {
     const { pathname } = request.nextUrl;
+
+    // Cheap junk-path block (WordPress / env scanners). Saves CDN for real shoppers.
+    const lower = pathname.toLowerCase();
+    if (
+        lower.includes('/wp-admin') ||
+        lower.includes('/wp-login') ||
+        lower.includes('/xmlrpc') ||
+        lower.includes('/phpmyadmin') ||
+        lower.endsWith('.php') ||
+        lower.endsWith('.env') ||
+        lower.includes('/.git') ||
+        lower.includes('/wp-content') ||
+        lower.includes('/wp-includes')
+    ) {
+        return new NextResponse(null, { status: 404 });
+    }
+
     const response = NextResponse.next();
 
     response.headers.set('X-Content-Type-Options', 'nosniff');
@@ -125,5 +142,12 @@ export const config = {
     matcher: [
         '/admin/:path*',
         '/api/:path*',
+        // Junk scanners (kept narrow so real pages don't pay middleware CPU)
+        '/wp-admin/:path*',
+        '/wp-login.php',
+        '/xmlrpc.php',
+        '/phpmyadmin/:path*',
+        '/.env',
+        '/.git/:path*',
     ],
 };

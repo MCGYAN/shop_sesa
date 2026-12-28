@@ -3,6 +3,7 @@
 import Image from 'next/image';
 import { useEffect, useState } from 'react';
 import { DEFAULT_HOMEPAGE_HERO, type HeroSlide } from '@/lib/homepage-hero';
+import { shouldBypassVercelImageOptimizer } from '@/lib/image-cdn';
 
 const INTERVAL_MS = 2000;
 
@@ -24,7 +25,8 @@ export default function HeroSlider() {
 
     async function load() {
       try {
-        const res = await fetch('/api/storefront/homepage-hero', { cache: 'no-store' });
+        // Allow browser/CDN cache — API already sends Cache-Control.
+        const res = await fetch('/api/storefront/homepage-hero');
         if (!res.ok) return;
         const data = await res.json();
         const nextSlides = Array.isArray(data?.slides) ? (data.slides as HeroSlide[]) : [];
@@ -52,36 +54,27 @@ export default function HeroSlider() {
     return () => window.clearInterval(id);
   }, [slides.length]);
 
-  // Only paint current + previous for fade (keeps DOM/network light)
-  const slideCount = slides.length;
-  const prev = (index - 1 + slideCount) % slideCount;
-  const visible = slideCount <= 1 ? [0] : [prev, index];
+  const slide = slides[index];
+  if (!slide) return null;
+
+  const src = isDesktop ? slide.desktop : slide.mobile;
+  const bypass = shouldBypassVercelImageOptimizer(src);
 
   return (
     <div className="absolute inset-0 overflow-hidden bg-brand-cream" aria-hidden>
-      {visible.map((i) => {
-        const slide = slides[i];
-        if (!slide) return null;
-        const src = isDesktop ? slide.desktop : slide.mobile;
-        const active = i === index;
-        return (
-          <Image
-            key={`${src}-${i}`}
-            src={src}
-            alt={slide.alt || 'SESA campaign'}
-            fill
-            priority={i === 0}
-            fetchPriority={i === 0 ? 'high' : 'low'}
-            // Full-res masters; keep encode quality high so faces stay sharp
-            quality={92}
-            sizes="100vw"
-            className={`absolute inset-0 h-full w-full object-cover transition-opacity duration-700 ease-out ${
-              active ? 'opacity-100' : 'opacity-0'
-            }`}
-            style={{ objectPosition: isDesktop ? 'right center' : 'center center' }}
-          />
-        );
-      })}
+      <Image
+        key={src}
+        src={src}
+        alt={slide.alt || 'SESA campaign'}
+        fill
+        priority
+        fetchPriority="high"
+        quality={78}
+        sizes="100vw"
+        unoptimized={bypass}
+        className="absolute inset-0 h-full w-full object-cover"
+        style={{ objectPosition: isDesktop ? 'right center' : 'center center' }}
+      />
     </div>
   );
 }

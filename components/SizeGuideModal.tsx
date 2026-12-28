@@ -17,7 +17,7 @@ export default function SizeGuideModal({ isOpen, onClose }: SizeGuideModalProps)
 
     async function load() {
       try {
-        const res = await fetch('/api/storefront/size-guide', { cache: 'no-store' });
+        const res = await fetch('/api/storefront/size-guide');
         if (!res.ok) return;
         const data = await res.json();
         if (!cancelled && Array.isArray(data?.rows) && data.rows.length > 0) {

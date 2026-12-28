@@ -9,9 +9,9 @@ const nextConfig: NextConfig = {
   images: {
     minimumCacheTTL: 2592000, // Cache optimized images for 30 days
     formats: ['image/avif', 'image/webp'],
-    // Include 2560/3840 so 4K/retina desktops can get sharp heroes from full-res masters.
-    // Phones still receive smaller sizes via srcset — they won't download 4K.
-    deviceSizes: [640, 750, 828, 1080, 1200, 1600, 1920, 2560, 3840],
+    // Cap at 1920 to cut Vercel CDN / Image Optimization on Hobby.
+    // Phones still get smaller srcset entries.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
     remotePatterns: [
       {

@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
+import { shouldBypassVercelImageOptimizer } from '@/lib/image-cdn';
 
 interface LazyImageProps {
   src: string;
@@ -62,6 +63,7 @@ export default function LazyImage({
         onError={handleError}
         priority={priority}
         quality={68}
+        unoptimized={shouldBypassVercelImageOptimizer(src)}
         loading={priority ? 'eager' : 'lazy'}
       />
     </div>
